@@ -1,0 +1,5 @@
+test_all_subsets_and_targets (test_semilinear_gap.SemilinearTests.test_all_subsets_and_targets) ... ok
+test_unbiased_single_draw (test_semilinear_gap.SemilinearTests.test_unbiased_single_draw) ... ok
+test_unscaled_projection_fails (test_semilinear_gap.SemilinearTests.test_unscaled_projection_fails) ... ok
+
+OK · CPython 3.14.4 · 3 tests · elapsed time omitted

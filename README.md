@@ -2,6 +2,12 @@
 
 Research notes use permanent five-digit identifiers. Notes 00001 and 00002 were originally issued as 001 and 002; those numbers remain valid historical aliases. Published versions, original PDFs, repository paths and release tags are retained. Identifiers are never reused; corrected, superseded or withdrawn notes retain their identity and history.
 
+## Research Note 00005 · December 2026 · Unreviewed research note
+
+[Research Note 00005: The cost of restricting an estimator to sample-dependent linear weights](notes/semilinear-00005/note.md) · [Read online](https://aporilume.com/semilinear-00005.html) · [Download PDF](https://github.com/tiqet/aporilume-research/releases/download/note-00005-v0.1.0/semilinear-00005-v0.1.0.pdf) · [Download ZIP](https://github.com/tiqet/aporilume-research/releases/download/note-00005-v0.1.0/aporilume-00005-v0.1.0.zip) · [Release](https://github.com/tiqet/aporilume-research/releases/tag/note-00005-v0.1.0)
+
+**Candidate contribution and limits.** [Chen and the Valiants](https://proceedings.neurips.cc/paper/2020/file/d34a281acc62c6bec66425f0ad6dd645-Paper.pdf) compared a semidefinite relaxation with the best semilinear estimator. We bound its value by π/2 times the unrestricted minimax mean squared error for bounded data under a fixed random coordinate design. The factor need not be sharp. No new solver or claim of priority. Not independently human-reviewed. [Reproduce the finite checks](notes/semilinear-00005/README.md).
+
 ## Research Note 00004 · December 2026
 
 [Research Note 00004: The cost of protecting every time window](notes/window-00004/note.md) · [Read online](https://aporilume.com/window-00004.html) · [Download PDF](https://github.com/tiqet/aporilume-research/releases/download/note-00004-v0.1.0/window-00004-v0.1.0.pdf) · [Download ZIP](https://github.com/tiqet/aporilume-research/releases/download/note-00004-v0.1.0/aporilume-00004-v0.1.0.zip) · [Release](https://github.com/tiqet/aporilume-research/releases/tag/note-00004-v0.1.0)
@@ -55,5 +61,7 @@ APORILUME. Binary Two-Deletion Codes via Closure of Local Edit Rules. Research N
 APORILUME. Buying before a deadline without knowing the price distribution. Research Note 00003, v0.1.0. https://aporilume.com/
 
 APORILUME. The cost of protecting every time window. Research Note 00004, v0.1.0. https://aporilume.com/
+
+APORILUME (2026). The cost of restricting an estimator to sample-dependent linear weights. Research Note 00005, v0.1.0. Unreviewed research note. https://github.com/tiqet/aporilume-research/releases/tag/note-00005-v0.1.0
 
 [Citation metadata](CITATION.cff) · [Licenses](LICENSE.md)
