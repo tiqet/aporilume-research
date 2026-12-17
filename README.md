@@ -4,13 +4,13 @@ Research notes use permanent five-digit identifiers. Notes 00001 and 00002 were 
 
 ## Research Note 00003 · December 2026
 
-[Research Note 00003: Buying before a deadline without knowing the price distribution](notes/prophet-00003/note.md) · [PDF](docs/prophet-00003-v0.1.0.pdf) · [Website](https://aporilume.com/prophet-00003.html) · [Release](https://github.com/tiqet/aporilume-research/releases/tag/note-00003-v0.1.0)
+[Research Note 00003: Buying before a deadline without knowing the price distribution](notes/prophet-00003/note.md) · [Read online](https://aporilume.com/prophet-00003.html) · [Download PDF](https://github.com/tiqet/aporilume-research/releases/download/note-00003-v0.1.0/prophet-00003-v0.1.0.pdf) · [Download ZIP](https://github.com/tiqet/aporilume-research/releases/download/note-00003-v0.1.0/aporilume-00003-v0.1.0.zip) · [Release](https://github.com/tiqet/aporilume-research/releases/tag/note-00003-v0.1.0)
 
 **Candidate contribution and limits.** For bounded IID prices and a compulsory purchase, [Li and Wu](https://arxiv.org/html/2609.06464v1) gave a schedule that needs no samples. A shared integral bound on their rescaled cutoffs matches the informed worst-case order uniformly in the horizon and price range. We also quantify the cost of limiting deterministic fixed cutoffs. The restricted lower bound does not cover randomized or adaptive schedules. The informed region is classical; priority is unresolved. Not independently human-reviewed. [Reproduce the finite checks](notes/prophet-00003/README.md).
 
 ## Research Note 00002 · December 2026
 
-[Research Note 00002: Binary Two-Deletion Codes via Closure of Local Edit Rules](notes/deletions-002/note.md) · [PDF](docs/deletions-002-v0.1.0.pdf) · [Website](https://aporilume.com/deletions-002.html) · [Release](https://github.com/tiqet/aporilume-research/releases/tag/note-002-v0.1.0)
+[Research Note 00002: Binary Two-Deletion Codes via Closure of Local Edit Rules](notes/deletions-002/note.md) · [Read online](https://aporilume.com/deletions-002.html) · [Download PDF](https://github.com/tiqet/aporilume-research/releases/download/note-002-v0.1.0/deletions-002-v0.1.0.pdf) · [Download ZIP](https://github.com/tiqet/aporilume-research/releases/download/note-002-v0.1.0/aporilume-00002-v0.1.0.zip) · [Release](https://github.com/tiqet/aporilume-research/releases/tag/note-002-v0.1.0)
 
 Candidate results, not independently human-reviewed. The fixed-slack code is uniform polynomial time. The coefficient-three variants require more time or nonuniform advice. [Reproduce the rank diagnostics](notes/deletions-002/README.md); these are not an encoder implementation.
 
@@ -19,7 +19,7 @@ Candidate results, not independently human-reviewed. The fixed-slack code is uni
 
 ## Research Note 00001 · December 2026
 
-[Research Note 00001: Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects](notes/amg-001/note.md) · [PDF](docs/amg-001-v0.1.0.pdf) · [Website](https://aporilume.com/amg-001.html) · [Release](https://github.com/tiqet/aporilume-research/releases/tag/v0.1.0)
+[Research Note 00001: Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects](notes/amg-001/note.md) · [Read online](https://aporilume.com/amg-001.html) · [Download PDF](https://github.com/tiqet/aporilume-research/releases/download/v0.1.0/amg-001-v0.1.0.pdf) · [Download ZIP](https://github.com/tiqet/aporilume-research/releases/download/v0.1.0/aporilume-00001-v0.1.0.zip) · [Release](https://github.com/tiqet/aporilume-research/releases/tag/v0.1.0)
 
 Candidate theorem · Not independently human-reviewed · Novelty undetermined. The theorem is restricted to a polynomially small fraction of exceptional edges. No full solver is included.
 
