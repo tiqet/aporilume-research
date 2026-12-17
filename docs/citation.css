@@ -1,0 +1,36 @@
+.note-cite {
+  margin: 1.25rem 0;
+  border-block: 1px solid #bdc7c1;
+  font: 1rem/1.5 Arial, sans-serif;
+}
+.note-cite summary {
+  cursor: pointer;
+  padding: .7rem .25rem;
+  color: #005949;
+  font-weight: bold;
+}
+.note-cite summary:hover { text-decoration: underline; }
+.note-cite button {
+  padding: .6rem .9rem;
+  min-height: 44px;
+  background: #005949;
+  color: white;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.note-cite :is(summary, button, .citation-text):focus-visible {
+  outline: 3px solid #ac4a20;
+  outline-offset: 3px;
+}
+.note-cite .citation-text {
+  font: 1.05rem/1.55 Georgia, serif;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.note-cite [role=status] { margin-left: .6rem; }
+.print-citation { display: none; }
+@media print {
+  .note-cite { display: none; }
+  .print-citation { display: block; break-inside: avoid; }
+}
