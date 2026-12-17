@@ -1,11 +1,15 @@
 # APORILUME · Open Research Intelligence
 
+## Research Note 002 · December 2026
+
 [Research Note 002: Binary Two-Deletion Codes via Closure of Local Edit Rules](notes/deletions-002/note.md) · [PDF](docs/deletions-002-v0.1.0.pdf) · [Website](https://aporilume.com/deletions-002.html) · [Release](https://github.com/tiqet/aporilume-research/releases/tag/note-002-v0.1.0)
 
 Candidate results, not independently human-reviewed. The fixed-slack code is uniform polynomial time. The coefficient-three variants require more time or nonuniform advice. [Reproduce the rank diagnostics](notes/deletions-002/README.md); these are not an encoder implementation.
 
 
 **Contribution (002):** Candidate contribution: deterministic polynomial-time unique decoding and indexing with redundancy (3+ε) log₂ n + Oε(log log n) for fixed ε>0, improving the leading coefficient four of the cited explicit constructions. Coefficient three was previously achieved existentially; our coefficient-three variants require quasipolynomial time or polynomial advice. Novelty is unconfirmed.
+
+## Research Note 001 · December 2026
 
 [Research Note 001: Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects](notes/amg-001/note.md) · [PDF](docs/amg-001-v0.1.0.pdf) · [Website](https://aporilume.com/amg-001.html) · [Release](https://github.com/tiqet/aporilume-research/releases/tag/v0.1.0)
 
