@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buying before a deadline without knowing the price distribution — APORILUME</title><link rel="canonical" href="https://aporilume.com/prophet-00003.html">
+<meta name="description" content="Research Note 00003. Worst-case buying guarantees with no distribution samples and a fixed budget of acceptance prices."><style>*{box-sizing:border-box}
+html{background:#fcfbf7;color:#172d32;scroll-padding-top:1.6rem}
+body{max-width:71rem;margin:auto;padding:0 6%;font:1.16rem/1.65 Georgia,"Times New Roman",serif;overflow-wrap:anywhere}
+header,footer,.meta,nav,.tools,.status,h3{font:1rem/1.5 Arial,sans-serif}
+header,footer,.tools{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header{border-bottom:2px solid;padding:2rem 0 1.55rem}
+header strong{letter-spacing:.15em;font-size:1.15rem}
+header span,footer,.status{color:#48595c}
+a{color:#006051;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid #ac4a20;outline-offset:3px}
+.skip{position:absolute;left:-100vw}
+.skip:focus{top:0;left:1rem;background:white;padding:.75rem}
+.meta,nav b{color:#006051;font-weight:bold;font-size:.81rem;letter-spacing:.12em;text-transform:uppercase}
+.meta{margin:3.3rem 0 1rem}
+h1,h2{font-weight:normal;line-height:1.12;text-wrap:balance;letter-spacing:-.025em}
+h1{font-size:clamp(2rem,4.6vw,3.55rem);max-width:30ch;margin:0 0 1.3rem}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);margin:0 0 1.25rem}
+.status{margin-top:0}
+.abstract{font-size:1.29rem;line-height:1.52;max-width:64ch}
+.tools{justify-content:flex-start;gap:0 1.7rem;margin:1.2rem 0 2.2rem}
+.tools a,nav a{display:inline-flex;align-items:center;min-height:44px}
+.tools a:first-child{background:#005949;color:white;text-decoration:none;padding:.55rem 1rem}
+.tools a:first-child:hover{background:#163b35}
+article{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:0 3rem;border-top:1px solid #aeb9b5}
+nav{margin:2.2rem 0;align-self:start;position:sticky;top:1rem;display:grid;max-height:92vh;overflow:auto}
+nav b{padding-bottom:.55rem}
+nav a{font-size:.94rem}
+section{padding:2.2rem 0 1rem}
+section+section,footer{border-top:1px solid #bdc7c1}
+p{margin:0 0 1.1rem}
+section strong{color:#114c41}
+.math{padding:.8rem 1rem;background:#edf2ed;font-family:"DejaVu Serif",Georgia,serif;font-size:1.05rem;line-height:1.75}
+sup,sub{font-size:.76em;line-height:0}
+footer{margin-top:2rem;padding:1.5rem 0 3rem}
+#references p{font-size:1.05rem}
+#citation p:first-of-type{font-style:italic}
+ @media(max-width:800px){article{display:block}
+nav{position:static;display:flex;gap:0 1.2rem;flex-wrap:wrap;margin:1rem 0 0}
+nav b{display:none}
+header{gap:.15rem 1rem;padding:1.2rem 0}
+body{font-size:1.11rem}
+.meta{margin-top:2rem}
+.tools{margin-bottom:1.6rem}
+.abstract{font-size:1.15rem}
+}
+@page{size:A4;margin:19mm 18mm 21mm}
+@media print{body{padding:0;max-width:none;color:black;font-size:12pt;line-height:1.38}
+html{background:white}
+header{padding:0 0 8pt}
+.tools,nav,.skip,footer{display:none}
+article{display:block;border:0}
+h1{font-size:25pt;max-width:none}
+h2{font-size:17pt;break-after:avoid;margin:0 0 7pt}
+section{padding:10pt 0 0}
+section+section{border:0}
+.meta,.status,header,#references p{font-size:12pt}
+.meta{margin-top:14pt}
+.abstract{font-size:13pt;max-width:none}
+.math{font-size:12pt;break-inside:avoid;padding:4pt 0}
+p{orphans:3;widows:3;margin:0 0 8pt}
+a{color:inherit}
+#references p,#citation{break-inside:avoid}
+}
+h3{font-weight:bold;font-size:1.04em;break-after:avoid}li{margin-bottom:.8em}header a{color:inherit;text-decoration:none}header a:hover{text-decoration:underline}.catalog{max-width:51rem}.catalog section{padding-top:1.6rem;border-top:1px solid #bdc7c1}.catalog h2{margin-bottom:.65rem}.catalog .meta{margin:0 0 .65rem}.catalog .tools{margin:.5rem 0 1rem}.catalog h1{margin-top:2.6rem}.claim{border-left:3px solid #006051;padding-left:1rem}code{font-size:.91em} @media print{.claim{break-inside:avoid}nav{display:none}header a{color:black}}.back-link{margin:1.3rem 0 0;font:0.93rem/1.5 Arial,sans-serif}.back-link+.meta{margin-top:1.5rem}nav a{min-height:36px;padding:0.15rem 0;line-height:1.35}@media print{.back-link{display:none}}
+math{font-size:1.04em} @media(max-width:440px){math{font-size:3.55vw}} .math{overflow-wrap:anywhere} @media print{body{font-family:"DejaVu Serif",serif;font-size:10.8pt} .math{font-size:10.5pt;line-height:1.45} .status,.meta{font-size:10pt} h3{margin:8pt 0 5pt} p:has(+.math){break-after:avoid}} </style></head>
+<body id="top"><a class="skip" href="#content">Skip to content</a>
+<header><a href="index.html"><strong>APORILUME</strong></a><span>Open Research Intelligence</span><a href="https://github.com/tiqet/aporilume-research">GitHub</a></header>
+<main id="content"><p class="back-link"><a href="index.html">← Research notes</a></p><p class="meta">Research Note 00003 &nbsp; / &nbsp; <time datetime="2026-12">December 2026</time> &nbsp; / &nbsp; v0.1.0</p>
+<h1>Buying before a deadline without knowing the price distribution</h1>
+<p class="status">Candidate results for critical review. No independent human verification or priority claim.</p>
+<div class="tools"><a href="prophet-00003-v0.1.0.pdf">Read PDF</a><a href="https://github.com/tiqet/aporilume-research/tree/note-00003-v0.1.0/notes/prophet-00003">Diagnostics</a><a href="https://github.com/tiqet/aporilume-research/releases/tag/note-00003-v0.1.0">Release v0.1.0</a></div>
+<article aria-label="Research Note 00003"><nav aria-label="Table of contents"><b>Contents</b><a href="#overview">Overview</a><a href="#hard-law">1. A matching hard distribution</a><a href="#budgets">2. What is the price of limiting the number of thresholds?</a><a href="#scale">3. The threshold scale matters</a><a href="#region">4. What follows from the classical informed region?</a><a href="#scope">5. Scope, evidence and attribution</a><a href="index.html">All research notes</a></nav><div>
+<section id="overview">
+<p>A buyer must take one of n independent offers from the same unknown law.
+How much does the buyer lose, in the worst case, by not seeing future
+prices? We obtain the same order as for a buyer who knows the law, using
+only the horizon and the price range. We also quantify the cost of limiting
+the number of distinct acceptance prices before the last offer.</p>
+<p><strong>Problem.</strong> Observe n≥2 IID costs in [1,b] in sequence, take one irrevocably,
+forced to take the last if necessary. Compare expected cost to the expected
+minimum P, not the expectation of the realized ratio. Write V for the minimum
+expected online cost knowing the law. Set q=1−1/n, a=q^n, L=ln b and
+D=min(n,1+L). The two theorem bounds use absolute constants.</p>
+<p><strong>Contribution relative to prior work.</strong> For the same bounded IID offers
+and compulsory purchase, <a href="https://arxiv.org/html/2609.06464v1">Li and Wu</a>
+(Theorems 1.1 and 1.3, §6, Appendix C) give a no-sample schedule but leave
+a factor 1+L between b^a/(1+L) and b^a. We rescale their cutoffs and use
+one Hardy integral across all decisions to match the informed worst-case
+order uniformly in n and b. The two-sided bound for deterministic fixed
+schedules quantifies how many prices suffice to retain that order. Its
+converse does not cover randomized or adaptive schedules. The informed
+region is classical (§4); priority of the estimates remains unresolved.</p>
+<p><strong>Candidate theorem.</strong> Put R=b^a / D^(1−a). For every n≥2 and b≥1,</p>
+<p class="math"><math aria-label="R over two is at most the worst informed ratio, which is at most the no-sample minimax ratio, which is at most seventeen R"><mrow><mfrac><mi>R</mi><mn>2</mn></mfrac><mo>≤</mo><msub><mo>sup</mo><mtext>law</mtext></msub><mfrac><mi>V</mi><mi>P</mi></mfrac><mo>≤</mo></mrow><mrow><msub><mo>inf</mo><mi>π</mi></msub><msub><mo>sup</mo><mtext>law</mtext></msub><mfrac><msub><mi>C</mi><mi>π</mi></msub><mi>P</mi></mfrac><mo>≤</mo><mn>17</mn><mi>R</mi></mrow></math></p>
+<p>where π denotes the policy, C_policy is expected cost and the infimum is over policies knowing
+only b,n. No continuity assumption is needed. The last bound is attained
+as a guarantee by an explicit
+deterministic threshold policy. For bounded L use the unscaled Li–Wu schedule,
+and for large L use the rescaled one below. The reason is
+that the same survival function cannot saturate the separate Hölder bounds
+at all the dynamic-programming cutoffs. Only D scales need to be paid for.</p>
+</section>
+<section id="hard-law"><h2>1. A matching hard distribution</h2>
+<p>Write G(x)=Pr[X&gt;x]. The prophet pays P=1+∫₁ᵇ G^n and the online recursion
+is v₀=b, vᵢ=1+∫₁^{vᵢ₋₁} G, with V=vₙ. First suppose L≤n. Use survival
+G(x)=(Dx)^(−1/n) on [1,b), putting the residual masses at 1 and b.
+This is just max(1,Z/D) for Z drawn from Li–Wu §3.2 at endpoint Db.
+Then P=1+L/D≤2 and vᵢ≥D^(−1/n) vᵢ₋₁^q by integrating the lower bound
+G(vᵢ₋₁−) on the entire interval from zero. Iteration gives the claim.</p>
+<p>For L&gt;n the continuous law would waste mass between the n cutoffs. Start
+w₀=b and set wᵢ=n^(−1/n) wᵢ₋₁^q for i=1,…,n. If wₙ≤1 then the trivial
+ratio one suffices. Otherwise on [wᵢ,wᵢ₋₁) use the constant survival
+(n wᵢ₋₁)^(−1/n); on [1,wₙ) extend the innermost step. Each step costs
+at most 1/n of prophet integral, including the extension in the last step.
+By induction vᵢ≥wᵢ, since the survival below wᵢ₋₁ is at least wᵢ/wᵢ₋₁.
+Thus V/P≥wₙ/2=b^a/(2D^(1−a)).</p>
+</section>
+<section id="budgets"><h2>2. What is the price of limiting the number of thresholds?</h2>
+<p>Allow at most k distinct predetermined cutoffs before the compulsory last
+draw, 1≤k≤n−1. Accept at equality. Let W_k be the infimum over these
+deterministic law-independent schedules of their worst-case ratio. Divide
+n−1 into k positive integers m₁,…,m_k, balanced (differ by at most one),
+largest first. Append m_{k+1}=1 for the forced draw. Define</p>
+<p class="math">H = ∏_{j=1}^k (1+m_j/(n−1)),   E = q/H,<br>B = min(k+1,1+L),               T = (bB)^E/B.</p>
+<p><strong>Second candidate theorem:</strong> T/3 ≤ W_k ≤ 21T. This recovers the single
+threshold exponent q/2 (Li–Wu, Theorem 1.2) and gives E=a, B=D for
+k=n−1. Count the forced draw separately when comparing with their Appendix C.
+It is not a lower bound against randomized mixtures, adaptive thresholds
+or law-dependent schedules for restricted k.</p>
+<h3>A schedule-specific adversary</h3>
+<p>Clip cutoffs to [1,b] (accepting 1 cannot hurt), then sort increasingly.
+Indeed swapping consecutive cutoffs h&gt;l saves, conditional on arrival,
+Pr(l&lt;X≤h) Pr(X≤l) times the difference of the respective conditional means
+(zero for an empty event); the continuation probability is unchanged.
+Group equal pre-final cutoffs with multiplicities r_i, and append b even if
+already present. Write x_j for each cutoff, u_j=ln(B x_j) and</p>
+<p class="math">M = max_j [q u_j − Σ_{i&lt;j} r_i u_i/n].</p>
+<p>Each u_j ≤ (M+Σ_{i&lt;j} r_i u_i/n)/q. Hence the numerator on the right
+grows by at most a factor 1+r_j/(n−1) per block. Applying this through
+the final cutoff gives ln(Bb)≤MH/q: splitting a positive integer part
+in two increases the product, and balancing any pair increases it when
+their difference exceeds one. Thus exp(M)/B≥T.</p>
+<p>Take a maximizing j (never the second of duplicate b's unless all scores
+are zero, when take the first). Construct a law ending at x_j with
+G(x_i)≥(B x_i)^(−1/n) for i&lt;j and mass ≥(B x_j)^(−1/n) at x_j.
+If L≤k+1 truncate the earlier power law with D replaced by B at x_j;
+P≤1+L/B≤2. Otherwise B=k+1. For i&lt;j choose endpoints y_i strictly
+between x_i and x_{i+1}, at most 2x_i. Set y₀=1, y_j=x_j, and on
+[y_{i−1},y_i) use survival (B x_i)^(−1/n), i=1,…,j, zero thereafter.
+Each interval adds at most 2/B to P, hence P≤3. For x_j=1 simply use
+the point mass. Reaching block j and drawing x_j immediately contributes
+at least exp(M)/B to expected cost. This proves the restricted lower bound.</p>
+<h3>The shared-mass upper bound</h3>
+<p>For x&gt;0 define A(x)=(1/x)∫₀ˣ G and F(x)=x A(x)^n. Hölder gives F(x)≤P,
+but the required fact is an <strong>integrated</strong> bound</p>
+<p class="math">∫₀ᵇ F(x) dx/x ≤ (n/(n−1))^n P ≤ 4P.</p>
+<p>This is Hardy's inequality. Directly, integrate (∫₀ˣG)^n x^(−n) by parts,
+discard the nonpositive upper boundary term (the lower term vanishes), then
+apply Hölder to (n/(n−1))∫ A^(n−1)G.</p>
+<p>Take S=B for L≥16, otherwise S=1. Accept at or below θ_j throughout
+block j, where</p>
+<p class="math">θ_{k+1}=b,   ln(S θ_j)=ln(S θ_{j+1})/(1+m_j/(n−1)).</p>
+<p>All cutoffs are at least one since H≤e and L/e≥ln(1+L) for L≥16.
+For k=n−1 this is θ_j=(bS)^(q^(n−j))/S, precisely Li–Wu §4.3 at endpoint
+bS divided by S. Applying their guarantee directly to SX gives only (bS)^a
+for the ratio: the prophet cost scales too. The integrated estimate below
+recovers the missing factor S up to constants. Put t_j=(S θ_j)^q/S,
+so t₁=(bS)^E/S and t_{j+1}/t_j=(S θ_j)^(m_j/n).</p>
+<p>In one block abbreviate θ=θ_j, m=m_j, c=(Sθ)^(1/n), u=G(θ), y=cu,
+z=cA(θ), Z=max(1,z). Then 0≤u≤y≤z. With continuation charged at t_{j+1},
+the expected cost conditional on entering, divided by t_j, is</p>
+<p class="math">(z−y) Σ_{i=0}^{m−1} u^i + y^m ≤ Z^m.</p>
+<p>Indeed the accepted first moment is θ(A−u), including ties, and
+Z^m−y^m=(Z−y)Σ Z^{m−1−i}y^i dominates the first term. In the last
+block u=0 so no continuation is needed. By backward induction, inflating
+the continuation by any factor ≥1 inflates total cost by at most that
+factor. Consequently, with weights p_j=m_j/n, weighted AM–GM gives</p>
+<p class="math">C ≤ t₁ ∏ max(1,S F(θ_j))^p_j ≤ t₁ (1+S Σ p_j F(θ_j)).</p>
+<p>When S=1 the product itself is ≤P, giving C/P≤b^E≤17T for L&lt;16.
+Otherwise partition (0,b] at the cutoffs. With h_j=ln(θ_j/θ_{j−1})
+(h₁ infinite), monotonicity of A gives mass ∫ F(x) dx/x on interval j
+at least (1−exp(−h_j)) F(θ_j). For j&gt;1,</p>
+<p class="math">h_j = m_{j−1} ln(B θ_{j−1})/(n−1) ≥ p_j L/e,</p>
+<p>using the decreasing block sizes and H≤e. Since 1/(1−exp(−h))≤1+1/h,</p>
+<p class="math">B Σ p_j F(θ_j) ≤ 4P B (max p_j + e/L).</p>
+<p>Here (k+1)max p_j≤2: if m₁≥2 then n≥k(m₁−1)+2,
+and if m₁=1 all sizes are one. Thus C/P≤[1+4(2+17e/16)]T≤21T.
+For k=n−1 replace 2 by 1, giving ≤17R. The informed lower bound
+applies even against randomized policies by backward induction.</p>
+<p>Thus a single explicit deterministic policy, using neither samples nor the
+law, matches the worst-case order of the informed optimum simultaneously
+in n and b. This does not imply a constant ratio to the informed policy on
+each individual law.</p>
+</section>
+<section id="scale"><h2>3. The threshold scale matters</h2>
+<p>Here is a stress case for the actual unscaled policy, not just its published
+bound. Let L→∞ and n≥L², and use a two-point law on 1 and x=b^(q^(n−1)),
+with Pr[X=x]=x^(−1/n). The first unscaled threshold equals x, so its expected
+cost is at least x^q=b^a while P=1+(x−1)/x&lt;2. Thus the worst-case improvement
+factor grows as D^(1−a); the previously known policy cannot be rescued just
+by reanalyzing its guarantee. With strict inequality acceptance use x just
+below the threshold. On the other hand a law concentrated at a single point
+gives ratio one for every feasible forced policy. No distributional or field
+performance gain is inferred.</p>
+<p><strong>Threshold complexity.</strong> Write N=n−1. Along a sequence of instances there
+exist deterministic fixed schedules with at most k pre-final cutoffs attaining
+the informed worst-case order iff L(1/k−1/N) stays bounded. The comparison
+constant can depend on that uniform bound. Indeed
+ln(E/a)=Σ [m_j ln(1+1/N)−ln(1+m_j/N)] over pre-final
+blocks. Each bracket is between m_j(m_j−1)/(8N²) and m_j(m_j−1)/(2N²):
+sum successive drops of the log increments using 1/4≤−ln''(1+x)≤1
+on [0,1] (second derivative with respect to x). The sum of m_j(m_j−1)
+is at least N(N/k−1) by Cauchy and at most twice this: for N/k≥2 use
+m_j−1≤N/k; otherwise the sum is 2(N−k). Since 1/4≤a≤E≤1, E−a is thus
+comparable to 1/k−1/N. Now T/R=(bB)^(E−a)(D/B)^(1−a). If the condition
+holds then D/B is bounded: either k≥N/2 or L/k is bounded. Conversely
+T/R≥exp((E−a)L). In particular when L grows but L=o(n), order ln b
+cutoffs suffice and fewer by a diverging factor do not.</p>
+</section>
+<section id="region"><h2>4. What follows from the classical informed region?</h2>
+<p>For b&gt;1 write X=1+(b−1)U. Let t and p denote the optimal online cost and
+expected minimum for IID U in [0,1]. For rewards 1−U the corresponding
+optimal stopping value and expected maximum are 1−t and 1−p. Thus the
+complete IID region of <a href="https://doi.org/10.1016/0047-259X(86)90095-3">Kertz (1986)</a>
+already determines the exact informed answer. See also Saint-Mont (2002),
+<a href="https://doi.org/10.1006/jmva.2000.1972">A Simple Derivation of a Complicated Prophet Region</a>.
+If H_n(p) is the largest
+feasible t at p, then that answer is</p>
+<p class="math">sup_{0≤p≤1} [1+(b−1)H_n(p)] / [1+(b−1)p].</p>
+<p>Here H_n is the reflected inverse boundary, not the block product H.
+The following derivation evaluates its order directly from the feasible
+region, without assuming asymptotics from Kertz's recursive formulas.
+For 0&lt;p≤1 put J=ln(1/p), d=min(n,1+J). Uniformly,</p>
+<p class="math">H_n(p) ≍ (p/d)^(1−a),</p>
+<p>where ≍ means bounded above and below by absolute constant multiples.
+At p=0 both costs vanish. To see the upper bound, reuse G,A,F for U.
+Start v₀=1, v_{i+1}=v_i A(v_i), v_n=t. The values decrease weakly and</p>
+<p class="math">t = ∏_{i=0}^{n−1} F(v_i)^{q^(n−1−i)/n}.</p>
+<p>If J≤1 then F≤p suffices. If t≤p^(7/8), the bound also follows since
+1−a≤3/4 and exp(−J/8)(1+J)^(3/4) is bounded. Otherwise J&gt;1 and
+A(v_i)^n≤p/v_i≤p/t&lt;p^(1/8). Thus each interval [v_{i+1},v_i]
+contributes at least (1−exp(−J/(8n)))F(v_i) to the Hardy integral by
+monotonicity of A. Summing yields Σ F(v_i)≤4p(1+8n/J).
+The product weights sum to 1−a and are at most 1/n. Weighted AM–GM gives</p>
+<p class="math">t ≤ [4p(1+8n/J)/(n(1−a))]^(1−a) ≲ (p/d)^(1−a).</p>
+<p>Conversely take δ=p/(4d). Start w₀=1 and set w_{i+1}=δ^(1/n) w_i^q,
+so w_n=δ^(1−a). For d=n put survival w_{i+1}/w_i on [w_{i+1},w_i),
+i=0,…,n−1, extending the last interval down to zero. This costs at most
+nδ in prophet expectation. For d=1+J use survival min(1,(δ/x)^(1/n))
+on (0,1), costing δ(1+ln(1/δ))≤p since ln(4d)≤3d. In both cases survival
+is zero at 1 and at least w_{i+1}/w_i below w_i. Hence v_i≥w_i by induction.
+If the prophet expectation is p′&lt;p, replace U by λ+(1−λ)U with
+λ=(p−p′)/(1−p′); the minimum now has expectation p and t cannot decrease.
+At p=1 this adjustment gives the point mass at one.</p>
+<p>Substituting p=1/b gives the informed lower order R. For b≥2 and
+p≤b^(−1/2), d≥D/2, so the ratio is at most a constant times
+1+R (bp)^(1−a)/(1+bp), with R bounded away from zero since a≥1/4.
+For p&gt;b^(−1/2) use t≤p^(1−a) to bound the ratio by p^(−a)≤b^(a/2)=O(R).
+Bounded b is immediate. Thus the informed rate is an estimate of a classical
+boundary. This argument alone gives neither a law-independent stopping rule
+nor a lower bound with a restricted cutoff budget stronger than the informed one.</p>
+</section>
+<section id="scope"><h2>5. Scope, evidence and attribution</h2>
+<p>The unrestricted cutoffs and power-law example are rescalings, not new
+families. The joint guarantee uses the integral budget and block inequality;
+the restricted converse lets the adverse law depend on the deterministic
+schedule. No claim concerns optimal constants, dependent offers,
+unknown support, or observed purchasing savings.</p>
+<p><a href="https://arxiv.org/abs/2210.05634">The IID Prophet Inequality with Limited Flexibility</a>
+studies reward maximization. An α approximation to the reflected maximum
+only gives cost ≤αP+(1−α)b, not the asserted uniform rate for fixed α&lt;1.
+<a href="https://arxiv.org/abs/2411.19851">Livanos and Mehta</a> study fixed-law
+asymptotics; <a href="https://arxiv.org/abs/2611.39782">Azar and Biran</a> supply
+extra copies. <a href="https://arxiv.org/abs/2612.18802">The Price of Universality</a>
+allows knowledge of the distributions and varies utility and arrival order.
+These are different information or resource constraints.</p>
+<p>The Kertz region statement was checked against the abstract, not the full
+1986 text. The estimate in §4 is proved here, not attributed as a quoted
+asymptotic theorem. Priority remains unresolved. AI agents developed the arguments, wrote the diagnostics and prepared this note under founder direction. Model critiques are not independent human verification.</p>
+<p>Exact Python diagnostics cover finite cases only. In the accompanying
+<code>notes/prophet-00003</code> directory run <code>python3 -B -m unittest -v test_prophet</code>.
+The checks do not certify the proofs or the literature assessment.</p>
+<p><strong>Suggested citation.</strong> APORILUME. Buying before a deadline without knowing the price distribution. Research Note 00003, v0.1.0. https://aporilume.com/</p>
+</section>
+<p><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> for eligible text and original data · MIT for eligible code.</p>
+</div></article></main><footer><span>Beyond known answers. Beyond known questions.</span><a href="#top">Back to top ↑</a></footer>
+</body></html>

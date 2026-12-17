@@ -1,0 +1,6 @@
+test_atomic_laws (test_prophet.ProphetTests.test_atomic_laws) ... ok
+test_balancing (test_prophet.ProphetTests.test_balancing) ... ok
+test_control (test_prophet.ProphetTests.test_control) ... ok
+test_staircase (test_prophet.ProphetTests.test_staircase) ... ok
+
+OK · CPython 3.14.4 · 4 tests · elapsed time omitted

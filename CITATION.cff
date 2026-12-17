@@ -20,3 +20,10 @@ references:
     version: "v0.1.0"
     number: "00002"
     url: "https://github.com/tiqet/aporilume-research/releases/tag/note-002-v0.1.0"
+  - type: report
+    title: "Buying before a deadline without knowing the price distribution"
+    authors:
+      - name: APORILUME
+    version: "v0.1.0"
+    number: "00003"
+    url: "https://github.com/tiqet/aporilume-research/releases/tag/note-00003-v0.1.0"
