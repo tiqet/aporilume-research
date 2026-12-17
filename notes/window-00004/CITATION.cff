@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite APORILUME Research Note 00004, v0.1.0, https://aporilume.com/ and the accompanying diagnostics when used."
+title: "The cost of protecting every time window"
+authors:
+  - name: APORILUME
+    website: "https://aporilume.com/"
+version: "v0.1.0"
+url: "https://aporilume.com/"
+repository-code: "https://github.com/tiqet/aporilume-research"
+preferred-citation:
+  type: report
+  authors:
+    - name: APORILUME
+  title: "The cost of protecting every time window"
+  version: "v0.1.0"
+  number: "00004"
+  url: "https://github.com/tiqet/aporilume-research/releases/tag/note-00004-v0.1.0"

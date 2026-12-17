@@ -2,6 +2,12 @@
 
 Research notes use permanent five-digit identifiers. Notes 00001 and 00002 were originally issued as 001 and 002; those numbers remain valid historical aliases. Published versions, original PDFs, repository paths and release tags are retained. Identifiers are never reused; corrected, superseded or withdrawn notes retain their identity and history.
 
+## Research Note 00004 · December 2026
+
+[Research Note 00004: The cost of protecting every time window](notes/window-00004/note.md) · [Read online](https://aporilume.com/window-00004.html) · [Download PDF](https://github.com/tiqet/aporilume-research/releases/download/note-00004-v0.1.0/window-00004-v0.1.0.pdf) · [Download ZIP](https://github.com/tiqet/aporilume-research/releases/download/note-00004-v0.1.0/aporilume-00004-v0.1.0.zip) · [Release](https://github.com/tiqet/aporilume-research/releases/tag/note-00004-v0.1.0)
+
+**Candidate contribution and limits.** [Gui, Barber and Ma](https://arxiv.org/html/2611.21542) study disagreement with a calibrated oracle under prefix constraints. We estimate the cost of a one-sided limit on misses in every window, identify when the square-root rate survives and give a compressed guard. The disjoint loss formula and scan scales have precedents. The guarantee does not ensure narrow prediction sets or the same risk under drift. Priority is unresolved. Not independently human-reviewed. [Reproduce the finite checks](notes/window-00004/README.md).
+
 ## Research Note 00003 · December 2026
 
 [Research Note 00003: Buying before a deadline without knowing the price distribution](notes/prophet-00003/note.md) · [Read online](https://aporilume.com/prophet-00003.html) · [Download PDF](https://github.com/tiqet/aporilume-research/releases/download/note-00003-v0.1.0/prophet-00003-v0.1.0.pdf) · [Download ZIP](https://github.com/tiqet/aporilume-research/releases/download/note-00003-v0.1.0/aporilume-00003-v0.1.0.zip) · [Release](https://github.com/tiqet/aporilume-research/releases/tag/note-00003-v0.1.0)
@@ -47,5 +53,7 @@ APORILUME. Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Ed
 APORILUME. Binary Two-Deletion Codes via Closure of Local Edit Rules. Research Note 00002, v0.1.0. https://aporilume.com/
 
 APORILUME. Buying before a deadline without knowing the price distribution. Research Note 00003, v0.1.0. https://aporilume.com/
+
+APORILUME. The cost of protecting every time window. Research Note 00004, v0.1.0. https://aporilume.com/
 
 [Citation metadata](CITATION.cff) · [Licenses](LICENSE.md)

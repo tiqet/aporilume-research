@@ -27,3 +27,10 @@ references:
     version: "v0.1.0"
     number: "00003"
     url: "https://github.com/tiqet/aporilume-research/releases/tag/note-00003-v0.1.0"
+  - type: report
+    title: "The cost of protecting every time window"
+    authors:
+      - name: APORILUME
+    version: "v0.1.0"
+    number: "00004"
+    url: "https://github.com/tiqet/aporilume-research/releases/tag/note-00004-v0.1.0"

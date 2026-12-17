@@ -1,0 +1,6 @@
+test_compressed_guard (test_window_coverage.WindowTests.test_compressed_guard) ... ok
+test_control (test_window_coverage.WindowTests.test_control) ... ok
+test_exhaustive (test_window_coverage.WindowTests.test_exhaustive) ... ok
+test_expectations (test_window_coverage.WindowTests.test_expectations) ... ok
+
+OK · CPython 3.14.4 · 4 tests · elapsed time omitted
