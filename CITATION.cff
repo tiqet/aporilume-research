@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the specific APORILUME research note and version used. See the catalog for individual citations."
+message: "Please cite the permanent five-digit research note identifier and version. Original identifiers 001 and 002 remain valid aliases."
 title: "APORILUME: Open Research Intelligence"
 authors:
   - name: APORILUME
@@ -11,12 +11,12 @@ references:
     authors:
       - name: APORILUME
     version: "v0.1.0"
-    number: "001"
+    number: "00001"
     url: "https://github.com/tiqet/aporilume-research/releases/tag/v0.1.0"
   - type: report
     title: "Binary Two-Deletion Codes via Closure of Local Edit Rules"
     authors:
       - name: APORILUME
     version: "v0.1.0"
-    number: "002"
+    number: "00002"
     url: "https://github.com/tiqet/aporilume-research/releases/tag/note-002-v0.1.0"

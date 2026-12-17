@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects — APORILUME</title>
-<meta name="description" content="Research Note 001. A candidate deterministic multigrid theorem for graphs with a sublinear planar edge deletion budget, with proof and reproducible diagnostics.">
+<meta name="description" content="Research Note 00001. A candidate deterministic multigrid theorem for graphs with a sublinear planar edge deletion budget, with proof and reproducible diagnostics.">
 <link rel="canonical" href="https://aporilume.com/amg-001.html">
 <style>*{box-sizing:border-box}
 html{background:#fcfbf7;color:#172d32;scroll-padding-top:1.6rem}
@@ -72,11 +72,12 @@ h3{font-weight:bold;font-size:1.04em;break-after:avoid}li{margin-bottom:.8em}hea
 </style></head>
 <body id="top"><a class="skip" href="#result">Skip to the theorem</a>
 <header><a href="index.html"><strong>APORILUME</strong></a><span>Open Research Intelligence</span></header>
-<main><p class="back-link"><a href="index.html">← Research notes</a></p><p class="meta">Research Note 001 &nbsp; / &nbsp; <time datetime="2026-12">December 2026</time> &nbsp; / &nbsp; v0.1.0</p>
+<main><p class="back-link"><a href="index.html">← Research notes</a></p><p class="meta">Research Note 00001 &nbsp; / &nbsp; <time datetime="2026-12">December 2026</time> &nbsp; / &nbsp; v0.1.0</p>
+<p class="status">Originally issued as Research Note 001. The original PDF and versioned citations retain that identifier.</p>
 <h1>Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects</h1><p class="status">Candidate theorem · Not independently human-reviewed · Novelty undetermined</p>
 <p class="abstract">A planar network can contain a dense nonplanar core after relatively few edges are added. Can one build a linear-work approximate inverse without first locating those edges? We propose a deterministic construction. It counts distinct boundary vertices rather than cut edges, groups small components that share hubs, and stops coarsening while the remaining problem is still sparse. This leaves enough work for repeated calls to a more expensive general solver.</p>
 <div class="tools"><a href="amg-001-v0.1.0.pdf">Read PDF</a><a href="https://github.com/tiqet/aporilume-research/tree/v0.1.0/notes/amg-001">Code and results</a><a href="https://github.com/tiqet/aporilume-research/releases/tag/v0.1.0">Release v0.1.0</a></div>
-<article aria-label="Research Note 001"><nav aria-label="Table of contents"><b>Contents</b><a href="#result">1. Result and assumptions</a><a href="#local">2. Local compression</a><a href="#witness">3. A · Supplied deletion set</a><a href="#bounded">4. B · Bounded degree</a><a href="#partition">5. C · Arbitrary degree</a><a href="#stop">6. Stopping without a witness</a><a href="#cycle">7. Symmetric polynomial cycle</a><a href="#terminal">8. Terminal operator</a><a href="#evidence">9. Evidence and limitations</a><a href="#references">10. References</a><a href="#citation">11. Recommended citation</a><a href="index.html">All research notes</a></nav><div>
+<article aria-label="Research Note 00001"><nav aria-label="Table of contents"><b>Contents</b><a href="#result">1. Result and assumptions</a><a href="#local">2. Local compression</a><a href="#witness">3. A · Supplied deletion set</a><a href="#bounded">4. B · Bounded degree</a><a href="#partition">5. C · Arbitrary degree</a><a href="#stop">6. Stopping without a witness</a><a href="#cycle">7. Symmetric polynomial cycle</a><a href="#terminal">8. Terminal operator</a><a href="#evidence">9. Evidence and limitations</a><a href="#references">10. References</a><a href="#citation">11. Recommended citation</a><a href="index.html">All research notes</a></nav><div>
 <section id="result"><h2>1. Result and assumptions</h2>
 <p>Fix c ≥ 0 and 0 &lt; δ ≤ 1. Let A be a real symmetric weakly chained diagonally dominant M-matrix (SWCDDM) of order N: off-diagonal entries are nonpositive, Aᵢᵢ ≥ Σ<sub>j≠i</sub> |Aᵢⱼ|, and every weak row has a path of nonzero off-diagonals to a strict row. Require |Aᵢⱼ| ≤ N<sup>c</sup> and integral N<sup>c</sup> |Aᵢⱼ| for all entries. Deleting at most p ≤ N<sup>1−δ</sup> edges from the off-diagonal support must leave a planar graph. “Sublinear” here requires this fixed power saving, not merely p = o(N).</p>
 <p><strong>Candidate theorem.</strong> In exact real arithmetic, including square roots and the arithmetic model of the imported solver, deterministic O(N log(2N)) setup yields a fixed symmetric linear map Z with O(N) work per application and the following quadratic-form bounds:</p>
@@ -334,7 +335,7 @@ near-linear, theorem only at polynomially sublinear size. No finite precision cl
 <p>[8] AIM 040. <a href="https://github.com/MColbrook/AIM/blob/main/problems/040-universal-algebraic-multigrid.md">Uniformly effective algebraic multigrid for diagonally dominant systems</a>. Status review, 15 October 2026. Secondary source.</p>
 </section>
 <section id="citation"><h2>11. Recommended citation</h2>
-<p>APORILUME. Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects. Research Note 001, v0.1.0. https://aporilume.com/</p>
+<p>APORILUME. Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects. Research Note 00001, v0.1.0. https://aporilume.com/</p>
 <p><a href="https://github.com/tiqet/aporilume-research/releases/tag/v0.1.0">Versioned release and reproducibility files</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> for eligible text and original data · MIT for eligible code.</p>
 </section>
 </div></article></main>

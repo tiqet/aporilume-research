@@ -1,23 +1,25 @@
 # APORILUME · Open Research Intelligence
 
-## Research Note 002 · December 2026
+Research notes use permanent five-digit identifiers. Notes 00001 and 00002 were originally issued as 001 and 002; those numbers remain valid historical aliases. Published versions, original PDFs, repository paths and release tags are retained. Identifiers are never reused; corrected, superseded or withdrawn notes retain their identity and history.
 
-[Research Note 002: Binary Two-Deletion Codes via Closure of Local Edit Rules](notes/deletions-002/note.md) · [PDF](docs/deletions-002-v0.1.0.pdf) · [Website](https://aporilume.com/deletions-002.html) · [Release](https://github.com/tiqet/aporilume-research/releases/tag/note-002-v0.1.0)
+## Research Note 00002 · December 2026
+
+[Research Note 00002: Binary Two-Deletion Codes via Closure of Local Edit Rules](notes/deletions-002/note.md) · [PDF](docs/deletions-002-v0.1.0.pdf) · [Website](https://aporilume.com/deletions-002.html) · [Release](https://github.com/tiqet/aporilume-research/releases/tag/note-002-v0.1.0)
 
 Candidate results, not independently human-reviewed. The fixed-slack code is uniform polynomial time. The coefficient-three variants require more time or nonuniform advice. [Reproduce the rank diagnostics](notes/deletions-002/README.md); these are not an encoder implementation.
 
 
-**Contribution (002):** Candidate contribution: deterministic polynomial-time unique decoding and indexing with redundancy (3+ε) log₂ n + Oε(log log n) for fixed ε>0, improving the leading coefficient four of the cited explicit constructions. Coefficient three was previously achieved existentially; our coefficient-three variants require quasipolynomial time or polynomial advice. Novelty is unconfirmed.
+**Contribution (00002):** Candidate contribution: deterministic polynomial-time unique decoding and indexing with redundancy (3+ε) log₂ n + Oε(log log n) for fixed ε>0, improving the leading coefficient four of the cited explicit constructions. Coefficient three was previously achieved existentially; our coefficient-three variants require quasipolynomial time or polynomial advice. Novelty is unconfirmed.
 
-## Research Note 001 · December 2026
+## Research Note 00001 · December 2026
 
-[Research Note 001: Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects](notes/amg-001/note.md) · [PDF](docs/amg-001-v0.1.0.pdf) · [Website](https://aporilume.com/amg-001.html) · [Release](https://github.com/tiqet/aporilume-research/releases/tag/v0.1.0)
+[Research Note 00001: Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects](notes/amg-001/note.md) · [PDF](docs/amg-001-v0.1.0.pdf) · [Website](https://aporilume.com/amg-001.html) · [Release](https://github.com/tiqet/aporilume-research/releases/tag/v0.1.0)
 
 Candidate theorem · Not independently human-reviewed · Novelty undetermined. The theorem is restricted to a polynomially small fraction of exceptional edges. No full solver is included.
 
-**Contribution (001):** Candidate contribution: extends the cited planar multigrid approach to polynomially sparse nonplanar edge defects, including an unknown deletion set and unbounded degree, with a deterministic exact-arithmetic work bound. It does not solve general AMG or demonstrate practical speed. Novelty is unconfirmed.
+**Contribution (00001):** Candidate contribution: extends the cited planar multigrid approach to polynomially sparse nonplanar edge defects, including an unknown deletion set and unbounded degree, with a deterministic exact-arithmetic work bound. It does not solve general AMG or demonstrate practical speed. Novelty is unconfirmed.
 
-## Reproduce the one-level checks for Note 001
+## Reproduce the one-level checks for Note 00001
 
 From the unpacked v0.1.0 release root, using CPython 3.14.4 on Linux and only the standard library:
 
@@ -34,8 +36,8 @@ Expect five passing tests and no diff. There is no random seed or external input
 
 ## Citation and reuse
 
-APORILUME. Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects. Research Note 001, v0.1.0. https://aporilume.com/
+APORILUME. Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects. Research Note 00001, v0.1.0. https://aporilume.com/
 
-APORILUME. Binary Two-Deletion Codes via Closure of Local Edit Rules. Research Note 002, v0.1.0. https://aporilume.com/
+APORILUME. Binary Two-Deletion Codes via Closure of Local Edit Rules. Research Note 00002, v0.1.0. https://aporilume.com/
 
 [Citation metadata](CITATION.cff) · [Licenses](LICENSE.md)
