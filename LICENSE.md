@@ -1,11 +1,13 @@
 # Scope of licenses
 
-APORILUME licenses the research note, website prose and original diagnostic
+APORILUME licenses the research notes, website prose and original diagnostic
 results under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 to the extent it holds applicable rights. Credit APORILUME, identify the version,
 link to https://aporilume.com/ and the license, and indicate any changes.
 
 APORILUME. Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects. Research Note 001, v0.1.0. https://aporilume.com/
+
+APORILUME. Binary Two-Deletion Codes via Closure of Local Edit Rules. Research Note 002, v0.1.0. https://aporilume.com/
 
 The MIT license below covers eligible original Python, HTML markup and CSS.
 Neither grant covers third-party works or provides rights APORILUME does not hold.
