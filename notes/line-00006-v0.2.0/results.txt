@@ -1,0 +1,19 @@
+Note 00006 v0.2.0 · deterministic checks · CPython 3.14.4, Linux x86-64
+
+Root discovery: 21 passed (5 atomic, 5 certificate, 2 source cut, 1 Greedy, 3 local frames, 5 reservation).
+Engineering discovery: 17 passed (includes the same 5 certificate checks).
+Engineering verification and optional replay with GCC C17: exit 0.
+756 C checks match the Python oracle and recorded rows across 84 inputs.
+
+Recorded outcomes (FAIL means an experimental criterion was missed):
+Guard dev 48 rows; fresh 112 rows; stress 34 rows.
+Open Run vs own flat, first environment: Greedy FAIL, GuardP PASS, C8 PASS.
+Second environment, run: Greedy PASS, GuardP FAIL, C8 PASS.
+Ordinary nonroot visits / immediate vetoes: Veto 16202 / 45, Memo 9048 / 23.
+Fixed / mixed stress maxima: Veto 9312 / 7600, Memo 9312 / 7768.
+Ordinary transport delivered 3511, minimum margin −350592668 ns.
+Wave delivered 6600, minimum margin 1431998793 ns.
+Stream delivered 2401, minimum margin −379159895 ns.
+Pacing failed. No comparative end-to-end conclusion.
+
+See engineering/data for retained measurements and engineering/README.md for scope.

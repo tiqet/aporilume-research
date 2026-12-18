@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "APORILUME (2026). Local packet forwarding on a directed line: competitive guarantees and limits of local information. Research Note 00006, v0.2.0. Unreviewed research note. https://github.com/tiqet/aporilume-research/releases/tag/note-00006-v0.2.0 APORILUME is the issuing research project."
+title: "Local packet forwarding on a directed line: competitive guarantees and limits of local information"
+authors:
+  - name: APORILUME
+    website: "https://aporilume.com/"
+version: "v0.2.0"
+url: "https://github.com/tiqet/aporilume-research/releases/tag/note-00006-v0.2.0"
+repository-code: "https://github.com/tiqet/aporilume-research"
+date-released: "2026-12-18"
+preferred-citation:
+  type: report
+  authors:
+    - name: APORILUME
+  title: "Local packet forwarding on a directed line: competitive guarantees and limits of local information"
+  version: "v0.2.0"
+  number: "00006"
+  year: 2026
+  notes: "Unreviewed research note"
+  url: "https://github.com/tiqet/aporilume-research/releases/tag/note-00006-v0.2.0"

@@ -6,11 +6,13 @@ Research notes use permanent five-digit identifiers. Notes 00001 and 00002 were 
 
 Independent scrutiny is welcome. Please include the note number, version, section or equation, and supporting reasoning or references. [Email research@aporilume.com](mailto:research@aporilume.com?subject=APORILUME%3A%20scientific%20feedback) for private feedback, [open a public GitHub issue](https://github.com/tiqet/aporilume-research/issues/new?title=APORILUME%3A%20scientific%20feedback&body=Research%20Note%20number%3A%0AVersion%3A%0ASection%20%2F%20equation%20%2F%20code%20location%3A%0A%0AObservation%20or%20suspected%20error%3A%0A%0AReasoning%2C%20evidence%20or%20proposed%20correction%3A%0A%0ARelated%20references%20(if%20any)%3A%0A) for scientific discussion, or [submit a pull request](https://github.com/tiqet/aporilume-research/pulls) for a concrete correction. Confirmed corrections are documented in new versions; original versions remain available. Contributors are acknowledged with their consent.
 
-## Research Note 00006 · December 2026 · Unreviewed research note
+## Research Note 00006 · v0.2.0 · December 2026 · Unreviewed research note
 
-[Research Note 00006: Local packet forwarding on a directed line with a constant competitive ratio](notes/line-00006/note.md) · [Read online](https://aporilume.com/line-00006.html) · [Download PDF](https://github.com/tiqet/aporilume-research/releases/download/note-00006-v0.1.0/line-00006-v0.1.0.pdf) · [Download ZIP](https://github.com/tiqet/aporilume-research/releases/download/note-00006-v0.1.0/aporilume-00006-v0.1.0.zip) · [Release](https://github.com/tiqet/aporilume-research/releases/tag/note-00006-v0.1.0)
+[Research Note 00006: Local packet forwarding on a directed line: competitive guarantees and limits of local information](notes/line-00006-v0.2.0/note.md) · [Read online](https://aporilume.com/line-00006.html) · [Download PDF](https://github.com/tiqet/aporilume-research/releases/download/note-00006-v0.2.0/line-00006-v0.2.0.pdf) · [Download ZIP](https://github.com/tiqet/aporilume-research/releases/download/note-00006-v0.2.0/aporilume-00006-v0.2.0.zip) · [Release](https://github.com/tiqet/aporilume-research/releases/tag/note-00006-v0.2.0)
 
-**Candidate contribution and limits.** Antoniadis et al. gave guarantees with extra speed. At unit capacity, our local rule keeps maximum flow time below ten times the offline optimum without knowing it. It requires synchronized ticks and router coordinates, not messages between routers. We also give a counterexample to the general Greedy conjecture of Boyar et al. The factor is not claimed tight; priority is unresolved.
+**Candidate contribution and limits.** Antoniadis et al. gave guarantees with extra speed. At unit rate, threshold-two Guard reduces our previous bound from below ten to below eight times optimum for unit packets. For atomic packets of sizes 1, P and P+1, the worst-case expected ratio to optimum grows at least linearly with line length k for arrival-local policies. P grows with k. This is not a fixed-size-cap or centralized lower bound. Priority is unresolved.
+
+[Previous edition: Local packet forwarding on a directed line with a constant competitive ratio (v0.1.0)](https://github.com/tiqet/aporilume-research/releases/tag/note-00006-v0.1.0)
 
 ## Research Note 00005 · December 2026 · Unreviewed research note
 
@@ -73,6 +75,8 @@ APORILUME. Buying before a deadline without knowing the price distribution. Rese
 APORILUME. The cost of protecting every time window. Research Note 00004, v0.1.0. https://aporilume.com/
 
 APORILUME (2026). The cost of restricting an estimator to sample-dependent linear weights. Research Note 00005, v0.1.0. Unreviewed research note. https://github.com/tiqet/aporilume-research/releases/tag/note-00005-v0.1.0
+
+APORILUME (2026). Local packet forwarding on a directed line: competitive guarantees and limits of local information. Research Note 00006, v0.2.0. Unreviewed research note. https://github.com/tiqet/aporilume-research/releases/tag/note-00006-v0.2.0
 
 APORILUME (2026). Local packet forwarding on a directed line with a constant competitive ratio. Research Note 00006, v0.1.0. Unreviewed research note. https://github.com/tiqet/aporilume-research/releases/tag/note-00006-v0.1.0
 
