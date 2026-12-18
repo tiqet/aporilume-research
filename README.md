@@ -2,6 +2,10 @@
 
 Research notes use permanent five-digit identifiers. Notes 00001 and 00002 were originally issued as 001 and 002; those numbers remain valid historical aliases. Published versions, original PDFs, repository paths and release tags are retained. Identifiers are never reused; corrected, superseded or withdrawn notes retain their identity and history.
 
+## Scientific feedback
+
+Independent scrutiny is welcome. Please include the note number, version, section or equation, and supporting reasoning or references. [Email research@aporilume.com](mailto:research@aporilume.com?subject=APORILUME%3A%20scientific%20feedback) for private feedback, [open a public GitHub issue](https://github.com/tiqet/aporilume-research/issues/new?title=APORILUME%3A%20scientific%20feedback&body=Research%20Note%20number%3A%0AVersion%3A%0ASection%20%2F%20equation%20%2F%20code%20location%3A%0A%0AObservation%20or%20suspected%20error%3A%0A%0AReasoning%2C%20evidence%20or%20proposed%20correction%3A%0A%0ARelated%20references%20(if%20any)%3A%0A) for scientific discussion, or [submit a pull request](https://github.com/tiqet/aporilume-research/pulls) for a concrete correction. Confirmed corrections are documented in new versions; original versions remain available. Contributors are acknowledged with their consent.
+
 ## Research Note 00005 · December 2026 · Unreviewed research note
 
 [Research Note 00005: The cost of restricting an estimator to sample-dependent linear weights](notes/semilinear-00005/note.md) · [Read online](https://aporilume.com/semilinear-00005.html) · [Download PDF](https://github.com/tiqet/aporilume-research/releases/download/note-00005-v0.1.0/semilinear-00005-v0.1.0.pdf) · [Download ZIP](https://github.com/tiqet/aporilume-research/releases/download/note-00005-v0.1.0/aporilume-00005-v0.1.0.zip) · [Release](https://github.com/tiqet/aporilume-research/releases/tag/note-00005-v0.1.0)
