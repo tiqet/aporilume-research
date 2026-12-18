@@ -1,25 +1,27 @@
-/* Keep the paper palette and typography. Never hide the three main actions. */
-.current { white-space: nowrap; }
-.tools:has(+ .versions) { margin-bottom: 0; }
-.versions { margin: 0 0 1.15rem; font: 1rem/1.5 Arial, sans-serif; }
-.versions summary { width: fit-content; padding: .65rem 0; min-height: 44px; }
-.versions summary:hover { text-decoration: underline; }
-.versions ol { list-style: none; padding: 0; margin: 0; }
-.versions li { border-left: 2px solid #8eaaa3; padding: .65rem 1rem .25rem; }
-.versions li:first-child { border-color: #005949; background: #edf2ed; }
-.versions p { margin: .25rem 0; max-width: 65ch; }
-.versions [role="group"] { display: flex; flex-wrap: wrap; column-gap: 1rem; }
-.versions a { display: inline-flex; align-items: center; min-height: 44px; }
-@media print { .versions { display: none; } }
+/* Keep actions in normal reading and tab order. */
+.tools:has(+ .resources) { margin-bottom: 0; }
+.resources {
+  display:flex; flex-wrap:wrap; column-gap:1rem; align-items:center;
+  font: .95rem/1.45 Arial,sans-serif; margin-bottom:.5rem;
+}
+.resources a, .scientific-feedback a { display:inline-flex; align-items:center; min-height:44px; }
+.resources a:first-child { font-weight:600; }
+nav.editions {
+  display:flex; position:static; flex-wrap:wrap; align-items:center; gap:0 1.15rem;
+  margin:1rem 0; padding:.35rem 0; border-block:1px solid #aeb9b5;
+  color:#48595c; max-height:none; overflow:visible;
+}
+.editions strong { color:#172d32; }
+.editions a { font-size:1rem; }
+@media (max-width:40rem) { nav.editions { gap:0 .7rem; font-size:.9rem; } nav.editions a { font-size:.9rem; } }
+#cite-edition:target { outline:2px solid #005949; outline-offset:3px; }
+.context { white-space:pre-wrap; overflow-wrap:anywhere; user-select:all; font-size:.9em; }
+.context:focus-visible { outline:3px solid #ac4a20; }
+.scientific-feedback { overflow-wrap:anywhere; }
+@media print { nav.editions,.resources { display:none; } }
 summary { cursor: pointer; color: #005949; }
 summary:focus-visible { outline: 3px solid #ac4a20; outline-offset: 3px; }
-.jump { font: 1rem/1.5 Arial, sans-serif; margin-bottom: 1rem; }
-.jump summary, .tools summary { padding: .65rem 0; min-height: 44px; }
-.catalog h1 { margin: 1.65rem 0 .55rem; }
-.catalog > .status { margin-bottom: .35rem; }
-.catalog .note-index { margin: .25rem 0; }
-.catalog section[id^="note-"] { padding: 1.65rem 0 1rem; }
-.catalog .meta, main > .meta { letter-spacing: .065em; line-height: 1.65; }
+main > .meta { letter-spacing: .065em; line-height: 1.65; }
 .catalog h2 a { color: #172d32; text-decoration: none; }
 .catalog h2 a:hover { text-decoration: underline; }
 .catalog .question { font-size: 1.15em; line-height: 1.4; margin: .7rem 0; }
@@ -27,9 +29,6 @@ summary:focus-visible { outline: 3px solid #ac4a20; outline-offset: 3px; }
 .tools > a { border: 1px solid #8eaaa3; padding: .5rem .85rem; text-decoration: none; }
 .tools > a:hover { background: #e4efea; }
 .tools > a:first-child { border-color: #005949; }
-.tools details { margin-left: .35rem; }
-.tools details a { display: flex; min-height: 44px; }
-.tools details summary { text-decoration: underline; text-underline-offset: .2em; }
 article .math {
   white-space: pre-wrap;
   line-height: 1.65;
@@ -41,20 +40,18 @@ article .math {
 article .claim { padding: .45rem 1rem; background: #f0f3ed; }
 article p:has(> strong:first-child) { margin-top: 1.25rem; }
 @media (max-width: 40rem) {
-  .catalog section[id^="note-"] { padding-block: 1.1rem .7rem; }
-  .catalog .question { font-size: 1.06em; }
   .catalog .tools, main > .tools {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: .45rem;
   }
   .tools > a { justify-content: center; padding-inline: .25rem; text-align: center; }
-  .tools > a:first-child, .tools details { grid-column: 1 / -1; margin: 0; }
+  .tools > a:first-child { grid-column: 1 / -1; margin: 0; }
   .meta { text-transform: none; }
   article .math { font-size: 1rem; padding: .6rem; }
 }
 @media print {
-  .jump, .catalog .tools, main > .tools { display: none; }
+  .catalog .tools, main > .tools { display: none; }
   article .math { font-size: 10pt; padding: 4pt 6pt; break-inside: avoid; }
   article .claim { break-inside: avoid; }
 }
