@@ -1,4 +1,16 @@
 /* Keep the paper palette and typography. Never hide the three main actions. */
+.current { white-space: nowrap; }
+.tools:has(+ .versions) { margin-bottom: 0; }
+.versions { margin: 0 0 1.15rem; font: 1rem/1.5 Arial, sans-serif; }
+.versions summary { width: fit-content; padding: .65rem 0; min-height: 44px; }
+.versions summary:hover { text-decoration: underline; }
+.versions ol { list-style: none; padding: 0; margin: 0; }
+.versions li { border-left: 2px solid #8eaaa3; padding: .65rem 1rem .25rem; }
+.versions li:first-child { border-color: #005949; background: #edf2ed; }
+.versions p { margin: .25rem 0; max-width: 65ch; }
+.versions [role="group"] { display: flex; flex-wrap: wrap; column-gap: 1rem; }
+.versions a { display: inline-flex; align-items: center; min-height: 44px; }
+@media print { .versions { display: none; } }
 summary { cursor: pointer; color: #005949; }
 summary:focus-visible { outline: 3px solid #ac4a20; outline-offset: 3px; }
 .jump { font: 1rem/1.5 Arial, sans-serif; margin-bottom: 1rem; }
