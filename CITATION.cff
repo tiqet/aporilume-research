@@ -43,3 +43,12 @@ references:
     year: 2026
     notes: "Unreviewed research note"
     url: "https://github.com/tiqet/aporilume-research/releases/tag/note-00005-v0.1.0"
+  - type: report
+    title: "Local packet forwarding on a directed line with a constant competitive ratio"
+    authors:
+      - name: APORILUME
+    version: "v0.1.0"
+    number: "00006"
+    year: 2026
+    notes: "Unreviewed research note"
+    url: "https://github.com/tiqet/aporilume-research/releases/tag/note-00006-v0.1.0"
