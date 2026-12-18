@@ -71,6 +71,14 @@ h3{font-weight:bold;font-size:1.04em;break-after:avoid}li{margin-bottom:.8em}hea
 </style><link rel="stylesheet" href="citation.css">
 <script defer src="citation.js"></script>
 <link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="reader.css">
+<meta name="citation_title" content="Binary Two-Deletion Codes via Closure of Local Edit Rules">
+<meta name="citation_publisher" content="APORILUME">
+<meta name="citation_technical_report_number" content="00002">
+<meta name="citation_publication_date" content="2026/12/17">
+<meta name="citation_pdf_url" content="https://aporilume.com/deletions-002-v0.1.0.pdf">
+<meta name="citation_abstract_html_url" content="https://aporilume.com/deletions-002.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Binary Two-Deletion Codes via Closure of Local Edit Rules", "url": "https://aporilume.com/deletions-002.html", "identifier": "Research Note 00002", "version": "v0.1.0", "datePublished": "2026-12-17", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "APORILUME", "url": "https://aporilume.com/"}, "creativeWorkStatus": "Unreviewed research note", "sameAs": "https://github.com/tiqet/aporilume-research/releases/tag/note-002-v0.1.0", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://aporilume.com/deletions-002-v0.1.0.pdf"}}</script>
 </head>
 <body id="top"><a class="skip" href="#content">Skip to content</a>
 <header>
@@ -79,10 +87,10 @@ h3{font-weight:bold;font-size:1.04em;break-after:avoid}li{margin-bottom:.8em}hea
   <a class="feedback-top" href="#scientific-feedback">Scientific feedback</a>
   <a class="github-link" href="https://github.com/tiqet/aporilume-research" aria-label="APORILUME research repository on GitHub" title="GitHub repository"><img src="github-mark.svg" width="24" height="24" alt=""></a>
 </header>
-<main id="content"><p class="back-link"><a href="index.html">← Research notes</a></p><p class="meta">Research Note 00002 &nbsp; / &nbsp; <time datetime="2026-12">December 2026</time> &nbsp; / &nbsp; v0.1.0</p>
+<main id="content"><p class="back-link"><a href="index.html">← Research notes</a></p><p class="meta">Research Note 00002 &nbsp; / &nbsp; Coding theory &nbsp; / &nbsp; <time datetime="2026-12">December 2026</time> &nbsp; / &nbsp; v0.1.0</p>
 <p class="status">Originally issued as Research Note 002. The original PDF and versioned citations retain that identifier.</p><h1>Binary Two-Deletion Codes via Closure of Local Edit Rules</h1>
 <p class="status">Candidate results for critical review. No independent human verification or priority claim.</p>
-<div class="tools"><a href="#claims">Read online</a><a href="deletions-002-v0.1.0.pdf" download>Download PDF</a><a href="https://github.com/tiqet/aporilume-research/releases/download/note-002-v0.1.0/aporilume-00002-v0.1.0.zip">Download ZIP</a><a href="https://github.com/tiqet/aporilume-research/tree/note-002-v0.1.0/notes/deletions-002">Code and results</a><a href="https://github.com/tiqet/aporilume-research/releases/tag/note-002-v0.1.0">Release v0.1.0</a></div>
+<div class="tools"><a href="#claims">Read online</a><a href="deletions-002-v0.1.0.pdf" download>Download PDF</a><a href="https://github.com/tiqet/aporilume-research/releases/download/note-002-v0.1.0/aporilume-00002-v0.1.0.zip">Download ZIP</a><details><summary>Research files</summary><a href="https://github.com/tiqet/aporilume-research/tree/note-002-v0.1.0/notes/deletions-002">Code and results</a><a href="https://github.com/tiqet/aporilume-research/releases/tag/note-002-v0.1.0">Release v0.1.0</a></details></div>
 <article aria-label="Research Note 00002"><nav aria-label="Table of contents"><b>Contents</b><a href="#claims">1. Results</a><a href="#catalogue">2. Payloads and local catalogue</a><a href="#closure">3. Common color equation</a><a href="#certificates">4. Failure certificates</a><a href="#seed">5. Seed family</a><a href="#encoder">6. Encoding and inversion</a><a href="#tradeoffs">7. Time and advice</a><a href="#diagnostics">8. Diagnostics and limitations</a><a href="#sources">9. Related work and citation</a><a href="index.html">All research notes</a><a class="feedback-jump" href="#scientific-feedback">Scientific feedback</a></nav><div>
 <section id="claims"><h2>1. What the construction gives</h2>
 <p>Two binary words of length n conflict if they have a common subsequence of length n−2. A zero-error code contains no conflicting pair of distinct words. The challenge here is to index such a code, not just to prove that a large independent set exists. A random hash of about 3 log n bits need not isolate a payload. Instead we enlarge its local rewrite system until both ends of a surviving conflict see the same equations. If those equations are consistent, one bit separates the pair. Counting when this procedure can fail is the main step.</p>

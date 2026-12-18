@@ -1,0 +1,48 @@
+/* Keep the paper palette and typography. Never hide the three main actions. */
+summary { cursor: pointer; color: #005949; }
+summary:focus-visible { outline: 3px solid #ac4a20; outline-offset: 3px; }
+.jump { font: 1rem/1.5 Arial, sans-serif; margin-bottom: 1rem; }
+.jump summary, .tools summary { padding: .65rem 0; min-height: 44px; }
+.catalog h1 { margin: 1.65rem 0 .55rem; }
+.catalog > .status { margin-bottom: .35rem; }
+.catalog .note-index { margin: .25rem 0; }
+.catalog section[id^="note-"] { padding: 1.65rem 0 1rem; }
+.catalog .meta, main > .meta { letter-spacing: .065em; line-height: 1.65; }
+.catalog h2 a { color: #172d32; text-decoration: none; }
+.catalog h2 a:hover { text-decoration: underline; }
+.catalog .question { font-size: 1.15em; line-height: 1.4; margin: .7rem 0; }
+.catalog .tools, main > .tools { align-items: flex-start; gap: .4rem .8rem; }
+.tools > a { border: 1px solid #8eaaa3; padding: .5rem .85rem; text-decoration: none; }
+.tools > a:hover { background: #e4efea; }
+.tools > a:first-child { border-color: #005949; }
+.tools details { margin-left: .35rem; }
+.tools details a { display: flex; min-height: 44px; }
+.tools details summary { text-decoration: underline; text-underline-offset: .2em; }
+article .math {
+  white-space: pre-wrap;
+  line-height: 1.65;
+  font-variant-numeric: lining-nums tabular-nums;
+  border-left: 2px solid #8eaaa3;
+  padding: .75rem 1rem;
+  overflow-wrap: anywhere;
+}
+article .claim { padding: .45rem 1rem; background: #f0f3ed; }
+article p:has(> strong:first-child) { margin-top: 1.25rem; }
+@media (max-width: 40rem) {
+  .catalog section[id^="note-"] { padding-block: 1.1rem .7rem; }
+  .catalog .question { font-size: 1.06em; }
+  .catalog .tools, main > .tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .45rem;
+  }
+  .tools > a { justify-content: center; padding-inline: .25rem; text-align: center; }
+  .tools > a:first-child, .tools details { grid-column: 1 / -1; margin: 0; }
+  .meta { text-transform: none; }
+  article .math { font-size: 1rem; padding: .6rem; }
+}
+@media print {
+  .jump, .catalog .tools, main > .tools { display: none; }
+  article .math { font-size: 10pt; padding: 4pt 6pt; break-inside: avoid; }
+  article .claim { break-inside: avoid; }
+}

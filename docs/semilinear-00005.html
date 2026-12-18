@@ -71,6 +71,14 @@ math{font-size:1.04em} @media(max-width:440px){math{font-size:1em}} .math{overfl
 </style><link rel="stylesheet" href="citation.css">
 <script defer src="citation.js"></script>
 <link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="reader.css">
+<meta name="citation_title" content="The cost of restricting an estimator to sample-dependent linear weights">
+<meta name="citation_publisher" content="APORILUME">
+<meta name="citation_technical_report_number" content="00005">
+<meta name="citation_publication_date" content="2026/12/17">
+<meta name="citation_pdf_url" content="https://aporilume.com/semilinear-00005-v0.1.0.pdf">
+<meta name="citation_abstract_html_url" content="https://aporilume.com/semilinear-00005.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "The cost of restricting an estimator to sample-dependent linear weights", "url": "https://aporilume.com/semilinear-00005.html", "identifier": "Research Note 00005", "version": "v0.1.0", "datePublished": "2026-12-17", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "APORILUME", "url": "https://aporilume.com/"}, "creativeWorkStatus": "Unreviewed research note", "sameAs": "https://github.com/tiqet/aporilume-research/releases/tag/note-00005-v0.1.0", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://aporilume.com/semilinear-00005-v0.1.0.pdf"}}</script>
 </head>
 <body id="top"><a class="skip" href="#content">Skip to content</a>
 <header>
@@ -79,10 +87,10 @@ math{font-size:1.04em} @media(max-width:440px){math{font-size:1em}} .math{overfl
   <a class="feedback-top" href="#scientific-feedback">Scientific feedback</a>
   <a class="github-link" href="https://github.com/tiqet/aporilume-research" aria-label="APORILUME research repository on GitHub" title="GitHub repository"><img src="github-mark.svg" width="24" height="24" alt=""></a>
 </header>
-<main id="content"><p class="back-link"><a href="index.html">← Research notes</a></p><p class="meta">Research Note 00005 &nbsp; / &nbsp; <time datetime="2026-12">December 2026</time> &nbsp; / &nbsp; v0.1.0</p>
+<main id="content"><p class="back-link"><a href="index.html">← Research notes</a></p><p class="meta">Research Note 00005 &nbsp; / &nbsp; Statistical estimation &nbsp; / &nbsp; <time datetime="2026-12">December 2026</time> &nbsp; / &nbsp; v0.1.0</p>
 <h1>The cost of restricting an estimator to sample-dependent linear weights</h1>
 <p class="status">Candidate results for critical review. No independent human verification or priority claim.</p>
-<div class="tools"><a href="#overview">Read online</a><a href="semilinear-00005-v0.1.0.pdf" download>Download PDF</a><a href="https://github.com/tiqet/aporilume-research/releases/download/note-00005-v0.1.0/aporilume-00005-v0.1.0.zip">Download ZIP</a><a href="https://github.com/tiqet/aporilume-research/tree/note-00005-v0.1.0/notes/semilinear-00005">Diagnostics</a><a href="https://github.com/tiqet/aporilume-research/releases/tag/note-00005-v0.1.0">Release v0.1.0</a></div>
+<div class="tools"><a href="#overview">Read online</a><a href="semilinear-00005-v0.1.0.pdf" download>Download PDF</a><a href="https://github.com/tiqet/aporilume-research/releases/download/note-00005-v0.1.0/aporilume-00005-v0.1.0.zip">Download ZIP</a><details><summary>Research files</summary><a href="https://github.com/tiqet/aporilume-research/tree/note-00005-v0.1.0/notes/semilinear-00005">Diagnostics</a><a href="https://github.com/tiqet/aporilume-research/releases/tag/note-00005-v0.1.0">Release v0.1.0</a></details></div>
 <article aria-label="Research Note 00005"><nav aria-label="Table of contents"><b>Contents</b><a href="#overview">Overview</a><a href="#contribution">1. Contribution relative to prior work</a><a href="#comparison">2. Minimax comparison</a><a href="#projection">3. Proof by projection</a><a href="#limits">4. Consequences and limits</a><a href="#evidence">5. Checks and provenance</a><a href="index.html">All research notes</a><a class="feedback-jump" href="#scientific-feedback">Scientific feedback</a></nav><div>
 <section id="overview">
 <p>A randomized survey can select strongly dependent samples, and the target itself can change with the sample. Can an arbitrary nonlinear rule be arbitrarily better than the best choice of linear weights for each realized sample and target?</p>
