@@ -15,5 +15,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: PDF storage regression tests
+        run: node --test tools/discovery.test.mjs
       - name: Check generated discovery resources and publication manifest
-        run: node tools/discovery.mjs --check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/discovery.mjs --check --verify-release-pdfs
