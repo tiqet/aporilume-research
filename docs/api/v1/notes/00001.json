@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "id": "00001",
+  "title": "Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects",
+  "topic": "Numerical linear algebra",
+  "type": "Research note",
+  "current_version": "v0.1.0",
+  "date_published": "2026-12-17",
+  "review_status": "Unreviewed research note",
+  "author": null,
+  "publisher": "APORILUME",
+  "edition_count": 1,
+  "html_url": "https://aporilume.com/amg-001-v0.1.0.html",
+  "metadata_url": "https://aporilume.com/api/v1/notes/00001.json",
+  "candidate_contribution_and_limits": "Can a solver tolerate nonplanar links without knowing where they are?\n\nA few nonplanar links can leave a dense core. This proposed multigrid method counts boundary vertices and stops before repeated coarse solves become too expensive.\n\nContribution and limits. Candidate contribution: extends the cited planar multigrid approach to polynomially sparse nonplanar edge defects, including an unknown deletion set and unbounded degree, with a deterministic exact-arithmetic work bound. It does not solve general AMG or demonstrate practical speed. Novelty is unconfirmed.",
+  "editions": [
+    {
+      "id": "00001",
+      "version": "v0.1.0",
+      "title": "Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects",
+      "topic": "Numerical linear algebra",
+      "type": "Research note",
+      "date_published": "2026-12-17",
+      "edition_status": "current",
+      "review_status": "Unreviewed research note",
+      "verification_status": null,
+      "novelty_status": null,
+      "author": null,
+      "publisher": "APORILUME",
+      "language": "en",
+      "description": "v0.1.0 · Research Note 00001. A candidate deterministic multigrid theorem for graphs with a sublinear planar edge deletion budget, with proof and reproducible diagnostics.",
+      "abstract": "A planar network can contain a dense nonplanar core after relatively few edges are added. Can one build a linear-work approximate inverse without first locating those edges? We propose a deterministic construction. It counts distinct boundary vertices rather than cut edges, groups small components that share hubs, and stops coarsening while the remaining problem is still sparse. This leaves enough work for repeated calls to a more expensive general solver.",
+      "status_statements": [
+        "Originally issued as Research Note 001. The original PDF and versioned citations retain that identifier.",
+        "Candidate theorem · Not independently human-reviewed · Novelty undetermined"
+      ],
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "doi": null,
+      "html_url": "https://aporilume.com/amg-001-v0.1.0.html",
+      "pdf_url": "https://aporilume.com/amg-001-v0.1.0.pdf",
+      "markdown_url": "https://aporilume.com/markdown/00001/v0.1.0.md",
+      "markdown_sha256": "6573fa734ccc75960973a3c2c99e7b109b4f0c253f2b83781d1b02594f6b429f",
+      "source_url": "https://github.com/tiqet/aporilume-research/blob/0bd212499ea6b5f002a66cef4302115a93fac47f/notes/amg-001/note.md",
+      "release_url": "https://github.com/tiqet/aporilume-research/releases/tag/v0.1.0",
+      "zip_url": "https://github.com/tiqet/aporilume-research/releases/download/v0.1.0/aporilume-00001-v0.1.0.zip",
+      "diagnostics_url": "https://github.com/tiqet/aporilume-research/tree/0bd212499ea6b5f002a66cef4302115a93fac47f/notes/amg-001"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "topics": [
+    {
+      "topic": "Coding theory",
+      "notes": [
+        {
+          "id": "00002",
+          "title": "Binary Two-Deletion Codes via Closure of Local Edit Rules",
+          "metadata_url": "https://aporilume.com/api/v1/notes/00002.json",
+          "html_url": "https://aporilume.com/deletions-002-v0.1.0.html"
+        }
+      ]
+    },
+    {
+      "topic": "Numerical linear algebra",
+      "notes": [
+        {
+          "id": "00001",
+          "title": "Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects",
+          "metadata_url": "https://aporilume.com/api/v1/notes/00001.json",
+          "html_url": "https://aporilume.com/amg-001-v0.1.0.html"
+        }
+      ]
+    },
+    {
+      "topic": "Online algorithms",
+      "notes": [
+        {
+          "id": "00006",
+          "title": "Local packet forwarding on a directed line: competitive guarantees and limits of local information",
+          "metadata_url": "https://aporilume.com/api/v1/notes/00006.json",
+          "html_url": "https://aporilume.com/line-00006-v0.2.0.html"
+        }
+      ]
+    },
+    {
+      "topic": "Online prediction",
+      "notes": [
+        {
+          "id": "00004",
+          "title": "The cost of protecting every time window",
+          "metadata_url": "https://aporilume.com/api/v1/notes/00004.json",
+          "html_url": "https://aporilume.com/window-00004-v0.1.0.html"
+        }
+      ]
+    },
+    {
+      "topic": "Optimal stopping",
+      "notes": [
+        {
+          "id": "00003",
+          "title": "Buying before a deadline without knowing the price distribution",
+          "metadata_url": "https://aporilume.com/api/v1/notes/00003.json",
+          "html_url": "https://aporilume.com/prophet-00003-v0.1.0.html"
+        }
+      ]
+    },
+    {
+      "topic": "Statistical estimation",
+      "notes": [
+        {
+          "id": "00005",
+          "title": "The cost of restricting an estimator to sample-dependent linear weights",
+          "metadata_url": "https://aporilume.com/api/v1/notes/00005.json",
+          "html_url": "https://aporilume.com/semilinear-00005-v0.1.0.html"
+        }
+      ]
+    }
+  ]
+}

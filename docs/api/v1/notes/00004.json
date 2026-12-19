@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "id": "00004",
+  "title": "The cost of protecting every time window",
+  "topic": "Online prediction",
+  "type": "Research note",
+  "current_version": "v0.1.0",
+  "date_published": "2026-12-17",
+  "review_status": "Unreviewed research note",
+  "author": null,
+  "publisher": "APORILUME",
+  "edition_count": 1,
+  "html_url": "https://aporilume.com/window-00004-v0.1.0.html",
+  "metadata_url": "https://aporilume.com/api/v1/notes/00004.json",
+  "candidate_contribution_and_limits": "How much does protecting every recent period cost when the data are independent and identically distributed?\n\nCandidate contribution and limits. Gui, Barber and Ma study disagreement with a calibrated oracle under prefix constraints. We estimate the cost of a one-sided limit on misses in every window, identify when the square-root rate survives and give a compressed guard. The disjoint loss formula and scan scales have precedents. The guarantee does not ensure narrow prediction sets or the same risk under drift. Priority is unresolved.",
+  "editions": [
+    {
+      "id": "00004",
+      "version": "v0.1.0",
+      "title": "The cost of protecting every time window",
+      "topic": "Online prediction",
+      "type": "Research note",
+      "date_published": "2026-12-17",
+      "edition_status": "current",
+      "review_status": "Unreviewed research note",
+      "verification_status": null,
+      "novelty_status": null,
+      "author": null,
+      "publisher": "APORILUME",
+      "language": "en",
+      "description": "v0.1.0 · Research Note 00004. How protecting every time window changes the statistical cost of online prediction.",
+      "abstract": null,
+      "status_statements": [
+        "Candidate results for critical review. No independent human verification or priority claim."
+      ],
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "doi": null,
+      "html_url": "https://aporilume.com/window-00004-v0.1.0.html",
+      "pdf_url": "https://aporilume.com/window-00004-v0.1.0.pdf",
+      "markdown_url": "https://aporilume.com/markdown/00004/v0.1.0.md",
+      "markdown_sha256": "19fee7594036f8eee75be88a18bde857606dacb4fcb43405291aa4cfc61f7bac",
+      "source_url": "https://github.com/tiqet/aporilume-research/blob/027215aa30000ffee3403ee69e1939bf2fed705f/notes/window-00004/note.md",
+      "release_url": "https://github.com/tiqet/aporilume-research/releases/tag/note-00004-v0.1.0",
+      "zip_url": "https://github.com/tiqet/aporilume-research/releases/download/note-00004-v0.1.0/aporilume-00004-v0.1.0.zip",
+      "diagnostics_url": "https://github.com/tiqet/aporilume-research/tree/027215aa30000ffee3403ee69e1939bf2fed705f/notes/window-00004"
+    }
+  ]
+}

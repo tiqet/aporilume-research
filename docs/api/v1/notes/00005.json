@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "id": "00005",
+  "title": "The cost of restricting an estimator to sample-dependent linear weights",
+  "topic": "Statistical estimation",
+  "type": "Research note",
+  "current_version": "v0.1.0",
+  "date_published": "2026-12-17",
+  "review_status": "Unreviewed research note",
+  "author": null,
+  "publisher": "APORILUME",
+  "edition_count": 1,
+  "html_url": "https://aporilume.com/semilinear-00005-v0.1.0.html",
+  "metadata_url": "https://aporilume.com/api/v1/notes/00005.json",
+  "candidate_contribution_and_limits": "How much can nonlinear estimation improve on weights chosen from the sample and target indices alone?\n\nCandidate contribution and limits. Chen and the Valiants compared a semidefinite relaxation with the best semilinear estimator. We bound its value by π/2 times the unrestricted minimax mean squared error for bounded data under a fixed random coordinate design. The factor need not be sharp. No new solver or claim of priority.",
+  "editions": [
+    {
+      "id": "00005",
+      "version": "v0.1.0",
+      "title": "The cost of restricting an estimator to sample-dependent linear weights",
+      "topic": "Statistical estimation",
+      "type": "Research note",
+      "date_published": "2026-12-17",
+      "edition_status": "current",
+      "review_status": "Unreviewed research note",
+      "verification_status": null,
+      "novelty_status": null,
+      "author": null,
+      "publisher": "APORILUME",
+      "language": "en",
+      "description": "v0.1.0 · Research Note 00005. A bound on the minimax advantage of nonlinear estimation under random coordinate sampling.",
+      "abstract": null,
+      "status_statements": [
+        "Candidate results for critical review. No independent human verification or priority claim."
+      ],
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "doi": null,
+      "html_url": "https://aporilume.com/semilinear-00005-v0.1.0.html",
+      "pdf_url": "https://aporilume.com/semilinear-00005-v0.1.0.pdf",
+      "markdown_url": "https://aporilume.com/markdown/00005/v0.1.0.md",
+      "markdown_sha256": "278059b8090cb6f7831cfdae1518ab0394643bb0972c2fc36ecb2a9b7f04617a",
+      "source_url": "https://github.com/tiqet/aporilume-research/blob/d631f86f52791aa8b69df507bfac2c457abe1744/notes/semilinear-00005/note.md",
+      "release_url": "https://github.com/tiqet/aporilume-research/releases/tag/note-00005-v0.1.0",
+      "zip_url": "https://github.com/tiqet/aporilume-research/releases/download/note-00005-v0.1.0/aporilume-00005-v0.1.0.zip",
+      "diagnostics_url": "https://github.com/tiqet/aporilume-research/tree/d631f86f52791aa8b69df507bfac2c457abe1744/notes/semilinear-00005"
+    }
+  ]
+}

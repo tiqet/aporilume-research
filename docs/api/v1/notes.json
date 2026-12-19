@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "updated": "2026-12-18",
+  "note_count": 6,
+  "edition_count": 7,
+  "notes": [
+    {
+      "id": "00001",
+      "title": "Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects",
+      "topic": "Numerical linear algebra",
+      "type": "Research note",
+      "current_version": "v0.1.0",
+      "date_published": "2026-12-17",
+      "review_status": "Unreviewed research note",
+      "author": null,
+      "publisher": "APORILUME",
+      "edition_count": 1,
+      "html_url": "https://aporilume.com/amg-001-v0.1.0.html",
+      "metadata_url": "https://aporilume.com/api/v1/notes/00001.json"
+    },
+    {
+      "id": "00002",
+      "title": "Binary Two-Deletion Codes via Closure of Local Edit Rules",
+      "topic": "Coding theory",
+      "type": "Research note",
+      "current_version": "v0.1.0",
+      "date_published": "2026-12-17",
+      "review_status": "Unreviewed research note",
+      "author": null,
+      "publisher": "APORILUME",
+      "edition_count": 1,
+      "html_url": "https://aporilume.com/deletions-002-v0.1.0.html",
+      "metadata_url": "https://aporilume.com/api/v1/notes/00002.json"
+    },
+    {
+      "id": "00003",
+      "title": "Buying before a deadline without knowing the price distribution",
+      "topic": "Optimal stopping",
+      "type": "Research note",
+      "current_version": "v0.1.0",
+      "date_published": "2026-12-17",
+      "review_status": "Unreviewed research note",
+      "author": null,
+      "publisher": "APORILUME",
+      "edition_count": 1,
+      "html_url": "https://aporilume.com/prophet-00003-v0.1.0.html",
+      "metadata_url": "https://aporilume.com/api/v1/notes/00003.json"
+    },
+    {
+      "id": "00004",
+      "title": "The cost of protecting every time window",
+      "topic": "Online prediction",
+      "type": "Research note",
+      "current_version": "v0.1.0",
+      "date_published": "2026-12-17",
+      "review_status": "Unreviewed research note",
+      "author": null,
+      "publisher": "APORILUME",
+      "edition_count": 1,
+      "html_url": "https://aporilume.com/window-00004-v0.1.0.html",
+      "metadata_url": "https://aporilume.com/api/v1/notes/00004.json"
+    },
+    {
+      "id": "00005",
+      "title": "The cost of restricting an estimator to sample-dependent linear weights",
+      "topic": "Statistical estimation",
+      "type": "Research note",
+      "current_version": "v0.1.0",
+      "date_published": "2026-12-17",
+      "review_status": "Unreviewed research note",
+      "author": null,
+      "publisher": "APORILUME",
+      "edition_count": 1,
+      "html_url": "https://aporilume.com/semilinear-00005-v0.1.0.html",
+      "metadata_url": "https://aporilume.com/api/v1/notes/00005.json"
+    },
+    {
+      "id": "00006",
+      "title": "Local packet forwarding on a directed line: competitive guarantees and limits of local information",
+      "topic": "Online algorithms",
+      "type": "Research note",
+      "current_version": "v0.2.0",
+      "date_published": "2026-12-18",
+      "review_status": "Unreviewed research note",
+      "author": null,
+      "publisher": "APORILUME",
+      "edition_count": 2,
+      "html_url": "https://aporilume.com/line-00006-v0.2.0.html",
+      "metadata_url": "https://aporilume.com/api/v1/notes/00006.json"
+    }
+  ]
+}
