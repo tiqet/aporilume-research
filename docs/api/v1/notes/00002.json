@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "id": "00002",
+  "title": "Binary Two-Deletion Codes via Closure of Local Edit Rules",
+  "topic": "Coding theory",
+  "type": "Research note",
+  "current_version": "v0.1.0",
+  "date_published": "2026-12-17",
+  "review_status": "Unreviewed research note",
+  "author": null,
+  "publisher": "APORILUME",
+  "edition_count": 1,
+  "html_url": "https://aporilume.com/deletions-002-v0.1.0.html",
+  "metadata_url": "https://aporilume.com/api/v1/notes/00002.json",
+  "candidate_contribution_and_limits": "Can a short hash leave several possible messages and still allow unique recovery after two deletions?\n\nA shared system of equations supplies one more bit. The proposed polynomial-time construction needs fixed slack above coefficient three.\n\nContribution and limits. Candidate contribution: deterministic polynomial-time unique decoding and indexing with redundancy (3+ε) log₂ n + Oε(log log n) for fixed ε>0, improving the leading coefficient four of the cited explicit constructions. Coefficient three was previously achieved existentially; our coefficient-three variants require quasipolynomial time or polynomial advice. Novelty is unconfirmed.",
+  "editions": [
+    {
+      "id": "00002",
+      "version": "v0.1.0",
+      "title": "Binary Two-Deletion Codes via Closure of Local Edit Rules",
+      "topic": "Coding theory",
+      "type": "Research note",
+      "date_published": "2026-12-17",
+      "edition_status": "current",
+      "review_status": "Unreviewed research note",
+      "verification_status": null,
+      "novelty_status": null,
+      "author": null,
+      "publisher": "APORILUME",
+      "language": "en",
+      "description": "v0.1.0 · Research Note 00002. Candidate zero-error binary two-deletion codes with three distinct time and advice guarantees.",
+      "abstract": null,
+      "status_statements": [
+        "Originally issued as Research Note 002. The original PDF and versioned citations retain that identifier.",
+        "Candidate results for critical review. No independent human verification or priority claim."
+      ],
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "doi": null,
+      "html_url": "https://aporilume.com/deletions-002-v0.1.0.html",
+      "pdf_url": "https://aporilume.com/deletions-002-v0.1.0.pdf",
+      "markdown_url": "https://aporilume.com/markdown/00002/v0.1.0.md",
+      "markdown_sha256": "d9f3feeb8f15460644a9f3b71ec2d5b63895456fa43894e52b56ec197d1f1fde",
+      "source_url": "https://github.com/tiqet/aporilume-research/blob/9f1fe4d3fb65e46ebe7f42f1fe2eef6ae3aaf1b8/notes/deletions-002/note.md",
+      "release_url": "https://github.com/tiqet/aporilume-research/releases/tag/note-002-v0.1.0",
+      "zip_url": "https://github.com/tiqet/aporilume-research/releases/download/note-002-v0.1.0/aporilume-00002-v0.1.0.zip",
+      "diagnostics_url": "https://github.com/tiqet/aporilume-research/tree/9f1fe4d3fb65e46ebe7f42f1fe2eef6ae3aaf1b8/notes/deletions-002"
+    }
+  ]
+}
