@@ -70,3 +70,12 @@ references:
     year: 2026
     notes: "Unreviewed research note"
     url: "https://github.com/tiqet/aporilume-research/releases/tag/note-00007-v0.1.0"
+  - type: report
+    authors:
+      - name: APORILUME
+    title: "Weak-Contrast Asymptotics of Nyström Approximation: Quadratic and Cubic Spectral Obstructions"
+    version: "v0.1.0"
+    number: "00008"
+    year: 2026
+    notes: "Unreviewed research note"
+    url: "https://github.com/tiqet/aporilume-research/releases/tag/note-00008-v0.1.0"

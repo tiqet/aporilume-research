@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "updated": "2026-12-19",
-  "note_count": 7,
-  "edition_count": 8,
+  "note_count": 8,
+  "edition_count": 9,
   "topic_count": 6,
   "base_url": "https://aporilume.com/",
   "hash_algorithm": "sha256",
@@ -17,7 +17,7 @@
     },
     {
       "url": "https://aporilume.com/api/v1/notes.json",
-      "sha256": "a9f789bfc29e666bb3265e299eeb01ca54df9b9e498f9c2263c6eedc9ff3ad4f"
+      "sha256": "82036af53822045df5dd3aaab3bc033240b12523db85c382468ec3ce08814f12"
     },
     {
       "url": "https://aporilume.com/api/v1/notes/00001.json",
@@ -48,16 +48,20 @@
       "sha256": "68e522544fa263e4978387036d2bcb6b010a3a74d3ae66af3693a0369e488fd5"
     },
     {
+      "url": "https://aporilume.com/api/v1/notes/00008.json",
+      "sha256": "a396c966ee0ee7c4413422dc3f4562c4f4fd51734cb06320507fa20f96bbf348"
+    },
+    {
       "url": "https://aporilume.com/api/v1/topics.json",
-      "sha256": "7201afddc00ebc1a827c241fbebc01abc5dd30a083702df7ef50f080b8e6bbfa"
+      "sha256": "a0462a914e3549b87649e70ff5f56bb6f6e3eec744dd1c5beae9a32059615dab"
     },
     {
       "url": "https://aporilume.com/feed.xml",
-      "sha256": "26b573726b6fbd28a08cdf44d08c8e0a2bf8eb0e4776d32108ca3e68acd92ece"
+      "sha256": "276f0d7dda3e851ea91852923768972b55bf2fc9a6b91e15afabc4069441070a"
     },
     {
       "url": "https://aporilume.com/index.html",
-      "sha256": "c29499d8a86c2f06a453e8ccb6a9b53885079b0853cfe243a400c4d151097e0c"
+      "sha256": "589b6403d85c0687a27627d225dfd538f7db9a22ba1869e13f751a137f680df8"
     },
     {
       "url": "https://aporilume.com/llms.txt",
@@ -96,8 +100,12 @@
       "sha256": "27cd5866b6fd56aa44fdf76d610e43906dacf46dd3095da63ade46d182311658"
     },
     {
+      "url": "https://aporilume.com/markdown/00008/v0.1.0.md",
+      "sha256": "e356b25ef3cb2a7e42203da08f3076ce562eaa419078dfd9df10ab41f0e07ca6"
+    },
+    {
       "url": "https://aporilume.com/sitemap.xml",
-      "sha256": "b41dc1b4be139ba3ca0b80aa965a39cadd6210e819de7c5bbd25241d577962f8"
+      "sha256": "8f69da388848d83af92c25596548c293882aa57ddc167f6ab2d88b1109e12398"
     }
   ]
 }

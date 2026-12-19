@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "id": "00008",
+  "title": "Weak-Contrast Asymptotics of Nyström Approximation: Quadratic and Cubic Spectral Obstructions",
+  "topic": "Numerical linear algebra",
+  "type": "Research note",
+  "current_version": "v0.1.0",
+  "date_published": "2026-12-19",
+  "review_status": "Unreviewed research note",
+  "author": null,
+  "publisher": "APORILUME",
+  "edition_count": 1,
+  "html_url": "https://aporilume.com/weak-contrast-00008-v0.1.0.html",
+  "metadata_url": "https://aporilume.com/api/v1/notes/00008.json",
+  "candidate_contribution_and_limits": "How does the worst-case Nyström gap shrink as a prescribed spectrum approaches the identity?\n\nCandidate contribution and limits. Previous two-column work varies the spectrum to obtain equality. For a fixed spectral ray, we characterize when the optimized quadratic gap vanishes and prove a cubic obstruction for certain two-level and simple spectra. The simple-spectrum bound is not an exact coefficient. Simons Problem 4.7 remains open. Priority is undetermined.",
+  "editions": [
+    {
+      "id": "00008",
+      "version": "v0.1.0",
+      "title": "Weak-Contrast Asymptotics of Nyström Approximation: Quadratic and Cubic Spectral Obstructions",
+      "topic": "Numerical linear algebra",
+      "type": "Research note",
+      "date_published": "2026-12-19",
+      "edition_status": "current",
+      "review_status": "Unreviewed research note",
+      "verification_status": null,
+      "novelty_status": null,
+      "author": null,
+      "publisher": "APORILUME",
+      "language": "en",
+      "description": "Previous two-column work varies the spectrum to obtain equality. For a fixed spectral ray, we characterize when the optimized quadratic gap vanishes and prove a cubic obstruction for certain two-level and simple spectra. The simple-spectrum bound is not an exact coefficient. Simons Problem 4.7 remains open. Priority is undetermined.",
+      "abstract": "When all eigenvalues approach one along a fixed ray, how far can optimal column selection fall below the volume-sampling mean in the worst orientation? We identify the quadratic coefficient as a minimax over weighted cuts. Its vanishing is independent of the interior subset size and equivalent to an additive structure on squared off-diagonal entries. On that zero set, for 3 ≤ k ≤ n − 3, the cubic coefficient exists even for disconnected representatives. Triangle products give a lower bound that survives optimization. For nontrivial two-level spectra admitting real equiangular Parseval frames in this range we prove strict cubic order and compute the coefficient for triples and their complements. A six-dimensional construction certifies strict cubic order also for infinitely many simple spectra. These are local results, not a solution of the general sharp-ratio problem.",
+      "status_statements": [
+        "Unreviewed research note · AI-led research · Priority undetermined"
+      ],
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "doi": null,
+      "html_url": "https://aporilume.com/weak-contrast-00008-v0.1.0.html",
+      "pdf_url": "https://github.com/tiqet/aporilume-research/releases/download/note-00008-v0.1.0/weak-contrast-00008-v0.1.0.pdf",
+      "pdf_sha256": "30d84aaa94bcc289cc670b9e51137c2be273a2d7bd21a888e154914ab8ad6a29",
+      "markdown_url": "https://aporilume.com/markdown/00008/v0.1.0.md",
+      "markdown_sha256": "e356b25ef3cb2a7e42203da08f3076ce562eaa419078dfd9df10ab41f0e07ca6",
+      "source_url": "https://github.com/tiqet/aporilume-research/blob/d4d8c4012d8e079d6e2956f432c72bf4554f6dda/notes/weak-contrast-00008/note.md",
+      "release_url": "https://github.com/tiqet/aporilume-research/releases/tag/note-00008-v0.1.0",
+      "zip_url": "https://github.com/tiqet/aporilume-research/releases/download/note-00008-v0.1.0/aporilume-00008-v0.1.0.zip",
+      "diagnostics_url": "https://github.com/tiqet/aporilume-research/tree/d4d8c4012d8e079d6e2956f432c72bf4554f6dda/notes/weak-contrast-00008"
+    }
+  ]
+}
