@@ -5,14 +5,14 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 // BEGIN PURE BUILD
-function build(inputs, paths, digests, hash) {
+export function build(inputs, paths, digests, hash) {
   const HOME="https://aporilume.com/", GH="https://github.com/tiqet/aporilume-research", SCHEMA="1.0.0";
   const fail=m=>{throw Error(m)}, json=x=>JSON.stringify(x,null,2)+"\n";
   const decode=s=>String(s).replace(/&(#x[0-9a-f]+|#[0-9]+|amp|lt|gt|quot|apos|nbsp);/gi,(m,k)=>k[0]==="#"?String.fromCodePoint(k[1].toLowerCase()==="x"?parseInt(k.slice(2),16):Number(k.slice(1))):({amp:"&",lt:"<",gt:">",quot:'"',apos:"'",nbsp:" "}[k.toLowerCase()]||m));
   const plain=s=>decode(String(s||"").replace(/<[^>]*>/g," ")).replace(/\s+/g," ").trim();
   const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
   const match=(s,r,m)=>s.match(r)||fail(m);
-  const files={}, copies={}, rows=new Map(), editions=[], urls=new Set([HOME+"about.html",HOME+"api.html"]);
+  const files={}, copies={}, rows=new Map(), editions=[], pdfRecords=[], catalogLinks=new Map(), urls=new Set([HOME+"about.html",HOME+"api.html"]);
   const html=paths.filter(p=>/^docs\/[^/]+\.html$/.test(p)&&!["docs/about.html","docs/api.html"].includes(p)).sort();
   for(const p of html){
     const s=inputs[p];
@@ -29,6 +29,9 @@ function build(inputs, paths, digests, hash) {
       const row={title:a["data-title"],topic:a["data-topic"],date:a["data-date"],version:a["data-version"],summary:[...m[2].matchAll(/<p>([\s\S]*?)<\/p>/g)].map(x=>plain(x[1])).join("\n\n")||null};
       const prev=rows.get(id);if(prev&&JSON.stringify(prev)!==JSON.stringify(row))fail("Inconsistent catalog "+id);
       rows.set(id,row);
+      const hrefs=[...m[2].matchAll(/href="([^"]+)"/g)].map(x=>decode(x[1]));
+      if(!catalogLinks.has(id))catalogLinks.set(id,[]);
+      catalogLinks.get(id).push(hrefs);
     }
     const scripts=[...s.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
     for(const m of scripts){
@@ -45,7 +48,27 @@ function build(inputs, paths, digests, hash) {
       const src=match(source[0],/\/blob\/([a-f0-9]{40})\/(notes\/[^/]+\/note\.md)$/,"Unpinned manuscript "+p)[2];
       if(!paths.includes(src)||! /^[a-f0-9]{64}$/.test(digests[src]||""))fail("Missing public manuscript "+src);
       const pdf=ld.encoding?.contentUrl;
-      if(typeof pdf!=="string"||!pdf.startsWith(HOME)||!paths.includes("docs/"+pdf.slice(HOME.length)))fail("Missing PDF "+p);
+      if(typeof pdf!=="string")fail("Missing PDF "+p);
+      const pdfName=p.slice(5,-5)+".pdf";
+      const localPath="docs/"+pdfName;
+      const isLocal=pdf===HOME+pdfName;
+      const tag=typeof ld.sameAs==="string"&&ld.sameAs.startsWith(GH+"/releases/tag/")?ld.sameAs.slice((GH+"/releases/tag/").length):"";
+      if(!/^[A-Za-z0-9._-]+$/.test(tag))fail("Invalid release tag "+p);
+      const releasePdf=GH+"/releases/download/"+tag+"/"+pdfName;
+      let pdfDigest;
+      if(isLocal){
+        if(!paths.includes(localPath)||!/^[a-f0-9]{64}$/.test(digests[localPath]||""))fail("Missing PDF "+p);
+        pdfDigest=digests[localPath];
+      }else{
+        if(tag!=="note-"+id+"-"+ld.version||pdf!==releasePdf||!pdfName.endsWith("-"+id+"-"+ld.version+".pdf"))fail("PDF must point to the exact versioned release asset "+p);
+        if(paths.includes(localPath))fail("Release-only PDF must not be duplicated in docs: "+p);
+        const checksum=[...s.matchAll(/<meta name="aporilume_pdf_sha256" content="([^"]+)"/g)];
+        if(checksum.length!==1||!/^[a-f0-9]{64}$/.test(checksum[0][1]))fail("Missing or invalid PDF SHA-256 "+p);
+        pdfDigest=checksum[0][1];
+        const citation=[...s.matchAll(/<meta name="citation_pdf_url" content="([^"]+)"/g)];
+        if(citation.length!==1||decode(citation[0][1])!==pdf||!links.includes(pdf))fail("PDF citation or reader link mismatch "+p);
+      }
+      pdfRecords.push({id,version:ld.version,tag,url:releasePdf,name:pdfName,sha256:pdfDigest,releaseOnly:!isLocal,state});
       if(!ld.headline||!ld.creativeWorkStatus||!ld.publisher?.name||!ld.sameAs?.startsWith(GH+"/releases/tag/"))fail("Incomplete bibliographic metadata "+p);
       const zip=[...new Set(links.filter(l=>l.startsWith(GH+"/releases/download/")&&l.endsWith("/aporilume-"+id+"-"+ld.version+".zip")))];
       if(zip.length!==1)fail("Missing versioned ZIP "+p);
@@ -53,7 +76,7 @@ function build(inputs, paths, digests, hash) {
       if(copies[output])fail("Duplicate edition "+id+" "+ld.version);
       copies[output]=src;
       const ab=s.match(/<p class="abstract">([\s\S]*?)<\/p>/);
-      editions.push({id,version:ld.version,title:ld.headline,topic:parts[1],type:"Research note",date_published:ld.datePublished,edition_status:state,review_status:ld.creativeWorkStatus,verification_status:null,novelty_status:null,author:ld.author??null,publisher:ld.publisher.name,language:ld.inLanguage||null,description:decode(match(s,/<meta name="description" content="([^"]+)"/,"Missing description "+p)[1]),abstract:ab?plain(ab[1]):null,status_statements:[...s.matchAll(/<p class="status">([\s\S]*?)<\/p>/g)].map(x=>plain(x[1])),license:"CC-BY-4.0",license_url:"https://creativecommons.org/licenses/by/4.0/",doi:null,html_url:expected,pdf_url:pdf,markdown_url:HOME+md,markdown_sha256:digests[src],source_url:source[0],release_url:ld.sameAs,zip_url:zip[0],diagnostics_url:source[0].replace("/blob/","/tree/").replace(/\/note\.md$/,"")});
+      editions.push({id,version:ld.version,title:ld.headline,topic:parts[1],type:"Research note",date_published:ld.datePublished,edition_status:state,review_status:ld.creativeWorkStatus,verification_status:null,novelty_status:null,author:ld.author??null,publisher:ld.publisher.name,language:ld.inLanguage||null,description:decode(match(s,/<meta name="description" content="([^"]+)"/,"Missing description "+p)[1]),abstract:ab?plain(ab[1]):null,status_statements:[...s.matchAll(/<p class="status">([\s\S]*?)<\/p>/g)].map(x=>plain(x[1])),license:"CC-BY-4.0",license_url:"https://creativecommons.org/licenses/by/4.0/",doi:null,html_url:expected,pdf_url:pdf,...(!isLocal?{pdf_sha256:pdfDigest}:{}),markdown_url:HOME+md,markdown_sha256:digests[src],source_url:source[0],release_url:ld.sameAs,zip_url:zip[0],diagnostics_url:source[0].replace("/blob/","/tree/").replace(/\/note\.md$/,"")});
     }
   }
   if(!editions.length)fail("No public editions");
@@ -64,6 +87,8 @@ function build(inputs, paths, digests, hash) {
     const es=groups.get(id).sort(vcmp), row=rows.get(id), curr=es.filter(e=>e.edition_status==="current");
     if(curr.length!==1)fail("Expected one current edition for "+id+"; explicit withdrawal policy needed");
     const e=curr[0];if(!row||row.version!==e.version||row.title!==e.title||row.topic!==e.topic||row.date!==e.date_published)fail("Stale public catalog "+id);
+    const record=pdfRecords.find(r=>r.id===id&&r.version===e.version);
+    if(record.releaseOnly&&catalogLinks.get(id).some(links=>!links.includes(record.url)))fail("Current catalog PDF link mismatch "+id);
     const metadata_url=HOME+"api/v1/notes/"+id+".json";
     const note={id,title:e.title,topic:e.topic,type:e.type,current_version:e.version,date_published:e.date_published,review_status:e.review_status,author:e.author,publisher:e.publisher,edition_count:es.length,html_url:e.html_url,metadata_url};
     notes.push(note);files["docs/api/v1/notes/"+id+".json"]=json({schema_version:SCHEMA,...note,candidate_contribution_and_limits:row.summary,editions:es});
@@ -87,28 +112,58 @@ function build(inputs, paths, digests, hash) {
   if(!updatedIndex.includes("</head>")||!updatedIndex.includes("</footer>"))fail("Homepage structure changed");
   files["docs/index.html"]=updatedIndex.replace("</head>",'<link rel="alternate" type="application/atom+xml" title="APORILUME Research Editions" href="/feed.xml">\n</head>').replace("</footer>",nav+"</footer>");
   files["docs/api/v1/manifest.json"]=json({schema_version:SCHEMA,updated,note_count:ids.length,edition_count:editions.length,topic_count:topics.size,base_url:HOME,hash_algorithm:"sha256",files:[...Object.keys(files),...Object.keys(copies)].sort().map(p=>({url:HOME+p.slice(5),sha256:copies[p]?digests[copies[p]]:hash(files[p])}))});
-  return {files,copies};
+  return {files,copies,pdfRecords};
 }
 // END PURE BUILD
+// Check public release inventory without downloading PDFs or incrementing download counters.
+export async function verifyReleasePdfs(records, request=fetch, token=process.env.GH_TOKEN||process.env.GITHUB_TOKEN) {
+  const remaining=new Map(records.map(r=>[r.url,r]));
+  if(remaining.size!==records.length)throw Error("Duplicate PDF release URLs");
+  const headers={Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"APORILUME-discovery"};
+  if(token)headers.Authorization="Bearer "+token;
+  for(let page=1;remaining.size;page++){
+    const response=await request("https://api.github.com/repos/tiqet/aporilume-research/releases?per_page=100&page="+page,{headers,signal:AbortSignal.timeout(30000)});
+    if(!response.ok)throw Error("GitHub release verification failed: HTTP "+response.status);
+    const releases=await response.json();
+    if(!Array.isArray(releases))throw Error("Invalid release inventory");
+    for(const release of releases){
+      if(release.draft)continue;
+      for(const asset of release.assets||[]){
+        const r=remaining.get(asset.browser_download_url);
+        if(!r)continue;
+        if(release.tag_name!==r.tag||asset.name!==r.name||asset.state!=="uploaded"||!Number.isSafeInteger(asset.size)||asset.size<=0||asset.digest!=="sha256:"+r.sha256)throw Error("Release PDF integrity mismatch: "+r.url);
+        remaining.delete(r.url);
+      }
+    }
+    if(releases.length<100)break;
+  }
+  if(remaining.size)throw Error("Missing public release PDFs: "+[...remaining.keys()].join(", "));
+  return records.length;
+}
+
+async function main(){
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(root);
 const mode=process.argv[2];
-if (!['--write','--check'].includes(mode)) throw Error('Usage: node tools/discovery.mjs --write|--check');
+if (!['--write','--check'].includes(mode)||process.argv.slice(3).some(x=>x!=='--verify-release-pdfs')) throw Error('Usage: node tools/discovery.mjs --write|--check [--verify-release-pdfs]');
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const tracked=execFileSync('git',['ls-files','-z','--cached'],{encoding:'utf8'}).split('\0').filter(Boolean);
 const list=(dir)=>fs.existsSync(dir)?fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>{const p=dir+'/'+e.name;if(e.isSymbolicLink())throw Error('Symlink in public source: '+p);return e.isDirectory()?list(p):e.isFile()?[p]:[];}):[];
 const paths=[...new Set([...list('docs'),...list('notes')])].sort();
 const input=Object.fromEntries(paths.filter(p=>p.startsWith('docs/')&&p.split('/').length===2&&p.endsWith('.html')).map(p=>[p,fs.readFileSync(p,'utf8')]));
-const digests=Object.fromEntries(paths.filter(p=>p.startsWith('notes/')&&p.split('/').length===3&&p.endsWith('/note.md')).map(p=>[p,hash(fs.readFileSync(p))]));
-const {files,copies}=build(input,paths,digests,hash);
+const digests=Object.fromEntries(paths.filter(p=>(p.startsWith('notes/')&&p.split('/').length===3&&p.endsWith('/note.md'))||(p.startsWith('docs/')&&p.split('/').length===2&&p.endsWith('.pdf'))).map(p=>[p,hash(fs.readFileSync(p))]));
+const {files,copies,pdfRecords}=build(input,paths,digests,hash);
 const out={...Object.fromEntries(Object.entries(files).map(([p,c])=>[p,Buffer.from(c,'utf8')])),...Object.fromEntries(Object.entries(copies).map(([p,s])=>[p,fs.readFileSync(s)]))};
 const stale=paths.filter(p=>(p.startsWith('docs/api/v1/')||p.startsWith('docs/markdown/'))&&!Object.hasOwn(out,p));
 const diff=Object.keys(out).filter(p=>!fs.existsSync(p)||!fs.readFileSync(p).equals(out[p]));
 if(stale.length)throw Error('Unexpected generated files; review rather than silently delete: '+stale.join(', '));
 if(mode==='--check'&&diff.length)throw Error('Stale discovery layer: '+diff.join(', ')+'; run --write before publication');
+if(process.argv.includes('--verify-release-pdfs'))console.log('Verified public release PDF digests: '+await verifyReleasePdfs(pdfRecords));
 if(mode==='--write')for(const p of diff){fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,out[p]);}
 const candidates=[...new Set([...tracked,...Object.keys(out)])].filter(p=>p!=='SHA256SUMS').sort();
 const manifest=candidates.map(p=>{if(!fs.existsSync(p)||fs.lstatSync(p).isSymbolicLink()||!fs.statSync(p).isFile())throw Error('Missing or unsafe tracked file: '+p);return hash(fs.readFileSync(p))+'  '+p+'\n';}).join('');
 if(mode==='--write')fs.writeFileSync('SHA256SUMS',manifest);
 else if(fs.readFileSync('SHA256SUMS','utf8')!==manifest)throw Error('Stale root SHA256SUMS; stage intended publication files, run --write and --check');
 console.log('Discovery '+mode+' passed: '+Object.keys(out).length+' generated files; '+JSON.parse(files['docs/api/v1/manifest.json']).edition_count+' editions.');
+}
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))await main();
