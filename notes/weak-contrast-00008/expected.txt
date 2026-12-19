@@ -1,0 +1,27 @@
+path 5 40
+blocks 6 100
+joined 6 100
+blocks 5 40
+joined 5 40
+star 5 40
+conference 6 100
+triangle 6 100
+triangle 9 984
+triangle 12 8140
+primary subsets 9684
+6 3 hollow 432
+6 3 centered 432
+6 3 constant 0
+7 3 hollow 439272/5
+7 4 hollow 439272/5
+7 3 centered 439272/5
+7 4 centered 439272/5
+7 3 constant 0
+7 4 constant 0
+isolate 180
+2 simple False radius bound 0 projected squared norm 720
+2001/1000 simple True radius bound 96144056004/4016020008001 projected squared norm 46264679885224999085666353363206337920336/64772044183309593390789821520252024001
+201/100 simple True radius bound 97445604/416200801 projected squared norm 47959607476705755993663552336/72095595782324423522522401
+21/10 simple True radius bound 110964/58081 projected squared norm 68612643431693136/195930594145441
+5/2 simple True radius bound 1460/289 projected squared norm 1331910480/24137569
+subsets 390
