@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "id": "00009",
+  "title": "Nyström Equality on Fixed Spectral Rays: Incompatible Equalizers for Pairs and Their Complements",
+  "topic": "Numerical linear algebra",
+  "type": "Research note",
+  "current_version": "v0.1.0",
+  "date_published": "2026-12-19",
+  "review_status": "Unreviewed research note",
+  "author": null,
+  "publisher": "APORILUME",
+  "edition_count": 1,
+  "html_url": "https://aporilume.com/equalizers-00009-v0.1.0.html",
+  "metadata_url": "https://aporilume.com/api/v1/notes/00009.json",
+  "candidate_contribution_and_limits": "Can pairs and their complements match the volume mean for the same spectrum, and can one orientation achieve both?\n\nCandidate contribution and limits. Earlier constructions obtain equality at some simple spectra. For a common open family in dimension six, two and four columns attain equality separately but not in one orientation. Three columns have a strict cubic gap. The result is local in contrast, not a global ratio bound. Priority is undetermined.",
+  "editions": [
+    {
+      "id": "00009",
+      "version": "v0.1.0",
+      "title": "Nyström Equality on Fixed Spectral Rays: Incompatible Equalizers for Pairs and Their Complements",
+      "topic": "Numerical linear algebra",
+      "type": "Research note",
+      "date_published": "2026-12-19",
+      "edition_status": "current",
+      "review_status": "Unreviewed research note",
+      "verification_status": null,
+      "novelty_status": null,
+      "author": null,
+      "publisher": "APORILUME",
+      "language": "en",
+      "description": "Earlier constructions obtain equality at some simple spectra. For a common open family in dimension six, two and four columns attain equality separately but not in one orientation. Three columns have a strict cubic gap. The result is local in contrast, not a global ratio bound. Priority is undetermined.",
+      "abstract": "Can the best column subset match the volume-sampling mean for two and four columns yet strictly improve on it for three, at the same prescribed spectrum? In dimension six we prove this for an open set of centered simple spectral parameters, at sufficiently small positive contrast on each ray. The parameters have five degrees of freedom; the rays have four after removing positive scaling. A trace Jacobian lets us impose the spectrum inside the equalization equations. The best common orientation incurs a quadratic loss, whereas the optimized triple gap is cubic. We establish generic exactness of a previous cubic lower bound. We use the cubic limit and spectral bound from Research Note 00008.",
+      "status_statements": [
+        "Unreviewed research note · AI-led research · Priority undetermined"
+      ],
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "doi": null,
+      "html_url": "https://aporilume.com/equalizers-00009-v0.1.0.html",
+      "pdf_url": "https://github.com/tiqet/aporilume-research/releases/download/note-00009-v0.1.0/equalizers-00009-v0.1.0.pdf",
+      "pdf_sha256": "bb3821830583fa5e5b9237fdbc9fcee8bd8bbcf3b3ddab58dc4512f48393c028",
+      "markdown_url": "https://aporilume.com/markdown/00009/v0.1.0.md",
+      "markdown_sha256": "70bd911d0530c286d634f4a52aed0cc77e11b8ed13e8429a5d80a91bac8d61c6",
+      "source_url": "https://github.com/tiqet/aporilume-research/blob/4dc50bf7bfe4a41858132b2f023c0311dbe6fc8a/notes/equalizers-00009/note.md",
+      "release_url": "https://github.com/tiqet/aporilume-research/releases/tag/note-00009-v0.1.0",
+      "zip_url": "https://github.com/tiqet/aporilume-research/releases/download/note-00009-v0.1.0/aporilume-00009-v0.1.0.zip",
+      "diagnostics_url": "https://github.com/tiqet/aporilume-research/tree/4dc50bf7bfe4a41858132b2f023c0311dbe6fc8a/notes/equalizers-00009"
+    }
+  ]
+}
