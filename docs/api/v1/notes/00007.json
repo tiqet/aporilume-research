@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "id": "00007",
+  "title": "When is the Nyström volume mean sharp? Equality and spectral gap certificates",
+  "topic": "Numerical linear algebra",
+  "type": "Research note",
+  "current_version": "v0.1.0",
+  "date_published": "2026-12-19",
+  "review_status": "Unreviewed research note",
+  "author": null,
+  "publisher": "APORILUME",
+  "edition_count": 1,
+  "html_url": "https://aporilume.com/nystrom-00007-v0.1.0.html",
+  "metadata_url": "https://aporilume.com/api/v1/notes/00007.json",
+  "candidate_contribution_and_limits": "When can the best subset have the same error as the volume-sampling average?\n\nCandidate contribution and limits. The equal-error criterion is known. We recover projection minors at one contrast, classify equality for two positive spikes above a common background at interior subset sizes in dimensions at least five, and give spectral gap certificates. The sharp joint ratio in Simons Problem 4.7 remains unresolved. Priority is undetermined.",
+  "editions": [
+    {
+      "id": "00007",
+      "version": "v0.1.0",
+      "title": "When is the Nyström volume mean sharp? Equality and spectral gap certificates",
+      "topic": "Numerical linear algebra",
+      "type": "Research note",
+      "date_published": "2026-12-19",
+      "edition_status": "current",
+      "review_status": "Unreviewed research note",
+      "verification_status": null,
+      "novelty_status": null,
+      "author": null,
+      "publisher": "APORILUME",
+      "language": "en",
+      "description": "Equality criteria for two spectral levels and two positive spikes, a sharp three-line construction and sufficient Nyström trace gap certificates for prescribed spectra.",
+      "abstract": "Volume sampling bounds the optimal subset error from above. When can an orientation of a prescribed spectrum attain that bound? For two spectral levels, equality at one contrast forces a hierarchy of constant projection minors. For two positive spikes above a common background, we identify the cutoff for equality and classify all equalizers at interior subset sizes in dimensions at least five. For two equal spikes and two selected columns, a three-line frame gives the exact optimum when the dimension is divisible by three. More generally, a fixed trace can force too many negative directions even when individual diagonal signs are uncertain. These results do not settle the general minimax ratio or establish a practical speedup.",
+      "status_statements": [
+        "Unreviewed research note · Priority undetermined"
+      ],
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "doi": null,
+      "html_url": "https://aporilume.com/nystrom-00007-v0.1.0.html",
+      "pdf_url": "https://aporilume.com/nystrom-00007-v0.1.0.pdf",
+      "markdown_url": "https://aporilume.com/markdown/00007/v0.1.0.md",
+      "markdown_sha256": "27cd5866b6fd56aa44fdf76d610e43906dacf46dd3095da63ade46d182311658",
+      "source_url": "https://github.com/tiqet/aporilume-research/blob/4beab4b9297037fcf2c3b27f5276cac19af73adc/notes/nystrom-00007/note.md",
+      "release_url": "https://github.com/tiqet/aporilume-research/releases/tag/note-00007-v0.1.0",
+      "zip_url": "https://github.com/tiqet/aporilume-research/releases/download/note-00007-v0.1.0/aporilume-00007-v0.1.0.zip",
+      "diagnostics_url": "https://github.com/tiqet/aporilume-research/tree/4beab4b9297037fcf2c3b27f5276cac19af73adc/notes/nystrom-00007"
+    }
+  ]
+}

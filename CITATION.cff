@@ -61,3 +61,12 @@ references:
     year: 2026
     notes: "Unreviewed research note"
     url: "https://github.com/tiqet/aporilume-research/releases/tag/note-00006-v0.2.0"
+  - type: report
+    authors:
+      - name: APORILUME
+    title: "When is the Nyström volume mean sharp? Equality and spectral gap certificates"
+    version: "v0.1.0"
+    number: "00007"
+    year: 2026
+    notes: "Unreviewed research note"
+    url: "https://github.com/tiqet/aporilume-research/releases/tag/note-00007-v0.1.0"

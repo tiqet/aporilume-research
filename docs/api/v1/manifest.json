@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "updated": "2026-12-18",
-  "note_count": 6,
-  "edition_count": 7,
+  "updated": "2026-12-19",
+  "note_count": 7,
+  "edition_count": 8,
   "topic_count": 6,
   "base_url": "https://aporilume.com/",
   "hash_algorithm": "sha256",
@@ -17,7 +17,7 @@
     },
     {
       "url": "https://aporilume.com/api/v1/notes.json",
-      "sha256": "4a7e01c8b61bd7abc1d4b2d84d106bba66f4bbaae3dc0ad627f8c252de96b298"
+      "sha256": "a9f789bfc29e666bb3265e299eeb01ca54df9b9e498f9c2263c6eedc9ff3ad4f"
     },
     {
       "url": "https://aporilume.com/api/v1/notes/00001.json",
@@ -44,16 +44,20 @@
       "sha256": "29da6b34d3d633c9c504eb18edfe225f242286c8d7c31dc0f90f4fd88cd109f5"
     },
     {
+      "url": "https://aporilume.com/api/v1/notes/00007.json",
+      "sha256": "68e522544fa263e4978387036d2bcb6b010a3a74d3ae66af3693a0369e488fd5"
+    },
+    {
       "url": "https://aporilume.com/api/v1/topics.json",
-      "sha256": "d37de12e24f459047d14d2470157e29117b81b6ad78288df07d795e8137e060e"
+      "sha256": "7201afddc00ebc1a827c241fbebc01abc5dd30a083702df7ef50f080b8e6bbfa"
     },
     {
       "url": "https://aporilume.com/feed.xml",
-      "sha256": "eecc23657a5f9beea7e558dd80e5b6961cfb8101fbd4425987909ce9aba81a1f"
+      "sha256": "26b573726b6fbd28a08cdf44d08c8e0a2bf8eb0e4776d32108ca3e68acd92ece"
     },
     {
       "url": "https://aporilume.com/index.html",
-      "sha256": "72f6b5825af786ba762aaf04433944c3006f8a42bd29a03bdbc562359fea8535"
+      "sha256": "c29499d8a86c2f06a453e8ccb6a9b53885079b0853cfe243a400c4d151097e0c"
     },
     {
       "url": "https://aporilume.com/llms.txt",
@@ -88,8 +92,12 @@
       "sha256": "d730292505961c85f7cf5e5b13303531d2f3bc7ee73249b696473f85733a137e"
     },
     {
+      "url": "https://aporilume.com/markdown/00007/v0.1.0.md",
+      "sha256": "27cd5866b6fd56aa44fdf76d610e43906dacf46dd3095da63ade46d182311658"
+    },
+    {
       "url": "https://aporilume.com/sitemap.xml",
-      "sha256": "6e065325f6f3a128dc224cbd3f239649cf149f4646027a8138ac1100fd9cd05c"
+      "sha256": "b41dc1b4be139ba3ca0b80aa965a39cadd6210e819de7c5bbd25241d577962f8"
     }
   ]
 }

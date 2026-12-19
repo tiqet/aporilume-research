@@ -6,6 +6,12 @@ Research notes use permanent five-digit identifiers. Notes 00001 and 00002 were 
 
 Independent scrutiny is welcome. Please include the note number, version, section or equation, and supporting reasoning or references. [Email research@aporilume.com](mailto:research@aporilume.com?subject=APORILUME%3A%20scientific%20feedback) for private feedback, [open a public GitHub issue](https://github.com/tiqet/aporilume-research/issues/new?title=APORILUME%3A%20scientific%20feedback&body=Research%20Note%20number%3A%0AVersion%3A%0ASection%20%2F%20equation%20%2F%20code%20location%3A%0A%0AObservation%20or%20suspected%20error%3A%0A%0AReasoning%2C%20evidence%20or%20proposed%20correction%3A%0A%0ARelated%20references%20(if%20any)%3A%0A) for scientific discussion, or follow the correction instructions under Scientific feedback in the selected edition for a concrete correction. Confirmed corrections are documented in new versions; original versions remain available. Contributors are acknowledged with their consent.
 
+## Research Note 00007 · v0.1.0 · December 2026 · Unreviewed research note
+
+[Research Note 00007: When is the Nyström volume mean sharp? Equality and spectral gap certificates](notes/nystrom-00007/note.md) · [Read online](https://aporilume.com/nystrom-00007-v0.1.0.html) · [Download PDF](https://github.com/tiqet/aporilume-research/releases/download/note-00007-v0.1.0/nystrom-00007-v0.1.0.pdf) · [Download ZIP](https://github.com/tiqet/aporilume-research/releases/download/note-00007-v0.1.0/aporilume-00007-v0.1.0.zip) · [Release](https://github.com/tiqet/aporilume-research/releases/tag/note-00007-v0.1.0)
+
+**Candidate contribution and limits.** The equal-error criterion is known. We recover projection minors at one contrast, classify equality for two positive spikes above a common background at interior subset sizes in dimensions at least five, and give spectral gap certificates. The sharp joint ratio in Simons Problem 4.7 remains unresolved. Priority is undetermined.
+
 ## Research Note 00006 · v0.2.0 · December 2026 · Unreviewed research note
 
 [Research Note 00006: Local packet forwarding on a directed line: competitive guarantees and limits of local information](notes/line-00006-v0.2.0/note.md) · [Read online](https://aporilume.com/line-00006-v0.2.0.html) · [Download PDF](https://github.com/tiqet/aporilume-research/releases/download/note-00006-v0.2.0/line-00006-v0.2.0.pdf) · [Download ZIP](https://github.com/tiqet/aporilume-research/releases/download/note-00006-v0.2.0/aporilume-00006-v0.2.0.zip) · [Release](https://github.com/tiqet/aporilume-research/releases/tag/note-00006-v0.2.0)
@@ -65,6 +71,8 @@ Expect five passing tests and no diff. There is no random seed or external input
 `original` eliminates directly. `boost` uses the one-patch approximation. Both check mark counts and positive pivots for symmetric differences against the half and three-halves inverse bounds. The boosted case also checks the graph against one and 48 times the original. The small panel checks the two-space identity and symmetry exactly. These strict pivot tests can reject equality at a bound. See the note for limitations and provenance.
 
 ## Citation and reuse
+
+APORILUME (2026). When is the Nyström volume mean sharp? Equality and spectral gap certificates. Research Note 00007, v0.1.0. Unreviewed research note. https://github.com/tiqet/aporilume-research/releases/tag/note-00007-v0.1.0
 
 APORILUME. Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects. Research Note 00001, v0.1.0. https://aporilume.com/
 
