@@ -9,7 +9,9 @@ The public repository remains the source of the static Pages site. No external A
 3. Stage the generated files and root `SHA256SUMS`; run `node tools/discovery.mjs --check --verify-release-pdfs` and `sha256sum --quiet -c SHA256SUMS`. Review the diff, exact edition links, review/provenance statements and unchanged historical source bytes. Include generated files and manifest in the same publication commit. Do not copy private files or rewrite earlier releases.
 4. After the authorized deployment, GET the manifest, sitemap, Atom feed and new edition's JSON/Markdown from aporilume.com. Compare generated SHA-256 values with live bytes. Check canonical HTTP status and content type. HTTP success is not evidence of search indexing.
 
-The GitHub workflow checks the committed layer on pull requests and main pushes without write permissions or credentials. Existing branch-based Pages deployment is independent of CI; the local pre-publication check is essential. For a strict deployment gate, configure a required PR check or a future custom Pages deployment after separate infrastructure review.
+GitHub Actions checks pull requests and main pushes with an ephemeral read-only token (`contents: read`). The inventory check uses `GH_TOKEN`, falling back to `GITHUB_TOKEN` or anonymous access. It sends credentials only to the GitHub API releases endpoint for this repository and refuses redirects. HTTP failures stop verification; diagnostics include the status and only bounded numeric rate-limit and retry headers. A 403 alone does not establish quota exhaustion.
+
+CI supplements the mandatory VPS pre-publication check; it does not control the independent branch-based Pages deployment. A successful Pages build does not verify the release inventory.
 
 ## Schema and limitations
 

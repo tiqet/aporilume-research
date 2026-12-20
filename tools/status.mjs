@@ -165,17 +165,35 @@ export function statusPage(editions,esc) {
   return `<p>${notice} Current identifies the selected edition only, not review, rights clearance or endorsement.</p>`+sections.join('\n');
 }
 
-export async function verifyAssets(map,request=fetch) {
+export async function verifyAssets(map,request=fetch,token=process.env.GH_TOKEN||process.env.GITHUB_TOKEN) {
+  const headers={Accept:'application/vnd.github+json'};
+  if(token) headers.Authorization='Bearer '+token;
   const expected=new Map(), found=new Set();
   for (const r of map.values()) {
     expected.set(asset(r,pdfName(r)),[tag(r),pdfName(r),r.pdf,r.pdfBytes]);
     expected.set(asset(r,zipName(r)),[tag(r),zipName(r),r.zip,r.zipBytes]);
   }
   for(let page=1; ;page++) {
-    const response=await request('https://api.github.com/repos/tiqet/aporilume-research/releases?per_page=100&page='+page,
-      {headers:{Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(30000)});
-    requireThat(response.ok,'Cannot verify release inventory: HTTP '+response.status);
-    const releases=await response.json();
+    let response, releases;
+    try {
+      response=await request('https://api.github.com/repos/tiqet/aporilume-research/releases?per_page=100&page='+page,
+        {headers,redirect:'error',signal:AbortSignal.timeout(30000)});
+    } catch {
+      throw Error('Release inventory request failed');
+    }
+    if(!response.ok) {
+      const details=['Cannot verify release inventory: HTTP '+response.status];
+      for(const field of ['x-ratelimit-limit','x-ratelimit-used','x-ratelimit-remaining','x-ratelimit-reset','retry-after']) {
+        const value=response.headers?.get(field);
+        if(/^\d{1,12}$/.test(value)) details.push(`${field}=${value}`);
+      }
+      throw Error(details.join(' '));
+    }
+    try {
+      releases=await response.json();
+    } catch {
+      throw Error('Invalid release inventory');
+    }
     requireThat(Array.isArray(releases),'Invalid release inventory');
     for(const release of releases) for(const a of release.assets??[]) {
       const url=a.browser_download_url, record=expected.get(url);
