@@ -2,7 +2,7 @@
 
 Research notes use permanent five-digit identifiers. Notes 00001 and 00002 were originally issued as 001 and 002; those numbers remain valid historical aliases. Published versions, original PDFs, repository paths and release tags are retained. Identifiers are never reused; corrected, superseded or withdrawn notes retain their identity and history.
 
-**[WITHDRAWN — Research Note 00001 (v0.1.0), 20 December 2026](https://aporilume.com/withdrawal-00001.html)** · This note has no current edition. See the [historical record](#withdrawn-note) below.
+[Historical records](https://aporilume.com/editions.html)
 
 ## Scientific feedback
 
@@ -66,14 +66,6 @@ Candidate results, not independently human-reviewed. The fixed-slack code is uni
 
 
 **Contribution (00002):** Candidate contribution: deterministic polynomial-time unique decoding and indexing with redundancy (3+ε) log₂ n + Oε(log log n) for fixed ε>0, improving the leading coefficient four of the cited explicit constructions. Coefficient three was previously achieved existentially; our coefficient-three variants require quasipolynomial time or polynomial advice. Novelty is unconfirmed.
-
-## Withdrawn note
-
-**[Withdrawal notice · 20 December 2026](https://aporilume.com/withdrawal-00001.html)**
-
-Historical citation: APORILUME. *Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects*. Research Note 00001 (originally 001), v0.1.0. **WITHDRAWN.**
-
-The published proof for the general terminal operator has an unresolved normalization issue. The original edition remains available for historical citation and scrutiny. No replacement edition has been issued.
 
 ## Citation and reuse
 

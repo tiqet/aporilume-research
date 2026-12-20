@@ -195,6 +195,20 @@ test('withdrawal rejects missing evidence, changed wrapper, stale promotion and 
   }
 });
 
+test('active catalogues retain neutral historical routes for both legacy fragments',()=>{
+  const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+  for(const path of ['docs/index.html','docs/discipline-numerical-linear-algebra.html']){
+    const html=read(path);
+    for(const id of ['note-001','note-00001']) assert.equal(html.split(`id="${id}"`).length,2,path);
+    assert.ok(html.includes('id="note-001" href="editions.html#note-00001">Historical records</a>'),path);
+    assert.doesNotMatch(html,/amg-001|Algebraic Multigrid|withdrawn note|normalization issue/i,path);
+  }
+  const intro=read('README.md');
+  assert.ok(intro.includes('[Historical records](https://aporilume.com/editions.html)'));
+  assert.doesNotMatch(intro,/Algebraic Multigrid|normalization issue|## Withdrawn note|WITHDRAWN —/);
+  assert.ok(read('docs/editions.html').includes('id="note-00001"'));
+});
+
 test('published active feed and indexes contain no withdrawn promotion',()=>{
   const read=p=>readFileSync(new URL('../docs/'+p,import.meta.url),'utf8');
   for(const path of ['feed.xml','sitemap.xml','llms.txt','api/v1/notes.json','api/v1/topics.json']){
