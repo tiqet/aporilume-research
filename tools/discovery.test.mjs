@@ -1,8 +1,9 @@
 import test from 'node:test';
+import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {build,verifyReleasePdfs} from './discovery.mjs';
-import {verifyAssets} from './status.mjs';
+import {registry,preserve,verifyAssets} from './status.mjs';
 
 const home='https://aporilume.com/', gh='https://github.com/tiqet/aporilume-research';
 const id='100000', version='v1.2.3', tag='note-'+id+'-'+version, stem='fixture-'+id+'-'+version;
@@ -120,4 +121,101 @@ test('active inventory requires exact final PDF and ZIP metadata',async()=>{
     wrongUrl.assets[i].browser_download_url+='?wrong';
     await reject(wrongUrl,/Missing public release assets/);
   }
+});
+
+const archiveRow={id:'00001',version:'v0.1.0',status:'withdrawn',alias:'amg-001.html',
+  reader:'amg-001-v0.1.0.html',pdfBytes:100,zipBytes:50,html:sha,source:sha,pdf:sha,zip:sha};
+function parseRegistry(rows){
+  const data=Buffer.from(JSON.stringify(rows,null,2)+'\n');
+  return registry(data,hash(data));
+}
+
+test('only the declared withdrawal permits zero current editions; immutable pins survive',()=>{
+  const current={...archiveRow,status:'current'};
+  const previous=parseRegistry([current]);
+  const withdrawn=parseRegistry([archiveRow]);
+  assert.equal(withdrawn.get('00001/v0.1.0').status,'withdrawn');
+  preserve(previous,withdrawn);
+  for(const key of ['html','pdf','source','zip']){
+    assert.throws(()=>preserve(previous,parseRegistry([{...archiveRow,[key]:'b'.repeat(64)}])),/Changed immutable/);
+  }
+  assert.throws(()=>parseRegistry([{...current,status:'historical'}]),/Expected one current/);
+  const next={...current,version:'v0.2.0',reader:'amg-00001-v0.2.0.html',zip:'c'.repeat(64)};
+  assert.throws(()=>parseRegistry([current,next]),/Expected one current/);
+  assert.throws(()=>parseRegistry([archiveRow,next]),/withdrawal/i);
+  assert.throws(()=>parseRegistry([{...next,status:'withdrawn'}]),/withdrawal/i);
+});
+
+// Exercise the real historical reader, legacy tag, alias and release pins offline.
+function historicalFixture(){
+  const read=p=>readFileSync(new URL('../'+p,import.meta.url));
+  const rows=p=>JSON.parse(read(p)).filter(r=>r.id==='00001');
+  const status=parseRegistry(rows('editions.json')), previous=parseRegistry(rows('editions.previous.json'));
+  const paths=['docs/amg-001-v0.1.0.html','docs/amg-001.html','docs/withdrawal-00001.html',
+    'notes/amg-001/note.md','docs/amg-001-v0.1.0.pdf'];
+  const inputs=Object.fromEntries(paths.filter(p=>p.endsWith('.html')).map(p=>[p,read(p).toString()]));
+  inputs['docs/index.html']='<html><head></head><body><footer></footer></body></html>';
+  const digests=Object.fromEntries(paths.map(p=>[p,hash(read(p))]));
+  return {inputs,paths:[...paths,'docs/index.html'],digests,status,previous};
+}
+const historicalBuild=f=>build(f.inputs,f.paths,f.digests,hash,f.status,f.previous);
+
+test('withdrawal keeps historical lookup and checks assets without active promotion',async()=>{
+  const f=historicalFixture(), {files,copies}=historicalBuild(f);
+  const note=JSON.parse(files['docs/api/v1/notes/00001.json']);
+  assert.equal(note.status,'withdrawn');
+  assert.equal(note.current_version,null);
+  assert.equal(note.editions[0].edition_status,'withdrawn');
+  assert.equal(note.withdrawal.original_reader_sha256,f.previous.values().next().value.html);
+  assert.equal(note.withdrawal.live_reader_sha256,f.digests['docs/amg-001-v0.1.0.html']);
+  assert.equal(copies['docs/markdown/00001/v0.1.0.md'],'notes/amg-001/note.md');
+  assert.equal(JSON.parse(files['docs/api/v1/notes.json']).note_count,0);
+  assert.deepEqual(JSON.parse(files['docs/api/v1/topics.json']).topics,[]);
+  assert.doesNotMatch(files['docs/feed.xml'],/amg-001|Multigrid/);
+  assert.doesNotMatch(files['docs/sitemap.xml'],/amg-001/);
+  assert.match(files['docs/sitemap.xml'],/withdrawal-00001/);
+  await assert.rejects(verifyAssets(f.status,async()=>inventory([]),null),/Missing public/);
+});
+
+test('withdrawal rejects missing evidence, changed wrapper, stale promotion and broken notice links',()=>{
+  for(const path of ['docs/withdrawal-00001.html','docs/amg-001-v0.1.0.pdf','notes/amg-001/note.md']){
+    const f=historicalFixture();
+    f.paths=f.paths.filter(p=>p!==path);delete f.inputs[path];delete f.digests[path];
+    assert.throws(()=>historicalBuild(f),/notice|Missing PDF|Missing public manuscript/i);
+  }
+  const stale=historicalFixture();
+  stale.inputs['docs/index.html']+='<tr data-id="00001"><td>old</td></tr>';
+  assert.throws(()=>historicalBuild(stale),/withdrawn.*catalog/i);
+  for(const path of ['docs/amg-001-v0.1.0.html','docs/amg-001.html']){
+    const f=historicalFixture();
+    const changed=f.inputs[path].replaceAll('withdrawal-00001.html','wrong.html');
+    assert.notEqual(changed,f.inputs[path]);
+    f.inputs[path]=changed;f.digests[path]=hash(changed);
+    assert.throws(()=>historicalBuild(f),/withdrawal|stale edition/i);
+  }
+});
+
+test('active catalogues retain neutral historical routes for both legacy fragments',()=>{
+  const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+  for(const path of ['docs/index.html','docs/discipline-numerical-linear-algebra.html']){
+    const html=read(path);
+    for(const id of ['note-001','note-00001']) assert.equal(html.split(`id="${id}"`).length,2,path);
+    assert.ok(html.includes('id="note-001" href="editions.html#note-00001">Historical records</a>'),path);
+    assert.doesNotMatch(html,/amg-001|Algebraic Multigrid|withdrawn note|normalization issue/i,path);
+  }
+  const intro=read('README.md');
+  assert.ok(intro.includes('[Historical records](https://aporilume.com/editions.html)'));
+  assert.doesNotMatch(intro,/Algebraic Multigrid|normalization issue|## Withdrawn note|WITHDRAWN —/);
+  assert.ok(read('docs/editions.html').includes('id="note-00001"'));
+});
+
+test('published active feed and indexes contain no withdrawn promotion',()=>{
+  const read=p=>readFileSync(new URL('../docs/'+p,import.meta.url),'utf8');
+  for(const path of ['feed.xml','sitemap.xml','llms.txt','api/v1/notes.json','api/v1/topics.json']){
+    assert.doesNotMatch(read(path),/amg-001|Algebraic Multigrid|"id": "00001"/,path);
+  }
+  const record=JSON.parse(read('api/v1/notes/00001.json'));
+  assert.equal(record.current_version,null);
+  assert.equal(record.withdrawal.notice_url,'https://aporilume.com/withdrawal-00001.html');
+  assert.equal(hash(read('markdown/00001/v0.1.0.md')),record.editions[0].markdown_sha256);
 });

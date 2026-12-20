@@ -1,18 +1,27 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "id": "00001",
   "title": "Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects",
   "topic": "Numerical linear algebra",
   "type": "Research note",
-  "current_version": "v0.1.0",
+  "status": "withdrawn",
+  "current_version": null,
   "date_published": "2026-12-17",
   "review_status": "Unreviewed research note",
   "author": null,
   "publisher": "APORILUME",
   "edition_count": 1,
-  "html_url": "https://aporilume.com/amg-001-v0.1.0.html",
+  "html_url": "https://aporilume.com/withdrawal-00001.html",
   "metadata_url": "https://aporilume.com/api/v1/notes/00001.json",
-  "candidate_contribution_and_limits": "Can a solver tolerate nonplanar links without knowing where they are?\n\nA few nonplanar links can leave a dense core. This proposed multigrid method counts boundary vertices and stops before repeated coarse solves become too expensive.\n\nContribution and limits. Candidate contribution: extends the cited planar multigrid approach to polynomially sparse nonplanar edge defects, including an unknown deletion set and unbounded degree, with a deterministic exact-arithmetic work bound. It does not solve general AMG or demonstrate practical speed. Novelty is unconfirmed.",
+  "withdrawal": {
+    "date": "2026-12-20",
+    "reason": "Unresolved normalization and proof transfer for the general terminal operator; practical effectiveness and originality not established.",
+    "notice_url": "https://aporilume.com/withdrawal-00001.html",
+    "original_reader_url": "https://github.com/tiqet/aporilume-research/blob/f110c12765f8cb12e17dbaa46402e61e5c942a52/docs/amg-001-v0.1.0.html",
+    "original_reader_sha256": "5224c3f2210417bbce80ac4ba3a7567c5c10769c5038a77a7b7e994dc2fe250d",
+    "live_reader_sha256": "98ec2fd087358d51168f1d1f1ac9c0b4995a6591ac5fead4ffff01d801506ff1"
+  },
+  "candidate_contribution_and_limits": null,
   "editions": [
     {
       "id": "00001",
@@ -21,14 +30,14 @@
       "topic": "Numerical linear algebra",
       "type": "Research note",
       "date_published": "2026-12-17",
-      "edition_status": "current",
+      "edition_status": "withdrawn",
       "review_status": "Unreviewed research note",
       "verification_status": null,
       "novelty_status": null,
       "author": null,
       "publisher": "APORILUME",
       "language": "en",
-      "description": "v0.1.0 · Research Note 00001. A candidate deterministic multigrid theorem for graphs with a sublinear planar edge deletion budget, with proof and reproducible diagnostics.",
+      "description": "Withdrawn 2026-12-20 · Research Note 00001, v0.1.0. An unresolved proof gap affects the general terminal operator. Historical edition only; no replacement.",
       "abstract": "A planar network can contain a dense nonplanar core after relatively few edges are added. Can one build a linear-work approximate inverse without first locating those edges? We propose a deterministic construction. It counts distinct boundary vertices rather than cut edges, groups small components that share hubs, and stops coarsening while the remaining problem is still sparse. This leaves enough work for repeated calls to a more expensive general solver.",
       "status_statements": [
         "Originally issued as Research Note 001. The original PDF and versioned citations retain that identifier.",
@@ -44,7 +53,17 @@
       "source_url": "https://github.com/tiqet/aporilume-research/blob/0bd212499ea6b5f002a66cef4302115a93fac47f/notes/amg-001/note.md",
       "release_url": "https://github.com/tiqet/aporilume-research/releases/tag/v0.1.0",
       "zip_url": "https://github.com/tiqet/aporilume-research/releases/download/v0.1.0/aporilume-00001-v0.1.0.zip",
-      "diagnostics_url": "https://github.com/tiqet/aporilume-research/tree/0bd212499ea6b5f002a66cef4302115a93fac47f/notes/amg-001"
+      "diagnostics_url": "https://github.com/tiqet/aporilume-research/tree/0bd212499ea6b5f002a66cef4302115a93fac47f/notes/amg-001",
+      "withdrawal": {
+        "date": "2026-12-20",
+        "reason": "Unresolved normalization and proof transfer for the general terminal operator; practical effectiveness and originality not established.",
+        "notice_url": "https://aporilume.com/withdrawal-00001.html",
+        "original_reader_url": "https://github.com/tiqet/aporilume-research/blob/f110c12765f8cb12e17dbaa46402e61e5c942a52/docs/amg-001-v0.1.0.html",
+        "original_reader_sha256": "5224c3f2210417bbce80ac4ba3a7567c5c10769c5038a77a7b7e994dc2fe250d",
+        "live_reader_sha256": "98ec2fd087358d51168f1d1f1ac9c0b4995a6591ac5fead4ffff01d801506ff1"
+      },
+      "pdf_sha256": "904a3d89519f688cd47c6c3d7a22fb0ad6596f80dba76652f214e7828ab5fc59",
+      "zip_sha256": "3ffe8069c3e51db727165d910ef53633ad0cbfbe5ff27fb6b904cce8190d6b2e"
     }
   ]
 }

@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects · v0.1.0 — APORILUME</title>
-<meta name="description" content="v0.1.0 · Research Note 00001. A candidate deterministic multigrid theorem for graphs with a sublinear planar edge deletion budget, with proof and reproducible diagnostics.">
+<title>WITHDRAWN · Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects · v0.1.0 — APORILUME</title>
+<meta name="description" content="Withdrawn 2026-12-20 · Research Note 00001, v0.1.0. An unresolved proof gap affects the general terminal operator. Historical edition only; no replacement.">
 <link rel="canonical" href="https://aporilume.com/amg-001-v0.1.0.html">
 <style>*{box-sizing:border-box}
 html{background:#fcfbf7;color:#172d32;scroll-padding-top:1.6rem}
@@ -75,6 +75,20 @@ h3{font-weight:bold;font-size:1.04em;break-after:avoid}li{margin-bottom:.8em}hea
 <script defer src="citation.js"></script>
 <link rel="stylesheet" href="header.css">
 <link rel="stylesheet" href="reader.css">
+<style>
+.withdrawal{background:#762c19;color:white;padding:.65rem 1rem;font:1rem/1.5 Arial,sans-serif}
+.withdrawal a{color:inherit;text-decoration:underline}
+.withdrawal a:focus-visible{outline-color:white}
+.withdrawal+.skip:focus{z-index:4}
+.withdrawal-detail{padding:1rem;border-left:4px solid #762c19;background:#fff2e7;font:1rem/1.55 Arial,sans-serif}
+@media screen{
+  .withdrawal{position:sticky;top:0;z-index:3}
+  html{scroll-padding-top:4.5rem}
+  article nav{top:4rem;max-height:calc(100vh - 5rem)}
+}
+@media screen and (max-width:800px){article nav{max-height:none;top:auto}}
+@media print{.withdrawal{color:black;background:white;border:2px solid}}
+</style>
 
 
 
@@ -88,16 +102,19 @@ h3{font-weight:bold;font-size:1.04em;break-after:avoid}li{margin-bottom:.8em}hea
 <meta name="citation_publication_date" content="2026/12/17">
 <meta name="citation_pdf_url" content="https://aporilume.com/amg-001-v0.1.0.pdf">
 <meta name="citation_abstract_html_url" content="https://aporilume.com/amg-001-v0.1.0.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects", "url": "https://aporilume.com/amg-001-v0.1.0.html", "identifier": "Research Note 00001", "version": "v0.1.0", "datePublished": "2026-12-17", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "APORILUME", "url": "https://aporilume.com/"}, "creativeWorkStatus": "Unreviewed research note", "sameAs": "https://github.com/tiqet/aporilume-research/releases/tag/v0.1.0", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://aporilume.com/amg-001-v0.1.0.pdf"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects", "url": "https://aporilume.com/amg-001-v0.1.0.html", "identifier": "Research Note 00001", "version": "v0.1.0", "datePublished": "2026-12-17", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "APORILUME", "url": "https://aporilume.com/"}, "creativeWorkStatus": "Withdrawn", "sameAs": "https://github.com/tiqet/aporilume-research/releases/tag/v0.1.0", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://aporilume.com/amg-001-v0.1.0.pdf"}}</script>
 </head>
-<body id="top"><a class="skip" href="#result">Skip to the theorem</a>
+<body id="top">
+<aside class="withdrawal" aria-label="Edition status"><strong>WITHDRAWN</strong> · <a href="withdrawal-00001.html">Withdrawal notice</a></aside>
+<a class="skip" href="#result">Skip to the historical theorem</a>
 <header>
   <a href="index.html"><strong>APORILUME</strong></a>
   <span>Open Research Intelligence</span>
   <a class="feedback-top" href="#scientific-feedback">Scientific feedback</a>
   <a class="github-link" href="https://github.com/tiqet/aporilume-research" aria-label="APORILUME research repository on GitHub" title="GitHub repository"><img src="github-mark.svg" width="24" height="24" alt=""></a>
 </header>
-<main><p class="back-link"><a href="index.html">← Research notes</a></p><p class="meta">Research Note 00001 · Numerical linear algebra · <time datetime="2026-12-17">2026-12-17</time> · Selected v0.1.0 (current)</p>
+<main><p class="back-link"><a href="index.html">← Research notes</a></p><p class="meta">Research Note 00001 · Numerical linear algebra · <time datetime="2026-12-17">2026-12-17</time> · Selected v0.1.0 (withdrawn)</p>
+<p class="withdrawal-detail"><strong>Withdrawn on <time datetime="2026-12-20">2026-12-20</time>.</strong> An unresolved normalization issue affects the proof for the general terminal operator. The general algorithm has not been adequately validated. The text and citations below are historical. The original PDF and ZIP do not carry this warning. No replacement edition has been issued. <a href="withdrawal-00001.html">Read the reasons and scope of withdrawal</a>.</p>
 <p class="status">Originally issued as Research Note 001. The original PDF and versioned citations retain that identifier.</p>
 <h1>Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects</h1><p class="status">Candidate theorem · Not independently human-reviewed · Novelty undetermined</p>
 <div class="tools"><a href="#result">Read online</a>

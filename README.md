@@ -2,6 +2,8 @@
 
 Research notes use permanent five-digit identifiers. Notes 00001 and 00002 were originally issued as 001 and 002; those numbers remain valid historical aliases. Published versions, original PDFs, repository paths and release tags are retained. Identifiers are never reused; corrected, superseded or withdrawn notes retain their identity and history.
 
+[Historical records](https://aporilume.com/editions.html)
+
 ## Scientific feedback
 
 Independent scrutiny is welcome. Please include the note number, version, section or equation, and supporting reasoning or references. [Email research@aporilume.com](mailto:research@aporilume.com?subject=APORILUME%3A%20scientific%20feedback) for private feedback, [open a public GitHub issue](https://github.com/tiqet/aporilume-research/issues/new?title=APORILUME%3A%20scientific%20feedback&body=Research%20Note%20number%3A%0AVersion%3A%0ASection%20%2F%20equation%20%2F%20code%20location%3A%0A%0AObservation%20or%20suspected%20error%3A%0A%0AReasoning%2C%20evidence%20or%20proposed%20correction%3A%0A%0ARelated%20references%20(if%20any)%3A%0A) for scientific discussion, or follow the correction instructions under Scientific feedback in the selected edition for a concrete correction. Confirmed corrections are documented in new versions; original versions remain available. Contributors are acknowledged with their consent.
@@ -65,34 +67,10 @@ Candidate results, not independently human-reviewed. The fixed-slack code is uni
 
 **Contribution (00002):** Candidate contribution: deterministic polynomial-time unique decoding and indexing with redundancy (3+ε) log₂ n + Oε(log log n) for fixed ε>0, improving the leading coefficient four of the cited explicit constructions. Coefficient three was previously achieved existentially; our coefficient-three variants require quasipolynomial time or polynomial advice. Novelty is unconfirmed.
 
-## Research Note 00001 · December 2026
-
-[Research Note 00001: Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects](notes/amg-001/note.md) · [Read online](https://aporilume.com/amg-001-v0.1.0.html) · [Download PDF](https://github.com/tiqet/aporilume-research/releases/download/v0.1.0/amg-001-v0.1.0.pdf) · [Download ZIP](https://github.com/tiqet/aporilume-research/releases/download/v0.1.0/aporilume-00001-v0.1.0.zip) · [Release](https://github.com/tiqet/aporilume-research/releases/tag/v0.1.0)
-
-Candidate theorem · Not independently human-reviewed · Novelty undetermined. The theorem is restricted to a polynomially small fraction of exceptional edges. No full solver is included.
-
-**Contribution (00001):** Candidate contribution: extends the cited planar multigrid approach to polynomially sparse nonplanar edge defects, including an unknown deletion set and unbounded degree, with a deterministic exact-arithmetic work bound. It does not solve general AMG or demonstrate practical speed. Novelty is unconfirmed.
-
-## Reproduce the one-level checks for Note 00001
-
-From the unpacked v0.1.0 release root, using CPython 3.14.4 on Linux and only the standard library:
-
-```sh
-sha256sum -c SHA256SUMS
-cd notes/amg-001
-python3 -B -m unittest -v test_defect
-python3 -B defect.py | diff -u results.txt -
-```
-
-Expect five passing tests and no diff. There is no random seed or external input. The deterministic inputs are defined in `cases` in [defect.py](notes/amg-001/defect.py). [Recorded rows](notes/amg-001/results.txt) list side length, family, method, graph edges, surviving unknowns, coarse edges, new series edges, surviving marks and pass flag. Side 3 uses fractions; side 6 uses binary64 and may be platform-sensitive.
-
-`original` eliminates directly. `boost` uses the one-patch approximation. Both check mark counts and positive pivots for symmetric differences against the half and three-halves inverse bounds. The boosted case also checks the graph against one and 48 times the original. The small panel checks the two-space identity and symmetry exactly. These strict pivot tests can reject equality at a bound. See the note for limitations and provenance.
-
 ## Citation and reuse
 
 APORILUME (2026). When is the Nyström volume mean sharp? Equality and spectral gap certificates. Research Note 00007, v0.1.0. Unreviewed research note. https://github.com/tiqet/aporilume-research/releases/tag/note-00007-v0.1.0
 
-APORILUME. Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects. Research Note 00001, v0.1.0. https://aporilume.com/
 
 APORILUME. Binary Two-Deletion Codes via Closure of Local Edit Rules. Research Note 00002, v0.1.0. https://aporilume.com/
 

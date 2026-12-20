@@ -12,7 +12,7 @@ The edition links open the versioned readers; the counts link to the PDFs. These
 
 | Edition | Subsets | Faces |
 |---|---:|---|
-| [00001 v0.1.0](https://aporilume.com/amg-001-v0.1.0.html) | [9](https://aporilume.com/amg-001-v0.1.0.pdf) | DejaVuSans ×2, DejaVuSerif, FreeSans, LiberationSans, LiberationSans-Bold, LiberationSerif, LiberationSerif-Bold, LiberationSerif-Italic |
+| [WITHDRAWN](https://aporilume.com/withdrawal-00001.html) · [00001 v0.1.0](https://aporilume.com/amg-001-v0.1.0.html) | [9](https://aporilume.com/amg-001-v0.1.0.pdf) | DejaVuSans ×2, DejaVuSerif, FreeSans, LiberationSans, LiberationSans-Bold, LiberationSerif, LiberationSerif-Bold, LiberationSerif-Italic |
 | [00002 v0.1.0](https://aporilume.com/deletions-002-v0.1.0.html) | [6](https://aporilume.com/deletions-002-v0.1.0.pdf) | DejaVuSans, DejaVuSansMono, LiberationSans, LiberationSans-Bold, LiberationSerif, LiberationSerif-Bold |
 | [00003 v0.1.0](https://aporilume.com/prophet-00003-v0.1.0.html) | [9](https://aporilume.com/prophet-00003-v0.1.0.pdf) | DejaVuSans ×2, DejaVuSansMono, DejaVuSerif, DejaVuSerif-Bold, FreeSans, LiberationSans, LiberationSans-Bold, LiberationSerif |
 | [00004 v0.1.0](https://aporilume.com/window-00004-v0.1.0.html) | [9](https://aporilume.com/window-00004-v0.1.0.pdf) | DejaVuSans ×2, DejaVuSansMono, DejaVuSerif, DejaVuSerif-Bold, LiberationSans, LiberationSans-Bold, LiberationSerif, LiberationSerif-Bold |

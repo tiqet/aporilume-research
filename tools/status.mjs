@@ -13,6 +13,18 @@ const strings = ['id','version','status','alias','reader','html','source','pdf',
 const sizes = ['pdfBytes','zipBytes'];
 const fields = [...strings,...sizes];
 
+// An explicit exception for this single-edition archive, not a generic access switch.
+const retiredKey='00001/v0.1.0';
+const liveReader='98ec2fd087358d51168f1d1f1ac9c0b4995a6591ac5fead4ffff01d801506ff1';
+const liveAlias='6a9b4a968c9dff275f6c0e7d003daeb2392d26117fe68469672456e8151faa8f';
+const noticeHash='2531098d1191921a3dfa86fa39ee42ade6f9f4a96385746ca2265338facb5d9e';
+const withdrawal={
+  date:'2026-12-20',
+  reason:'Unresolved normalization and proof transfer for the general terminal operator; practical effectiveness and originality not established.',
+  notice_url:HOME+'withdrawal-00001.html',
+  original_reader_url:'https://github.com/tiqet/aporilume-research/blob/f110c12765f8cb12e17dbaa46402e61e5c942a52/docs/amg-001-v0.1.0.html'
+};
+
 export function registry(bytes,pin) {
   requireThat(createHash('sha256').update(bytes).digest('hex')===pin,'Registry digest mismatch');
   const text=bytes.toString(), rows=JSON.parse(text);
@@ -20,12 +32,13 @@ export function registry(bytes,pin) {
   const map=new Map(), current=new Map(), aliases=new Map(), owners=new Map();
   const readers=new Set(), zips=new Set();
   for (const r of rows) {
-    if (['restricted','withdrawn'].includes(r.status)) throw Error('Stop: manual access decision required for '+key(r));
+    if (r.status==='restricted') throw Error('Stop: manual access decision required for '+key(r));
     requireThat(Object.keys(r).length===fields.length && strings.every(k=>typeof r[k]==='string') &&
       sizes.every(k=>Number.isSafeInteger(r[k]) && r[k]>0),'Invalid registry fields');
     requireThat(/^\d{5,}$/.test(r.id) && /^v\d+\.\d+\.\d+$/.test(r.version) &&
-      ['current','historical','superseded'].includes(r.status),'Invalid status row');
+      ['current','historical','superseded','withdrawn'].includes(r.status),'Invalid status row');
     requireThat(['html','source','pdf','zip'].every(k=>/^[a-f0-9]{64}$/.test(r[k])),'Invalid artifact digest');
+    requireThat(r.status!=='withdrawn' || key(r)===retiredKey,'Undeclared withdrawal');
     requireThat(!map.has(key(r)) && !readers.has(r.reader) && !zips.has(r.zip),'Duplicate edition or asset');
     const legacy = {'00001':'001','00002':'002'}[r.id] ?? r.id;
     const suffix = r.version==='v0.1.0' ? legacy : r.id;
@@ -36,7 +49,11 @@ export function registry(bytes,pin) {
     readers.add(r.reader); zips.add(r.zip); map.set(key(r),r);
     current.set(r.id,(current.get(r.id)??0)+Number(r.status==='current'));
   }
-  for (const [id,count] of current) requireThat(count===1,'Expected one current edition for '+id);
+  for (const [id,count] of current) {
+    if(id==='00001' && map.get(retiredKey)?.status==='withdrawn') {
+      requireThat(rows.filter(r=>r.id===id).length===1,'Conflicting withdrawal');
+    } else requireThat(count===1,'Expected one current edition for '+id);
+  }
   return map;
 }
 
@@ -102,11 +119,23 @@ export function applyStatus(map,inputs,paths,digests,editions,pdfs,previous) {
     const src=e.source_url?.match(/\/blob\/[a-f0-9]{40}\/(notes\/[^/]+)\/note\.md$/)?.[1];
     requireThat(src && !sources.has(src),'Missing or shared edition directory');
     sources.add(src);
-    requireThat(e.html_url===HOME+r.reader && digests['docs/'+r.reader]===r.html &&
+    const withdrawn=r.status==='withdrawn';
+    requireThat(e.html_url===HOME+r.reader && digests['docs/'+r.reader]===(withdrawn?liveReader:r.html) &&
       e.markdown_sha256===r.source && p.sha256===r.pdf && p.tag===tag(r) &&
       e.zip_url===asset(r,zipName(r)),'Stale edition or asset '+key(e));
     requireThat(!/location\.replace\(|http-equiv=["']?refresh/i.test(inputs['docs/'+r.reader]),'Version redirect');
-    requireThat(!['withdrawn','restricted'].includes(e.edition_status),'Unsafe snapshot state');
+    if(withdrawn) {
+      const page='docs/withdrawal-00001.html';
+      requireThat(previous.has(key(r)) && key(r)===retiredKey && e.edition_status==='withdrawn' &&
+        e.review_status==='Withdrawn' && p.releaseOnly===false,'Conflicting withdrawal status');
+      requireThat(paths.includes(page) && inputs[page] && digests[page]===noticeHash &&
+        inputs[page].includes(`rel="canonical" href="${withdrawal.notice_url}"`),'Missing or stale withdrawal notice');
+      requireThat(digests['docs/'+r.alias]===liveAlias && [r.reader,r.alias].every(name=>
+        inputs['docs/'+name]?.includes('withdrawal-00001.html')),'Stale withdrawal links');
+      e.review_status='Unreviewed research note';
+      e.withdrawal={...withdrawal,original_reader_sha256:r.html,live_reader_sha256:liveReader};
+      e.pdf_sha256=r.pdf; e.zip_sha256=r.zip;
+    } else requireThat(!['withdrawn','restricted'].includes(e.edition_status) && e.review_status!=='Withdrawn','Unsafe snapshot state');
     if (!previous.has(key(e))) {
       requireThat(p.releaseOnly===true,'New PDF must be release-only '+key(e));
       requireThat(e.edition_status==='current' && inputs['docs/'+r.reader].includes(newReader(e.id)), 'Missing publication snapshot notice');
@@ -121,6 +150,7 @@ export function applyStatus(map,inputs,paths,digests,editions,pdfs,previous) {
       requireThat(readerNames.has(file.slice(5)),'Unregistered versioned reader');
   }
   for (const [id,versions] of groups) {
+    if(versions.every(v=>v.status==='withdrawn')) continue; // Pinned archival pages, no latest alias.
     const r=versions.find(v=>v.status==='current');
     const alias=inputs['docs/'+r.alias], reader=inputs['docs/'+r.reader];
     const pdf=editions.find(e=>key(e)===key(r)).pdf_url.replace(HOME,'');
@@ -159,6 +189,13 @@ export function statusPage(editions,esc) {
   const sections=[];
   for (const id of [...new Set(editions.map(e=>e.id))].sort()) {
     const rows=editions.filter(e=>e.id===id).sort((a,b)=>a.edition_status===b.edition_status?0:a.edition_status==='current'?-1:b.edition_status==='current'?1:0);
+    if(rows[0].withdrawal){
+      const e=rows[0], w=e.withdrawal;
+      sections.push(`<section id="note-${id}"><h2>WITHDRAWN · Research Note ${id}</h2>`+
+        `<p>${esc(e.title)} · ${e.version} · originally ${e.date_published}</p>`+
+        `<p>Withdrawn ${w.date}. ${esc(w.reason)} <a href="${w.notice_url}">Withdrawal notice and historical links</a></p></section>`);
+      continue;
+    }
     sections.push(`<section id="note-${id}"><h2>Research Note ${id}</h2><ul>`+
       rows.map(e=>`<li><strong>${e.edition_status}</strong> · <a href="${esc(e.html_url)}">${esc(e.title)} · ${e.version}</a> · ${e.date_published}</li>`).join('')+'</ul></section>');
   }

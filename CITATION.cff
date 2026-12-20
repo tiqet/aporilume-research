@@ -12,6 +12,7 @@ references:
       - name: APORILUME
     version: "v0.1.0"
     number: "00001"
+    notes: "WITHDRAWN 2026-12-20. Historical citation only. https://aporilume.com/withdrawal-00001.html"
     url: "https://github.com/tiqet/aporilume-research/releases/tag/v0.1.0"
   - type: report
     title: "Binary Two-Deletion Codes via Closure of Local Edit Rules"
