@@ -1,0 +1,24 @@
+# Third-party notices and provenance · APORILUME Research Note 00009
+
+**v0.2.0 · 20 December 2026.** See [LICENSE.md](LICENSE.md) for the scope of this edition.
+
+## Research and software
+
+This edition revises [Note 00009 v0.1.0](https://aporilume.com/equalizers-00009-v0.1.0.html). The [edition notice](https://github.com/tiqet/aporilume-research/blob/4dc50bf7bfe4a41858132b2f023c0311dbe6fc8a/notes/equalizers-00009/LICENSE.md) covers eligible research text and original data (CC BY 4.0) and eligible original Python and Lean source (MIT). No Lean source is bundled here. The separate [repository notice](https://github.com/tiqet/aporilume-research/blob/4dc50bf7bfe4a41858132b2f023c0311dbe6fc8a/LICENSE.md) addresses research notes, website prose and original diagnostic results (CC BY 4.0), and Python, HTML markup and CSS (MIT). Neither expressly names JavaScript. Both are reproduced verbatim in `LICENSE.md` as historical notices only, not as clearance or grants for new material.
+
+The reader uses APORILUME markup, styles and native MathML. Two APORILUME scripts run inline: `navigation.js` highlights the current section and closes the mobile contents panel; [citation.js](https://github.com/tiqet/aporilume-research/blob/5132df250edd108c2e1f9e212d2121ffe1eed8e2/docs/citation.js) provides citation controls. Their SHA-256 digests, in that order, are `66a26efb0f3e5786c32b4fac9d28307c42a7a34162404c192cf1d77a1347e1df` and `d7f43225bad510960b86dae871e6042b327622130eb09780e398a071d2e16451`. No third-party script, webfont file or external rendering service is required. The MIT coverage of original software, including inline JavaScript, and CC BY 4.0 coverage of original exposition and results extends only to rights actually held and authorized.
+
+APORILUME is the issuing project. AI systems developed and challenged the arguments and prepared the software and manuscript under the founder’s direction. This credit does not imply human mathematical authorship, ownership of all AI output or independent verification. See `note.md` for prior work, including Continuable Intelligence’s separate equality constructions. Cited papers and external code are not bundled. No rights are claimed in mathematical facts, ideas or third-party material.
+
+The four frozen Python modules in `simulations/`, `tests/test_witness9.py` and `tools/replay/check_log.py` support the certificate, controls and diagnostic replay. The transitive helper modules are provided unchanged; their older command-line experiments are not part of this replay. The supplied critique contributed the parameters and proposed endpoint, not a bundled implementation. No external interval library or reviewer code is distributed. See `EVIDENCE.md` for review limits and `REPLAY.md` for exact instructions. Frozen logs in `experiments/` and `logs/` are data, not programs.
+
+## PDF typography
+
+The PDF uses subsets for document display and printing. `FONT_INPUTS.txt` identifies the exact faces, input hashes and inflated subset hashes. The `notices/` directory carries the three package copyright files. Those texts and embedded credits remain applicable to the fonts, separately from any terms for the note. No standalone fonts are supplied.
+
+- [Lato](https://www.latofonts.com/) (`fonts-lato` 2.015-1build1) and [Liberation](https://github.com/liberationfonts/liberation-fonts) (`fonts-liberation` 1:2.1.5-3build1): [SIL Open Font License 1.1](https://openfontlicense.org/open-font-license-official-text/). Lato credits Łukasz Dziedzic (2010–2011 in the package; tyPoland Łukasz Dziedzic, 2011–2015 in the font). Liberation credits Google Corporation (2010) and Red Hat, Inc. (2012). Document embedding does not put the document under the OFL. Preserve the font notices and observe reserved names for any separate font use.
+- GNU FreeFont (`fonts-freefont-ttf` 20211204+svn4273-4build1; GNU FreeFont contributors): GPL v3 or later with the special font exception. See “Regarding the use of built font files” in the package copyright. The exception covers normal embedding of the font or unaltered portions in a document, not distribution of extracted fonts as standalone software. The print process subsets the installed fonts without deliberate glyph editing.
+
+## Tools obtained separately
+
+Replay uses [Python's standard library](https://docs.python.org/3/license.html) (PSF terms). The production environment uses [Python-Markdown](https://github.com/Python-Markdown/markdown/blob/master/LICENSE.md) (BSD-3-Clause) and a [Chromium](https://chromium.googlesource.com/chromium/src/+/main/LICENSE)-based print engine (BSD-style and component-specific terms). Neither build tool is needed for replay. These programs are not included and their licenses do not determine the terms of the manuscript or results.

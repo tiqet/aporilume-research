@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Unreviewed research note. APORILUME is the issuing project. Cite the exact version."
+title: "Nyström Equality on Fixed Spectral Rays: Incompatible Equalizers for Pairs and Their Complements"
+authors:
+  - name: APORILUME
+    website: "https://aporilume.com/"
+version: "v0.2.0"
+date-released: "2026-12-20"
+url: "https://aporilume.com/equalizers-00009-v0.2.0.html"
+preferred-citation:
+  type: report
+  authors:
+    - name: APORILUME
+  title: "Nyström Equality on Fixed Spectral Rays: Incompatible Equalizers for Pairs and Their Complements"
+  version: "v0.2.0"
+  number: "00009"
+  year: 2026
+  notes: "Unreviewed research note"
+  url: "https://github.com/tiqet/aporilume-research/releases/tag/note-00009-v0.2.0"
