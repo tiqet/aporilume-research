@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.2.0",
   "id": "00007",
   "title": "When is the Nyström volume mean sharp? Equality and spectral gap certificates",
   "topic": "Numerical linear algebra",
@@ -12,7 +12,8 @@
   "edition_count": 1,
   "html_url": "https://aporilume.com/nystrom-00007-v0.1.0.html",
   "metadata_url": "https://aporilume.com/api/v1/notes/00007.json",
-  "candidate_contribution_and_limits": "When can the best subset have the same error as the volume-sampling average?\n\nCandidate contribution and limits. The equal-error criterion is known. We recover projection minors at one contrast, classify equality for two positive spikes above a common background at interior subset sizes in dimensions at least five, and give spectral gap certificates. The sharp joint ratio in Simons Problem 4.7 remains unresolved. Priority is undetermined.",
+  "visibility": "historical",
+  "candidate_contribution_and_limits": null,
   "editions": [
     {
       "id": "00007",

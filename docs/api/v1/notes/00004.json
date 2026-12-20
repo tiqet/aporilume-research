@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.2.0",
   "id": "00004",
   "title": "The cost of protecting every time window",
   "topic": "Online prediction",
@@ -12,7 +12,8 @@
   "edition_count": 1,
   "html_url": "https://aporilume.com/window-00004-v0.1.0.html",
   "metadata_url": "https://aporilume.com/api/v1/notes/00004.json",
-  "candidate_contribution_and_limits": "How much does protecting every recent period cost when the data are independent and identically distributed?\n\nCandidate contribution and limits. Gui, Barber and Ma study disagreement with a calibrated oracle under prefix constraints. We estimate the cost of a one-sided limit on misses in every window, identify when the square-root rate survives and give a compressed guard. The disjoint loss formula and scan scales have precedents. The guarantee does not ensure narrow prediction sets or the same risk under drift. Priority is unresolved.",
+  "visibility": "historical",
+  "candidate_contribution_and_limits": null,
   "editions": [
     {
       "id": "00004",

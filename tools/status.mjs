@@ -13,6 +13,12 @@ const strings = ['id','version','status','alias','reader','html','source','pdf',
 const sizes = ['pdfBytes','zipBytes'];
 const fields = [...strings,...sizes];
 
+// Note-level curation only. New IDs require an explicit editorial decision.
+const visibility = Object.freeze({
+  '00002':'historical', '00003':'historical', '00004':'historical', '00005':'active',
+  '00006':'historical', '00007':'historical', '00008':'historical', '00009':'historical'
+});
+
 // An explicit exception for this single-edition archive, not a generic access switch.
 const retiredKey='00001/v0.1.0';
 const liveReader='98ec2fd087358d51168f1d1f1ac9c0b4995a6591ac5fead4ffff01d801506ff1';
@@ -168,6 +174,19 @@ export function applyStatus(map,inputs,paths,digests,editions,pdfs,previous) {
         requireThat(ids.has(anchor) && alias.includes(`id="${anchor}" href="${r.reader}#${anchor}"`),'Lost fragment '+id+'#'+anchor);
       }
     }
+    const selected=editions.find(e=>key(e)===key(r));
+    const topic=`docs/discipline-${selected.topic.toLowerCase().replaceAll(' ','-')}.html`;
+    requireThat(Object.hasOwn(visibility,id),'Missing editorial decision '+id);
+    if(visibility[id]==='historical') {
+      const link=`<a id="note-${id}" href="editions.html#note-${id}">${id}</a>`;
+      for(const file of ['docs/index.html',topic]) {
+        const s=inputs[file];
+        requireThat(s?.includes(link) && anchors(s).filter(a=>a==='note-'+id).length===1 &&
+          (id!=='00002' || (s.includes(`<span id="note-002">${link}</span>`) &&
+            anchors(s).filter(a=>a==='note-002').length===1)), 'Missing historical route '+id+' in '+file);
+      }
+      continue;
+    }
     const catalogs=[];
     for (const [file,s] of Object.entries(inputs)) {
       if (!/^docs\/(?:index|discipline-[a-z-]+)\.html$/.test(file)) continue;
@@ -181,8 +200,10 @@ export function applyStatus(map,inputs,paths,digests,editions,pdfs,previous) {
         catalogs.push(file);
       }
     }
-    requireThat(catalogs.length===2 && new Set(catalogs).size===2 && catalogs.includes('docs/index.html'),'Missing or duplicate catalog row '+id);
+    requireThat(catalogs.length===2 && catalogs.includes(topic) && catalogs.includes('docs/index.html'),'Missing or duplicate catalog row '+id);
+    requireThat(catalogs.every(file=>inputs[file].includes('Provisional candidate · Unreviewed · Under review')),'Missing provisional label '+id);
   }
+  return visibility;
 }
 
 export function statusPage(editions,esc) {
@@ -196,10 +217,11 @@ export function statusPage(editions,esc) {
         `<p>Withdrawn ${w.date}. ${esc(w.reason)} <a href="${w.notice_url}">Withdrawal notice and historical links</a></p></section>`);
       continue;
     }
-    sections.push(`<section id="note-${id}"><h2>Research Note ${id}</h2><ul>`+
-      rows.map(e=>`<li><strong>${e.edition_status}</strong> · <a href="${esc(e.html_url)}">${esc(e.title)} · ${e.version}</a> · ${e.date_published}</li>`).join('')+'</ul></section>');
+    const label=visibility[id]==='active'?'Provisional candidate · Unreviewed · Under review':'Historical record';
+    sections.push(`<section id="note-${id}"><h2>Research Note ${id}</h2><p>${label} · <a href="api/v1/notes/${id}.json">Metadata</a></p><ul>`+
+      rows.map(e=>`<li><strong>${e.edition_status}</strong> · <a href="${esc(e.html_url)}">${esc(e.title)} · ${e.version}</a> · ${e.date_published} · <a href="${esc(e.release_url)}">Release</a></li>`).join('')+'</ul></section>');
   }
-  return `<p>${notice} Current identifies the selected edition only, not review, rights clearance or endorsement.</p>`+sections.join('\n');
+  return `<p>${notice} Current means the selected edition, not active promotion or peer review. Historical presentation is not a withdrawal or a judgment of correctness. Cite APORILUME, the title, note ID, version, date and linked edition.</p>`+sections.join('\n');
 }
 
 export async function verifyAssets(map,request=fetch,token=process.env.GH_TOKEN||process.env.GITHUB_TOKEN) {

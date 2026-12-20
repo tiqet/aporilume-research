@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.2.0",
   "id": "00008",
   "title": "Weak-Contrast Asymptotics of Nyström Approximation: Quadratic and Cubic Spectral Obstructions",
   "topic": "Numerical linear algebra",
@@ -12,7 +12,8 @@
   "edition_count": 1,
   "html_url": "https://aporilume.com/weak-contrast-00008-v0.1.0.html",
   "metadata_url": "https://aporilume.com/api/v1/notes/00008.json",
-  "candidate_contribution_and_limits": "How does the worst-case Nyström gap shrink as a prescribed spectrum approaches the identity?\n\nCandidate contribution and limits. Previous two-column work varies the spectrum to obtain equality. For a fixed spectral ray, we characterize when the optimized quadratic gap vanishes and prove a cubic obstruction for certain two-level and simple spectra. The simple-spectrum bound is not an exact coefficient. Simons Problem 4.7 remains open. Priority is undetermined.",
+  "visibility": "historical",
+  "candidate_contribution_and_limits": null,
   "editions": [
     {
       "id": "00008",
