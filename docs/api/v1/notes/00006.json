@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.2.0",
   "id": "00006",
   "title": "Local packet forwarding on a directed line: competitive guarantees and limits of local information",
   "topic": "Online algorithms",
@@ -12,7 +12,8 @@
   "edition_count": 2,
   "html_url": "https://aporilume.com/line-00006-v0.2.0.html",
   "metadata_url": "https://aporilume.com/api/v1/notes/00006.json",
-  "candidate_contribution_and_limits": "Can local queues control worst-case delay when packet sizes vary?\n\nCandidate contribution and limits. Antoniadis et al. gave guarantees with extra speed. At unit rate, threshold-two Guard reduces our previous bound from below ten to below eight times optimum for unit packets. For atomic packets of sizes 1, P and P+1, the worst-case expected ratio to optimum grows at least linearly with line length k for arrival-local policies. P grows with k. This is not a fixed-size-cap or centralized lower bound. Priority is unresolved.",
+  "visibility": "historical",
+  "candidate_contribution_and_limits": null,
   "editions": [
     {
       "id": "00006",

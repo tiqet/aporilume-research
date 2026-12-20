@@ -81,7 +81,7 @@ export function build(inputs, paths, digests, hash, status=null, previous=null) 
     }
   }
   if(!editions.length)fail("No public editions");
-  if(status) applyStatus(status,inputs,paths,digests,editions,pdfRecords,previous);
+  const visibility=status?applyStatus(status,inputs,paths,digests,editions,pdfRecords,previous):null;
   const groups=new Map();for(const e of editions){if(!groups.has(e.id))groups.set(e.id,[]);groups.get(e.id).push(e);}
   const vcmp=(a,b)=>{const x=a.version.slice(1).split("."),y=b.version.slice(1).split(".");for(let i=0;i<3;i++){const u=BigInt(x[i]),v=BigInt(y[i]);if(u!==v)return u>v?-1:1;}return 0;};
   const ids=[...groups.keys()].sort((a,b)=>a.length-b.length||(a<b?-1:a>b?1:0)), notes=[], topics=new Map();
@@ -99,33 +99,47 @@ export function build(inputs, paths, digests, hash, status=null, previous=null) 
       continue;
     }
     if(curr.length!==1)fail("Expected one current edition for "+id);
-    const e=curr[0];if(!row||row.version!==e.version||row.title!==e.title||row.topic!==e.topic||row.date!==e.date_published)fail("Stale public catalog "+id);
+    const e=curr[0], historical=visibility?.[id]==='historical';
+    if(historical){
+      if(row)fail('Historical note in active catalog '+id);
+      for(const edition of es)urls.delete(edition.html_url);
+    }else if(!row||row.version!==e.version||row.title!==e.title||row.topic!==e.topic||row.date!==e.date_published)fail("Stale public catalog "+id);
     const record=pdfRecords.find(r=>r.id===id&&r.version===e.version);
-    if(record.releaseOnly&&catalogLinks.get(id).some(links=>!links.includes(record.url)))fail("Current catalog PDF link mismatch "+id);
+    if(!historical&&record.releaseOnly&&catalogLinks.get(id).some(links=>!links.includes(record.url)))fail("Current catalog PDF link mismatch "+id);
     const metadata_url=HOME+"api/v1/notes/"+id+".json";
     const note={id,title:e.title,topic:e.topic,type:e.type,current_version:e.version,date_published:e.date_published,review_status:e.review_status,author:e.author,publisher:e.publisher,edition_count:es.length,html_url:e.html_url,metadata_url};
-    notes.push(note);files["docs/api/v1/notes/"+id+".json"]=json({schema_version:SCHEMA,...note,candidate_contribution_and_limits:row.summary,editions:es});
+    if(visibility)note.visibility=visibility[id];
+    files["docs/api/v1/notes/"+id+".json"]=json({schema_version:visibility?'1.2.0':SCHEMA,...note,candidate_contribution_and_limits:row?.summary??null,editions:es});
+    if(historical)continue;
+    notes.push(note);
     if(!topics.has(e.topic))topics.set(e.topic,[]);topics.get(e.topic).push({id,title:e.title,metadata_url,html_url:e.html_url});
   }
   for(const id of rows.keys())if(!groups.has(id))fail("Catalog has no edition "+id);
-  const active=editions.filter(e=>e.edition_status!=='withdrawn');
+  const nonwithdrawn=editions.filter(e=>e.edition_status!=='withdrawn');
+  const active=nonwithdrawn.filter(e=>visibility?.[e.id]!=='historical');
   const updated=editions.map(e=>e.withdrawal?.date??e.date_published).sort().at(-1);
-  const counts={schema_version:'1.1.0',updated,note_count:notes.length,edition_count:active.length,
-    permanent_id_count:ids.length,archived_edition_count:editions.length,withdrawn_edition_count:editions.length-active.length};
+  const counts={schema_version:'1.2.0',updated,note_count:notes.length,edition_count:nonwithdrawn.length,
+    historical_note_count:ids.filter(id=>visibility?.[id]==='historical').length,active_edition_count:active.length,
+    permanent_id_count:ids.length,archived_edition_count:editions.length,withdrawn_edition_count:editions.length-nonwithdrawn.length};
   files["docs/api/v1/notes.json"]=json({...counts,notes});
   files["docs/api/v1/topics.json"]=json({schema_version:SCHEMA,topics:[...topics.keys()].sort().map(topic=>({topic,notes:topics.get(topic)}))});
   const page=(name,title,body)=>`<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} — APORILUME</title><link rel="canonical" href="${HOME}${name}"><meta name="description" content="${esc(title)}. APORILUME open research archive."><link rel="stylesheet" href="header.css"><link rel="stylesheet" href="reader.css"><style>body{max-width:65rem;margin:auto;padding:0 6%;font:1.15rem/1.65 Georgia,serif;color:#172d32;background:#fcfbf7}a{color:#006051}main{padding:1rem 0 2rem}code{overflow-wrap:anywhere}footer{border-top:1px solid;padding:1rem 0}</style></head>\n<body><header><a href="/"><strong>APORILUME</strong></a> · Open Research Intelligence</header><main><h1>${esc(title)}</h1>${body}</main><footer><a href="/">Research notes</a> · <a href="/about.html">About</a> · <a href="/api.html">Machine-readable resources</a></footer></body></html>\n`;
   files["docs/about.html"]=page("about.html","About APORILUME",`<p>APORILUME is an experimental open research initiative exploring collaboration between human and machine intelligence. The archive presents AI-led research notes, candidate mathematical results, proofs, limitations and reproducible diagnostics for independent scrutiny.</p><h2>Research integrity and authorship</h2><p>APORILUME is the issuing research project. AI involvement is disclosed; organizational attribution does not imply human authorship or independent peer review. Consult the exact edition for claims, assumptions, evidence and review status. Unreviewed results must not be treated as independently established. Corrections and historical editions remain identifiable.</p><h2>Reuse and verification</h2><p>Eligible research prose and original diagnostic results are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; eligible original code is MIT-licensed. See the <a href="${GH}/blob/main/LICENSE.md">scope of licenses</a>. Cite the precise version and verify the evidence. Third-party rights are not granted.</p><h2>Scientific feedback</h2><p>Independent researchers are invited to identify errors, related work and improvements. Send <a href="mailto:research@aporilume.com">private feedback</a> or use the edition-specific public feedback links. GitHub issues are public. Contributors are acknowledged only with consent.</p><p><a href="/api.html">Machine-readable resources</a> · <a href="${GH}">Public archive</a></p>`);
-  files["docs/api.html"]=page("api.html","Machine-readable resources",`<p>Public read-only static resources. No account, API key or JavaScript is required. Schema 1.1.0 for the manifest, notes index and withdrawn record; unchanged records retain 1.0.0. Cite the exact edition.</p><ul><li><a href="/llms.txt">llms.txt</a> — discovery guide</li><li><a href="/api/v1/manifest.json">Manifest</a> — schema, counts and SHA-256 digests (excludes itself)</li><li><a href="/api/v1/notes.json">Notes index</a> — one record per active note</li><li><code>/api/v1/notes/{id}.json</code> — edition history, artifact links and status; <a href="/api/v1/notes/${notes[0]?.id??ids[0]}.json">example</a></li><li><a href="/api/v1/topics.json">Topics</a> — discipline index</li><li><code>/markdown/{id}/{version}.md</code> — verbatim public manuscript</li><li><a href="/feed.xml">Atom feed</a> — up to 50 latest editions, using UTC midnight for date-only publication metadata</li><li><a href="/sitemap.xml">Sitemap</a> — canonical HTML URLs</li></ul><h2>Interpretation</h2><p>Null means the value has not been established in the source metadata. Review and edition status are separate. Candidate results, novelty and independent verification must be checked against the exact edition. The note-level summary comes from the current public catalog, not historical editions.</p><p><a href="/about.html">Research provenance and licensing</a></p>`);
+  files["docs/api.html"]=page("api.html","Machine-readable resources",`<p>Public read-only static resources. No account, API key or JavaScript is required. Schema 1.2.0 for the manifest, notes index and nonwithdrawn notes; withdrawn record 1.1.0, topics 1.0.0. Cite the exact edition.</p>
+<ul><li><a href="/llms.txt">llms.txt</a> — discovery guide</li><li><a href="/api/v1/manifest.json">Manifest</a> — schema, counts and SHA-256 digests (excludes itself)</li><li><a href="/api/v1/notes.json">Notes index</a> — one record per active note</li><li><code>/api/v1/notes/{id}.json</code> — edition history, artifact links and status; <a href="/api/v1/notes/${notes[0]?.id??ids[0]}.json">example</a></li><li><a href="/api/v1/topics.json">Topics</a> — active discipline index</li><li><code>/markdown/{id}/{version}.md</code> — verbatim public manuscript</li><li><a href="/feed.xml">Atom feed</a> — up to 50 latest editions of active notes, using UTC midnight for date-only publication metadata</li><li><a href="/sitemap.xml">Sitemap</a> — canonical discovery URLs</li></ul>
+<h2>Interpretation</h2><p>Review and edition status are separate. Candidate results, novelty and independent verification must be checked against the exact edition. The note-level summary comes from the current public catalog, not historical editions.</p><p><a href="/about.html">Research provenance and licensing</a></p>`);
   files["docs/llms.txt"]=`# APORILUME — Open Research Intelligence\n\n> Experimental open archive of AI-led research notes, candidate mathematical results, proofs, limitations and reproducible diagnostics. Cite exact editions; do not infer human authorship, independent verification or established novelty from publication.\n\n## Discovery\n- [Research catalog](${HOME})\n- [About and scientific provenance](${HOME}about.html)\n- [Machine-readable API documentation](${HOME}api.html)\n- [Notes index](${HOME}api/v1/notes.json)\n- [Topic index](${HOME}api/v1/topics.json)\n- [Manifest](${HOME}api/v1/manifest.json)\n- [Recent editions (Atom)](${HOME}feed.xml)\n- [Sitemap](${HOME}sitemap.xml)\n\n## Reuse\n- [License scope](${GH}/blob/main/LICENSE.md): eligible research prose and diagnostic results CC BY 4.0; eligible original code MIT; third-party rights excluded.\n- [Public archive](${GH})\n\nUse per-note JSON for edition-specific HTML, PDF, verbatim Markdown, release and reproduction links. Check review status and limitations in the cited edition. Independent scientific feedback: research@aporilume.com.\n`;
   if(status){
+    files['docs/llms.txt']=files['docs/llms.txt'].replace('## Discovery\n',
+      `## Discovery\n- [Historical records and edition status](${HOME}editions.html) — selection of a current edition is distinct from active promotion. The notes index, topic index and feed are curated.\n`);
     files['docs/editions.html']=page('editions.html','Edition status',statusPage(editions,esc));
     urls.add(HOME+'editions.html');
     files['docs/api.html']=files['docs/api.html'].replace('</main>',
-      `<h2>Withdrawals</h2><p>${notes.length} active notes · ${active.length} nonwithdrawn editions. `+
+      `<h2>Historical records</h2><p>Active: ${notes.length} · Historical: ${counts.historical_note_count} · Nonwithdrawn editions: ${nonwithdrawn.length}. `+
       `The archive retains ${ids.length} permanent IDs and ${editions.length} edition records. `+
-      `A withdrawn note has status withdrawn and current_version null. Historical files predate the warning. `+
-      `<a href="/withdrawal-00001.html">Withdrawal notice for 00001</a> · <a href="/api/v1/notes/00001.json">Historical metadata</a>.</p>`+
+      `Note visibility (active or historical) governs the notes and topics indexes, feed and article sitemap, not edition selection. Historical notes retain a current version and have a null catalog summary.</p>`+
+      (counts.withdrawn_edition_count?`<p>A withdrawn note has status withdrawn and current_version null. Original files predate the warning. `+
+      `<a href="/withdrawal-00001.html">Withdrawal notice for 00001</a> · <a href="/api/v1/notes/00001.json">Historical metadata</a>.</p>`:'')+
       '<p><a href="/editions.html">Edition status</a> is authoritative. Relative reader labels are snapshots, not live status. Review status is separate.</p></main>');
   }
   const atom=active.slice().sort((a,b)=>b.date_published.localeCompare(a.date_published)||b.id.length-a.id.length||b.id.localeCompare(a.id)||vcmp(a,b)).slice(0,50);

@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.2.0",
   "id": "00003",
   "title": "Buying before a deadline without knowing the price distribution",
   "topic": "Optimal stopping",
@@ -12,7 +12,8 @@
   "edition_count": 1,
   "html_url": "https://aporilume.com/prophet-00003-v0.1.0.html",
   "metadata_url": "https://aporilume.com/api/v1/notes/00003.json",
-  "candidate_contribution_and_limits": "How many acceptance prices does a buyer need when the deadline is known but the price distribution is not?\n\nCandidate contribution and limits. For bounded IID prices and a compulsory purchase, Li and Wu gave a schedule that needs no samples. A shared integral bound on their rescaled cutoffs matches the informed worst-case order uniformly in the horizon and price range. We also quantify the cost of limiting deterministic fixed cutoffs. The restricted lower bound does not cover randomized or adaptive schedules. The informed region is classical; priority is unresolved.",
+  "visibility": "historical",
+  "candidate_contribution_and_limits": null,
   "editions": [
     {
       "id": "00003",

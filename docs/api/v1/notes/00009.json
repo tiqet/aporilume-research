@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.2.0",
   "id": "00009",
   "title": "Nyström Equality on Fixed Spectral Rays: Incompatible Equalizers for Pairs and Their Complements",
   "topic": "Numerical linear algebra",
@@ -12,7 +12,8 @@
   "edition_count": 2,
   "html_url": "https://aporilume.com/equalizers-00009-v0.2.0.html",
   "metadata_url": "https://aporilume.com/api/v1/notes/00009.json",
-  "candidate_contribution_and_limits": "Can pairs and their complements match the volume mean for the same spectrum, and can one orientation achieve both?\n\nCandidate contribution and limits. Earlier constructions equalize pairs or their complements separately. For the same prescribed six eigenvalues, this revision certifies separate equality for two and four columns throughout a positive contrast interval up to 6.2 × 10⁻¹⁰. Every orientation admits a triple beating the volume mean. No common equalizer or sharp global ratio is claimed. Priority undetermined.",
+  "visibility": "historical",
+  "candidate_contribution_and_limits": null,
   "editions": [
     {
       "id": "00009",

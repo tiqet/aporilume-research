@@ -209,6 +209,49 @@ test('active catalogues retain neutral historical routes for both legacy fragmen
   assert.ok(read('docs/editions.html').includes('id="note-00001"'));
 });
 
+test('historical selection remains current without active rows; broken routes and stale promotion fail',()=>{
+  const read=p=>readFileSync(new URL('../'+p,import.meta.url));
+  const rows=p=>JSON.parse(read(p)).filter(r=>r.id==='00002');
+  const status=parseRegistry(rows('editions.json')), previous=parseRegistry(rows('editions.previous.json'));
+  const paths=['docs/deletions-002-v0.1.0.html','docs/deletions-002.html',
+    'notes/deletions-002/note.md','docs/deletions-002-v0.1.0.pdf'];
+  const inputs=Object.fromEntries(paths.filter(p=>p.endsWith('.html')).map(p=>[p,read(p).toString()]));
+  const digests=Object.fromEntries(paths.map(p=>[p,hash(read(p))]));
+  const page='<html><head></head><body><span id="note-002"><a id="note-00002" href="editions.html#note-00002">00002</a></span><footer></footer></body></html>';
+  const run=home=>build({...inputs,'docs/index.html':home,'docs/discipline-coding-theory.html':page},
+    [...paths,'docs/index.html','docs/discipline-coding-theory.html'],digests,hash,status,previous);
+  const {files,pdfRecords}=run(page);
+  const record=JSON.parse(files['docs/api/v1/notes/00002.json']);
+  assert.equal(record.visibility,'historical');
+  assert.equal(record.current_version,'v0.1.0');
+  assert.equal(record.editions[0].edition_status,'current');
+  assert.equal(pdfRecords.length,1);
+  assert.equal(JSON.parse(files['docs/api/v1/notes.json']).note_count,0);
+  assert.doesNotMatch(files['docs/feed.xml']+files['docs/sitemap.xml'],/deletions-002/);
+  assert.throws(()=>run(page.replace('#note-00002','#wrong')),/historical route/i);
+  assert.throws(()=>run(page.replace('note-002','missing')),/historical route/i);
+  assert.throws(()=>run(page+'<tr data-id="00002"><td>old</td></tr>'),/historical.*catalog/i);
+});
+
+test('curated discovery keeps all editions but promotes only the provisional candidate',()=>{
+  const read=p=>readFileSync(new URL('../docs/'+p,import.meta.url),'utf8');
+  const index=JSON.parse(read('api/v1/notes.json'));
+  assert.deepEqual(index.notes.map(n=>n.id),['00005']);
+  assert.deepEqual([index.note_count,index.historical_note_count,index.withdrawn_edition_count,
+    index.permanent_id_count,index.archived_edition_count,index.edition_count],[1,7,1,9,11,10]);
+  const active=read('feed.xml')+read('sitemap.xml')+read('api/v1/topics.json')+read('api/v1/notes.json');
+  for(const id of ['00002','00003','00004','00005','00006','00007','00008','00009']){
+    const r=JSON.parse(read(`api/v1/notes/${id}.json`));
+    assert.equal(r.visibility,id==='00005'?'active':'historical');
+    assert.equal(r.editions.filter(e=>e.edition_status==='current').length,1);
+    for(const e of r.editions){
+      assert.equal(active.includes(e.html_url),id==='00005');
+      assert.ok(read('editions.html').includes(`href="${e.html_url}"`));
+      assert.equal(hash(read(`markdown/${id}/${e.version}.md`)),e.markdown_sha256);
+    }
+  }
+});
+
 test('published active feed and indexes contain no withdrawn promotion',()=>{
   const read=p=>readFileSync(new URL('../docs/'+p,import.meta.url),'utf8');
   for(const path of ['feed.xml','sitemap.xml','llms.txt','api/v1/notes.json','api/v1/topics.json']){

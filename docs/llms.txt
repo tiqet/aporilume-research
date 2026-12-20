@@ -3,6 +3,7 @@
 > Experimental open archive of AI-led research notes, candidate mathematical results, proofs, limitations and reproducible diagnostics. Cite exact editions; do not infer human authorship, independent verification or established novelty from publication.
 
 ## Discovery
+- [Historical records and edition status](https://aporilume.com/editions.html) — selection of a current edition is distinct from active promotion. The notes index, topic index and feed are curated.
 - [Research catalog](https://aporilume.com/)
 - [About and scientific provenance](https://aporilume.com/about.html)
 - [Machine-readable API documentation](https://aporilume.com/api.html)

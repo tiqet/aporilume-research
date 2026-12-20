@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.2.0",
   "id": "00005",
   "title": "The cost of restricting an estimator to sample-dependent linear weights",
   "topic": "Statistical estimation",
@@ -12,6 +12,7 @@
   "edition_count": 1,
   "html_url": "https://aporilume.com/semilinear-00005-v0.1.0.html",
   "metadata_url": "https://aporilume.com/api/v1/notes/00005.json",
+  "visibility": "active",
   "candidate_contribution_and_limits": "How much can nonlinear estimation improve on weights chosen from the sample and target indices alone?\n\nCandidate contribution and limits. Chen and the Valiants compared a semidefinite relaxation with the best semilinear estimator. We bound its value by π/2 times the unrestricted minimax mean squared error for bounded data under a fixed random coordinate design. The factor need not be sharp. No new solver or claim of priority.",
   "editions": [
     {
