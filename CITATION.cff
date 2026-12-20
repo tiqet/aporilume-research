@@ -88,3 +88,12 @@ references:
     year: 2026
     notes: "Unreviewed research note"
     url: "https://github.com/tiqet/aporilume-research/releases/tag/note-00009-v0.1.0"
+  - type: report
+    authors:
+      - name: APORILUME
+    title: "Nyström Equality on Fixed Spectral Rays: Incompatible Equalizers for Pairs and Their Complements"
+    version: "v0.2.0"
+    number: "00009"
+    year: 2026
+    notes: "Unreviewed research note"
+    url: "https://github.com/tiqet/aporilume-research/releases/tag/note-00009-v0.2.0"

@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "note_count": 9,
-  "edition_count": 10,
+  "edition_count": 11,
   "notes": [
     {
       "id": "00001",
@@ -121,13 +121,13 @@
       "title": "Nyström Equality on Fixed Spectral Rays: Incompatible Equalizers for Pairs and Their Complements",
       "topic": "Numerical linear algebra",
       "type": "Research note",
-      "current_version": "v0.1.0",
-      "date_published": "2026-12-19",
+      "current_version": "v0.2.0",
+      "date_published": "2026-12-20",
       "review_status": "Unreviewed research note",
       "author": null,
       "publisher": "APORILUME",
-      "edition_count": 1,
-      "html_url": "https://aporilume.com/equalizers-00009-v0.1.0.html",
+      "edition_count": 2,
+      "html_url": "https://aporilume.com/equalizers-00009-v0.2.0.html",
       "metadata_url": "https://aporilume.com/api/v1/notes/00009.json"
     }
   ]

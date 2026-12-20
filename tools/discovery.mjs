@@ -4,8 +4,9 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import {registry,applyStatus,statusPage,verifyAssets,verifyTree} from './status.mjs';
 // BEGIN PURE BUILD
-export function build(inputs, paths, digests, hash) {
+export function build(inputs, paths, digests, hash, status=null, previous=null) {
   const HOME="https://aporilume.com/", GH="https://github.com/tiqet/aporilume-research", SCHEMA="1.0.0";
   const fail=m=>{throw Error(m)}, json=x=>JSON.stringify(x,null,2)+"\n";
   const decode=s=>String(s).replace(/&(#x[0-9a-f]+|#[0-9]+|amp|lt|gt|quot|apos|nbsp);/gi,(m,k)=>k[0]==="#"?String.fromCodePoint(k[1].toLowerCase()==="x"?parseInt(k.slice(2),16):Number(k.slice(1))):({amp:"&",lt:"<",gt:">",quot:'"',apos:"'",nbsp:" "}[k.toLowerCase()]||m));
@@ -80,6 +81,7 @@ export function build(inputs, paths, digests, hash) {
     }
   }
   if(!editions.length)fail("No public editions");
+  if(status) applyStatus(status,inputs,paths,digests,editions,pdfRecords,previous);
   const groups=new Map();for(const e of editions){if(!groups.has(e.id))groups.set(e.id,[]);groups.get(e.id).push(e);}
   const vcmp=(a,b)=>{const x=a.version.slice(1).split("."),y=b.version.slice(1).split(".");for(let i=0;i<3;i++){const u=BigInt(x[i]),v=BigInt(y[i]);if(u!==v)return u>v?-1:1;}return 0;};
   const ids=[...groups.keys()].sort((a,b)=>a.length-b.length||(a<b?-1:a>b?1:0)), notes=[], topics=new Map();
@@ -102,6 +104,12 @@ export function build(inputs, paths, digests, hash) {
   files["docs/about.html"]=page("about.html","About APORILUME",`<p>APORILUME is an experimental open research initiative exploring collaboration between human and machine intelligence. The archive presents AI-led research notes, candidate mathematical results, proofs, limitations and reproducible diagnostics for independent scrutiny.</p><h2>Research integrity and authorship</h2><p>APORILUME is the issuing research project. AI involvement is disclosed; organizational attribution does not imply human authorship or independent peer review. Consult the exact edition for claims, assumptions, evidence and review status. Unreviewed results must not be treated as independently established. Corrections and historical editions remain identifiable.</p><h2>Reuse and verification</h2><p>Eligible research prose and original diagnostic results are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; eligible original code is MIT-licensed. See the <a href="${GH}/blob/main/LICENSE.md">scope of licenses</a>. Cite the precise version and verify the evidence. Third-party rights are not granted.</p><h2>Scientific feedback</h2><p>Independent researchers are invited to identify errors, related work and improvements. Send <a href="mailto:research@aporilume.com">private feedback</a> or use the edition-specific public feedback links. GitHub issues are public. Contributors are acknowledged only with consent.</p><p><a href="/api.html">Machine-readable resources</a> · <a href="${GH}">Public archive</a></p>`);
   files["docs/api.html"]=page("api.html","Machine-readable resources",`<p>Public read-only static resources. No account, API key or JavaScript is required. Schema version ${SCHEMA}. Cite the exact edition.</p><ul><li><a href="/llms.txt">llms.txt</a> — discovery guide</li><li><a href="/api/v1/manifest.json">Manifest</a> — schema, counts and SHA-256 digests (excludes itself)</li><li><a href="/api/v1/notes.json">Notes index</a> — one record per note</li><li><code>/api/v1/notes/{id}.json</code> — edition history, artifact links and status; <a href="/api/v1/notes/${ids[0]}.json">example</a></li><li><a href="/api/v1/topics.json">Topics</a> — discipline index</li><li><code>/markdown/{id}/{version}.md</code> — verbatim public manuscript</li><li><a href="/feed.xml">Atom feed</a> — up to 50 latest editions, using UTC midnight for date-only publication metadata</li><li><a href="/sitemap.xml">Sitemap</a> — canonical HTML URLs</li></ul><h2>Interpretation</h2><p>Null means the value has not been established in the source metadata. Review and edition status are separate. Candidate results, novelty and independent verification must be checked against the exact edition. The note-level summary comes from the current public catalog, not historical editions.</p><p><a href="/about.html">Research provenance and licensing</a></p>`);
   files["docs/llms.txt"]=`# APORILUME — Open Research Intelligence\n\n> Experimental open archive of AI-led research notes, candidate mathematical results, proofs, limitations and reproducible diagnostics. Cite exact editions; do not infer human authorship, independent verification or established novelty from publication.\n\n## Discovery\n- [Research catalog](${HOME})\n- [About and scientific provenance](${HOME}about.html)\n- [Machine-readable API documentation](${HOME}api.html)\n- [Notes index](${HOME}api/v1/notes.json)\n- [Topic index](${HOME}api/v1/topics.json)\n- [Manifest](${HOME}api/v1/manifest.json)\n- [Recent editions (Atom)](${HOME}feed.xml)\n- [Sitemap](${HOME}sitemap.xml)\n\n## Reuse\n- [License scope](${GH}/blob/main/LICENSE.md): eligible research prose and diagnostic results CC BY 4.0; eligible original code MIT; third-party rights excluded.\n- [Public archive](${GH})\n\nUse per-note JSON for edition-specific HTML, PDF, verbatim Markdown, release and reproduction links. Check review status and limitations in the cited edition. Independent scientific feedback: research@aporilume.com.\n`;
+  if(status){
+    files['docs/editions.html']=page('editions.html','Edition status',statusPage(editions,esc));
+    urls.add(HOME+'editions.html');
+    files['docs/api.html']=files['docs/api.html'].replace('</main>',
+      '<p><a href="/editions.html">Edition status</a> is authoritative. Relative reader labels are snapshots, not live status. Review status is separate.</p></main>');
+  }
   const atom=editions.slice().sort((a,b)=>b.date_published.localeCompare(a.date_published)||b.id.length-a.id.length||b.id.localeCompare(a.id)||vcmp(a,b)).slice(0,50);
   files["docs/feed.xml"]=`<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>APORILUME Research Editions</title><id>${HOME}feed.xml</id><link rel="self" href="${HOME}feed.xml"/><link href="${HOME}"/><updated>${updated}T00:00:00Z</updated><author><name>APORILUME (issuing project)</name></author>\n${atom.map(e=>`<entry><title>${esc(e.title+" · "+e.version)}</title><id>${esc(e.html_url)}</id><link href="${esc(e.html_url)}"/><updated>${e.date_published}T00:00:00Z</updated><published>${e.date_published}T00:00:00Z</published><category term="${esc(e.topic)}"/><summary>${esc(e.description+" — "+e.review_status)}</summary></entry>`).join("\n")}\n</feed>\n`;
   if(urls.size>50000)fail("Sitemap requires partitioning before exceeding 50,000 URLs");
@@ -152,13 +160,184 @@ const list=(dir)=>fs.existsSync(dir)?fs.readdirSync(dir,{withFileTypes:true}).fl
 const paths=[...new Set([...list('docs'),...list('notes')])].sort();
 const input=Object.fromEntries(paths.filter(p=>p.startsWith('docs/')&&p.split('/').length===2&&p.endsWith('.html')).map(p=>[p,fs.readFileSync(p,'utf8')]));
 const digests=Object.fromEntries(paths.filter(p=>(p.startsWith('notes/')&&p.split('/').length===3&&p.endsWith('/note.md'))||(p.startsWith('docs/')&&p.split('/').length===2&&p.endsWith('.pdf'))).map(p=>[p,hash(fs.readFileSync(p))]));
-const {files,copies,pdfRecords}=build(input,paths,digests,hash);
+const file='editions.json';
+if(!tracked.includes(file)||!tracked.includes('tools/status.mjs')||!fs.lstatSync(file).isFile())throw Error('Missing tracked registry or module');
+const status=registry(fs.readFileSync(file),'a32d2ff9313b7171c5fe8b64082b763acbf2012949984537318298396938387a');
+const prior='editions.previous.json';
+if(!tracked.includes(prior)||!fs.lstatSync(prior).isFile())throw Error('Missing tracked registry baseline');
+const previous=registry(fs.readFileSync(prior),'314c6aee52de8f3d792fc65d0d363ef05c88ebeafa0c714924d8b382d4a175e1');
+for(const p of paths.filter(p=>/^docs\/[^/]+\.html$/.test(p)||p.startsWith('notes/')||p.endsWith('.pdf'))){
+  if(!tracked.includes(p))throw Error('Untracked edition input: '+p);
+  if(p.endsWith('.html'))digests[p]=hash(fs.readFileSync(p));
+}
+const {files,copies,pdfRecords}=build(input,paths,digests,hash,status,previous);
+const frozenFiles={
+  "docs/amg-001-v0.1.0.pdf": "904a3d89519f688cd47c6c3d7a22fb0ad6596f80dba76652f214e7828ab5fc59",
+  "docs/deletions-002-v0.1.0.pdf": "31f30f01f731162b77799d8e653dac2a81f216b0bf4d2fda6809678c9545ca83",
+  "docs/line-00006-v0.1.0.pdf": "2e6e643e87d3b70541981ffd3bc3c50cbf18d65683a57736e41e18e97236b022",
+  "docs/line-00006-v0.2.0.pdf": "325136a4c1b977199d800ea63d042389e1765671b51b3d6eb66a9ac728afa7fb",
+  "docs/nystrom-00007-v0.1.0.pdf": "db0bcdb5338f65d3168c920e4d35c72e0e2304c8d36cf64485349a7ef1398873",
+  "docs/prophet-00003-v0.1.0.pdf": "7f5ef3f1682e31485e1e6ecb0169f8e0b0e995d97b0e335b349a63d52bbf18b0",
+  "docs/semilinear-00005-v0.1.0.pdf": "3ce95f33a3a2d081ee4fee26a55b87f97dd8d9854170b7685d034c3d2966861e",
+  "docs/window-00004-v0.1.0.pdf": "4acbdab9d79980179137c0833e3cc861d37e988fc91fa10acb1f8cd731084dc8",
+  "notes/amg-001/CITATION.cff": "ad0785921aeb289ae973fb6a27a5191f86f0d243ed89f6879ab06f38df484475",
+  "notes/amg-001/defect.py": "b2259ec957440461e6caaf5e0672c9b35d432680a1797ef6e6db40ccb9ae8cf4",
+  "notes/amg-001/note.md": "6573fa734ccc75960973a3c2c99e7b109b4f0c253f2b83781d1b02594f6b429f",
+  "notes/amg-001/results.txt": "776befba5fc7845401836c9e8ca8eb553c6cff38c598bf65027e3bdba6e4c235",
+  "notes/amg-001/test_defect.py": "8b6907a6a76dfd25ed7fce140f9573ff1c88d9d145bb3a9f8283639744ea302e",
+  "notes/deletions-002/CITATION.cff": "056d543b69a113b90e390f20b67ea93c4055eaea548cb13be1f58a5f3728db62",
+  "notes/deletions-002/README.md": "b037ffed77ae5bd072e95efb179761909590cd5a7dc00b50e31ea727acfe6ecf",
+  "notes/deletions-002/SHA256SUMS": "34564d146df46c8a22a0d979ae78e9b65db414ffee9377e95f35c107a1007fcc",
+  "notes/deletions-002/deletions.py": "ca8c94b7db4f5719fe3b6090d2a458a55055cee951462e2e2dd0bda010931d74",
+  "notes/deletions-002/note.md": "d9f3feeb8f15460644a9f3b71ec2d5b63895456fa43894e52b56ec197d1f1fde",
+  "notes/deletions-002/results.txt": "db9f23cbfb761dd87abb5a5aa14f6edb9d370d79e64e2d39566bb67769bf3024",
+  "notes/deletions-002/test_deletions.py": "a84bfc4daa4698071cfa458d5df1fd4f6954949f178548a0f2256f31c29c19bb",
+  "notes/equalizers-00009/CITATION.cff": "bad7090ef81c0bf6af937d902e27ed254acf092de8e42d7f97b77ed61f9fd3d5",
+  "notes/equalizers-00009/LICENSE.md": "c4211a5456f366b9c318056f2567e927eae7c6fe35d3f90349185560937272ab",
+  "notes/equalizers-00009/README.md": "04dcb8ceec9f26ddd447aedee5934d0cdb5581d072f0f1511ccc322492837289",
+  "notes/equalizers-00009/expected.txt": "4461904cbab636bc4f40653c0c7abad8a69175ca53dc52c38fa9ed570633704a",
+  "notes/equalizers-00009/mathematics/lean/Aporilume/Transverse.lean": "7fabdbd00c752503ba72250a8e061594da1f326cd38c856485703969d8d76d6e",
+  "notes/equalizers-00009/mathematics/lean/lake-manifest.json": "3fcd901d4105f9b9bf06e328623a232f142768404bc1530dc884b93dda1ce30e",
+  "notes/equalizers-00009/mathematics/lean/lakefile.toml": "2333b978905a05749f7a1fd6bcc04b7e159610e726fe1cf257ed382463aa1e11",
+  "notes/equalizers-00009/mathematics/lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+  "notes/equalizers-00009/note.md": "70bd911d0530c286d634f4a52aed0cc77e11b8ed13e8429a5d80a91bac8d61c6",
+  "notes/equalizers-00009/simulations/transverse.py": "a1d88ba0fe527ab7a3de2e5a250aca29331b41a04df57500277fd3fdb57a88b8",
+  "notes/equalizers-00009/tests/test_transverse.py": "0e74f91474dd66716cc1705dcaf3963df0787d99c06c9c3e386f5560730da7a6",
+  "notes/line-00006-v0.2.0/CITATION.cff": "4ef8803945c454ea57b6ff5622682d2dbeebe68a0b04641592d6aa9013b4a35e",
+  "notes/line-00006-v0.2.0/LICENSE.md": "3b53eabaf8f9bcf1983336920e954cf23acdd175b7e7fa1367f560b0faa66938",
+  "notes/line-00006-v0.2.0/README.md": "2191919bd3c0874d92ef9c3f24d8bbc855181b26cc2960317de636a9979d3b47",
+  "notes/line-00006-v0.2.0/SHA256SUMS": "1e94e150c3fde60c6af2172bc806703475f823b64f2110aed66638a9cf0656dd",
+  "notes/line-00006-v0.2.0/atomic52.py": "0d6f895f4ac3c48e6383feb0721617823b3c6cccf4f41396b654294843fe1466",
+  "notes/line-00006-v0.2.0/dominance42.py": "c95b02ac9704263de8b526944de60da6d9f0f91c70291aa698648cbeba702a20",
+  "notes/line-00006-v0.2.0/engineering/README.md": "a78637118bb1ee7c83fe9ac5862810572e04a27e236568358bd20a0b9e95230e",
+  "notes/line-00006-v0.2.0/engineering/__init__.py": "3b2ea90d2ba38a45b2b04b0a5429dc9d59c5ff13ab7cc04f537012fbde30e878",
+  "notes/line-00006-v0.2.0/engineering/data/certified44-ordinary.csv": "9b54e545febbd9bd5c20ce12160de25ea061ecd1e0a49b0efeea19f744962942",
+  "notes/line-00006-v0.2.0/engineering/data/certified44-stress.csv": "9ac767b23e48ededeafaac465f9e082a8845f95c092962d0b2a72ca0ec4f9353",
+  "notes/line-00006-v0.2.0/engineering/data/guard40-dev.csv": "4ed1601e1f9c9809f28f39a837a971092cf2b0c97864cc788e8b6924a7e0c35e",
+  "notes/line-00006-v0.2.0/engineering/data/guard40-fresh.csv": "4d38cb5c0856b6cb488443c4e07d28e14dba5d59bb0c84b3797c50776fdea0f6",
+  "notes/line-00006-v0.2.0/engineering/data/guard40-stress.csv": "29ddf28734810bf97fa5eeac6ff12e2442467a6120fb824bbafcf280020ec250",
+  "notes/line-00006-v0.2.0/engineering/data/heads46/fast.csv": "2234dac9cb644d3e32eb474772f40190e270dd70c97627895ed9186411b4b4e5",
+  "notes/line-00006-v0.2.0/engineering/data/heads46/oracle.csv": "caf7b9a09c3b7e794943e14efc3c2999a342c7fcbf68a3c27206ece81b642251",
+  "notes/line-00006-v0.2.0/engineering/data/heads46/paired.csv": "3642e582a7c02784a8b65c9d6ffcda919344513670b5877162d2882d95b918f7",
+  "notes/line-00006-v0.2.0/engineering/data/heads46/timed.csv": "10a74d7079b285fd93072a96d248da7315d15eaa5d74c2f610e6312810a646d3",
+  "notes/line-00006-v0.2.0/engineering/data/relay48/debug.csv": "353d870e9ced668992e29d3d8fdd46e2ef0e58c201b2a9384cfaf3aae77ea6e2",
+  "notes/line-00006-v0.2.0/engineering/data/relay48/fast.csv": "dc2c2d2439c15e816a7b50fc73d3c0ca151137339b56bf0241b4b8292defeefa",
+  "notes/line-00006-v0.2.0/engineering/data/relay48/fast_check.csv": "9007f006594700834dfe6160f7989f4f04f2ab69085561b947e32b2e1f77213f",
+  "notes/line-00006-v0.2.0/engineering/data/relay48/san.csv": "8c4121e636b6a41c1dcaed0350fcd19190e53a8c680ca60da562d9a00ff5d885",
+  "notes/line-00006-v0.2.0/engineering/data/relay48/single.csv": "76150654e2fbe97ca8484658474046e551e8b4185a9720d1b8184887755b7fc7",
+  "notes/line-00006-v0.2.0/engineering/data/relay48/verified.csv": "10ee0f942fc92e302a20ff909425ce57b546b10d57771e56437fcc88ef526552",
+  "notes/line-00006-v0.2.0/engineering/data/relay50/attempts.csv": "7d852b6c1eb33a0506fcd5ff9556736c97922431a0d1d4026d77123b74afe7b1",
+  "notes/line-00006-v0.2.0/engineering/data/relay50/edges.csv": "d281e56908aa35cfa55a2df6a40326ea11612bd58762c679a780492f333bcd1e",
+  "notes/line-00006-v0.2.0/engineering/data/relay50/trials.csv": "f90726e6ac212fd4988b0733600232e066447d40260c8e53dec4cce76bf90bdd",
+  "notes/line-00006-v0.2.0/engineering/data/second.csv": "2b339b696660153d79424ebebc33dc746dfd96e1be986b1751aab9aaf21a42fb",
+  "notes/line-00006-v0.2.0/engineering/data/veto.csv": "bea177cd7c8e523c7e3d9a17caba8ddd18913570f8ba2a7f0fc86bff2f745b58",
+  "notes/line-00006-v0.2.0/engineering/simulations/__init__.py": "3ed8f02366a4bb3e1efb1d775c8c58b3579b66b8f13efd80cdbd3cf749ccc8b0",
+  "notes/line-00006-v0.2.0/engineering/simulations/certified44.py": "a48a7d7010d143602e0c9b580b080e0782cf16d107da97e720be57029450669e",
+  "notes/line-00006-v0.2.0/engineering/simulations/guard40.py": "9a0ce37f63b2d1e7c7799bf6cd42b39e80255cf515436cf4be6a57e96c0f384b",
+  "notes/line-00006-v0.2.0/engineering/simulations/heads46.c": "36648bd84e041609ce9c53990914f53d3830d8a003dbfc762d4ece6714b95180",
+  "notes/line-00006-v0.2.0/engineering/simulations/heads46.py": "522b7103b7de7b3593db00e8ccf486c7bb9812328f9fa902926ad1b180b67ed1",
+  "notes/line-00006-v0.2.0/engineering/simulations/local_frames.py": "8b1e8d0528a1a257ca9caaa6c768bdb32fabcc277c2381e2705b31256ddce771",
+  "notes/line-00006-v0.2.0/engineering/simulations/relay48.py": "aa84bd8902f7f16c8400017e2d6795e8455b8c243a649b8587e9218c4c565720",
+  "notes/line-00006-v0.2.0/engineering/simulations/relay50.py": "3c8aa7d4f5a97a46dadd3f4d5792b7350c32e1a4e57a0a0fbc119ce43fabbb04",
+  "notes/line-00006-v0.2.0/engineering/simulations/report46.py": "6a8b6117573ebc340edef4f0a46fc2059aaa009eb2fa45e9ad955354aaadcc1c",
+  "notes/line-00006-v0.2.0/engineering/simulations/report48.py": "5f9fbb2f790a2f5e7a9da712b205251c86467a9246fecfb486fcb2e04ff442a6",
+  "notes/line-00006-v0.2.0/engineering/simulations/veto.py": "fb31fedd5edff1af74b10dde6739253276387afb34840d4b0e026ce34b611490",
+  "notes/line-00006-v0.2.0/engineering/simulations/virtual38.py": "4f618952757975daa4a0420052de4e225f7347e0f7686fc30dcd6fb752cbbd83",
+  "notes/line-00006-v0.2.0/engineering/tests/physical.py": "e4aa42007955ccbdff2dcd979a6e7f717ca4d4c790a43b866391a479b485aaeb",
+  "notes/line-00006-v0.2.0/engineering/tests/test_certified44.py": "099711629521a90eb84b39bc8ef3bc5546f35f4a54f11c4da060a2604316e70e",
+  "notes/line-00006-v0.2.0/engineering/tests/test_guard40.py": "ba463890ac77593ea12ca31f684fd9442e2f58afc37532f9c1f9de751e9d0107",
+  "notes/line-00006-v0.2.0/engineering/tests/test_heads46.py": "3da936e82c9226fe31f468ef6d53ca630efad1a45eba354777d6bab552f68365",
+  "notes/line-00006-v0.2.0/engineering/tests/test_relay48.py": "bb8de84d0cc8f21700ca25e49f52cb3bb1f237b1f17d0eece317e7dcc12670ce",
+  "notes/line-00006-v0.2.0/engineering/tests/test_relay50.py": "f7ce85f7e56ee34cd832dbbf1b12a5738f74bde1eed4db427ab6238feb46919c",
+  "notes/line-00006-v0.2.0/engineering/tests/test_veto.py": "0958566bb0e08aff7b4c03afe860f45899183b2af1f77e89cb6a845ee8d07d2f",
+  "notes/line-00006-v0.2.0/engineering/verify.py": "4db82dc3f56868af34b74504939952d2302f154e9036a5d4e85b3d635b4369db",
+  "notes/line-00006-v0.2.0/local_frames.py": "6c853180c707d38b4442c50d5ee99a60b0804afa3423c7f2b5b7d933a09cc66a",
+  "notes/line-00006-v0.2.0/note.md": "d730292505961c85f7cf5e5b13303531d2f3bc7ee73249b696473f85733a137e",
+  "notes/line-00006-v0.2.0/reservation.py": "0611b6b9e69741d23d1004afda92f266b57489b557996e3308b1dca920d87538",
+  "notes/line-00006-v0.2.0/results.txt": "78e2cb8ca008e19c7d9483c5bf43a7728abf9a025b02da50f0672fb8acb1c39b",
+  "notes/line-00006-v0.2.0/test_atomic52.py": "d4543a08e860212d52b0fa8fb7566af01a73fe08d6c064ddb0038b9953cf90ba",
+  "notes/line-00006-v0.2.0/test_certified44.py": "41e38d7ca8ef7c58fd8ab6eda40dab6faa82824c5525b2deabd81a18473cf31a",
+  "notes/line-00006-v0.2.0/test_dominance42.py": "7042fbbb69b2c4527ee9f38fb151b473f1379258ccdd8a886858f4b95f99f718",
+  "notes/line-00006-v0.2.0/test_line.py": "c0bac6b4d474a719ad6094a2feaea83b01ccfb531438252d7923f190b743be36",
+  "notes/line-00006-v0.2.0/test_local_frames.py": "7977687c29b4b4173c690dac612cfcbd666df46a3729ea3abad04606ac6ccd27",
+  "notes/line-00006-v0.2.0/test_reservation.py": "8c41f247f0ec191aee3562f7e87d0e81b536758607303d534f2ad3e6900cbcc3",
+  "notes/line-00006/CITATION.cff": "26d0d75d7ff07827c6565da0c3dc01ce1341e2407f2f1f23e4054c0296a649be",
+  "notes/line-00006/README.md": "997f2158b9109fa104d4f4ef55323a02f215cdd64da473ca5d075ccf0807d6f8",
+  "notes/line-00006/SHA256SUMS": "d05235b24b0ab443f38256093bb2a6f38f643c38aa04b815902772351cf50a51",
+  "notes/line-00006/local_frames.py": "8b1e8d0528a1a257ca9caaa6c768bdb32fabcc277c2381e2705b31256ddce771",
+  "notes/line-00006/note.md": "a649decd2574f4ccdbe15e6a00a59cb316e9d46f7b96c479b557cf28a0a70c5e",
+  "notes/line-00006/reservation.py": "15c2c28f490f242fdc1367556368cf26f1062fc89b3e973df4bc834c4ba084ce",
+  "notes/line-00006/results.txt": "c8cfa63b5548abbdb432e5da4be5dddc690a27a76ccc758bf29f16fccf87ec4c",
+  "notes/line-00006/test_line.py": "50a8ba1a549eb8977154101ebfa26215a5d436d555dcf8257fba2a496f7db91b",
+  "notes/line-00006/test_local_frames.py": "c06b6c3ca477f43634315a8e3ec5a7c62a3655be728951581b4c8b4799c4a668",
+  "notes/line-00006/test_reservation.py": "39fbce86a4e6d7703c9f3cb500d9087815b69bbe7ab6cddfae96080f6fd1362d",
+  "notes/nystrom-00007/CITATION.cff": "6146a8f09881b9fe7b2ff28744bcc3c47f1d9dfb69ab6879f9b5549e388614f4",
+  "notes/nystrom-00007/LICENSE.md": "8d407600bc3675b84e0e5ca298f7825f528b3b295062bbe105ab2e1c89d15cb4",
+  "notes/nystrom-00007/README.md": "69baf7c521ddae6c856a4767934107836fb5ac48e17dcb6d1364c9772da98cc7",
+  "notes/nystrom-00007/axioms.txt": "a075135520c7736f9f0293d5ac56b5bfc5364e996e95841745ded57b22c76221",
+  "notes/nystrom-00007/certificates.md": "a6ed697e632ddd8cc9f84d8392709b9c29c0f7726d27088945825df0b67995fc",
+  "notes/nystrom-00007/check.py": "d13aeed82bf6fc83fb5afe2d9f6312e9391d191df02ff509790595058c771519",
+  "notes/nystrom-00007/comparison.md": "d5a6237ba15475356177fab27438088fb3d821ab6a1bf1396684c2f72acf6b53",
+  "notes/nystrom-00007/edition.md": "3105a9c212df51d44e1df0b7edfd9ca394cc3f409af9052332e879db47794b6d",
+  "notes/nystrom-00007/equality.md": "a351b82988301cc31fbb1d65ea64c3b8693b927acc36c749e7b38a4a39db1ee9",
+  "notes/nystrom-00007/formal.md": "58f7cb06fad933dc7929c5920ef20148f0b4cbe544dda00145b7057da79ede12",
+  "notes/nystrom-00007/lean/Aporilume.lean": "e7bc266cc88d21b95aa6eb0c03cfa1fea17d8b05e355f18ad3357eb6fd4438b0",
+  "notes/nystrom-00007/lean/Aporilume/Anisotropic.lean": "249965cbee5d5077e51426bbe70f433af1a611ca4dda7b4574fa9dfe3a4cbb9e",
+  "notes/nystrom-00007/lean/Aporilume/Bridge.lean": "a374908f818bbca63693a56c0e4c3623bcfe44ed98a475e24cfed80ba7bba201",
+  "notes/nystrom-00007/lean/Aporilume/Inertia.lean": "5f2ef990b845eec300ed5db108fef736a80caa8dc1463b9df8aa5ca7396b2697",
+  "notes/nystrom-00007/lean/Aporilume/Interior.lean": "276c6235ba88f518cb2f6d86f401f4d7b92bf9d565908245cf3cfaebd42a7572",
+  "notes/nystrom-00007/lean/Aporilume/Polar.lean": "e26916e222f5e2ef0d484d24cf7f01df77a49be6a463aee8173ff27c7ade3177",
+  "notes/nystrom-00007/lean/Aporilume/Trace.lean": "a83e1ade04cfc13106653c055d645a05dc1b7d77b2957f5e1f9569ec66c52123",
+  "notes/nystrom-00007/lean/lake-manifest.json": "3fcd901d4105f9b9bf06e328623a232f142768404bc1530dc884b93dda1ce30e",
+  "notes/nystrom-00007/lean/lakefile.toml": "2333b978905a05749f7a1fd6bcc04b7e159610e726fe1cf257ed382463aa1e11",
+  "notes/nystrom-00007/lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+  "notes/nystrom-00007/note.md": "27cd5866b6fd56aa44fdf76d610e43906dacf46dd3095da63ade46d182311658",
+  "notes/nystrom-00007/polarization.md": "7331008eeeba8a45d7f41d38473e3063d8dafbf1019b95c70cfcfcefbb884ebd",
+  "notes/nystrom-00007/reproduction.md": "1d7a24c63562910ae2416c173697fe8bbfcf2c83d662c0af7cf0562a862034b9",
+  "notes/nystrom-00007/results.txt": "4325924df87fd1afdd39b8fdb7666cdf9fc1d027ff61d5e81d59414db6bf624b",
+  "notes/nystrom-00007/test_check.py": "635a2c3c936b9b272c629b8a47f826f52135a26c213af252efa8180951fdb81b",
+  "notes/prophet-00003/CITATION.cff": "2f9d02bd208ec4def59e0b051ddccd947f777341c7ae968c6262085c5dc64a33",
+  "notes/prophet-00003/README.md": "037d02bfb53e7bab8cc6beae1aebf3d9e6253d098d6196a65587b03d76fb7ee2",
+  "notes/prophet-00003/SHA256SUMS": "ac04aa1abbaf748c9917a58765b36f94bfd04bc7fc4066a85f7d318e210b6902",
+  "notes/prophet-00003/note.md": "9c0604cee7d44322afac575ab96e9a2fd64f6701456be700b6e248f0f26f5988",
+  "notes/prophet-00003/results.txt": "c8716fc18b1b8e8d81e578313c1c37667397e4098a0943ac70b94b142a0b0a7c",
+  "notes/prophet-00003/test_prophet.py": "b2ac1d50126d7aa1e5c5576428f3594c32571c88935811ca1f7b864ce189821e",
+  "notes/semilinear-00005/CITATION.cff": "6ccb10dee0c9bdb55370e465cff2c07c37d4581b84e4d680564604d6187b9c21",
+  "notes/semilinear-00005/README.md": "de3c1acf4dc3761635710e8b105088f23652d64074a1453560e61e6d9c3d9c5c",
+  "notes/semilinear-00005/SHA256SUMS": "47b21f30d277ce29371633030cdf9e49e3f23b11b3b757d5be1493be4fed1753",
+  "notes/semilinear-00005/note.md": "278059b8090cb6f7831cfdae1518ab0394643bb0972c2fc36ecb2a9b7f04617a",
+  "notes/semilinear-00005/results.txt": "b0bffeb498e7bae77727ad4b6e225c88695e7ed3d9de7396f8f5cfb309f46614",
+  "notes/semilinear-00005/test_semilinear_gap.py": "28044e9863fd96fcb7e886c6c2af093b29f21a7255bb6437be8600a887ebe1ff",
+  "notes/weak-contrast-00008/CITATION.cff": "63a55826aa798c514b6600335311d3102b242fabb4706693123d87aa748fc0bb",
+  "notes/weak-contrast-00008/LICENSE.md": "8a7210541034f91635177e21cd2870729c88f33e2716bc5eed43ab72f3132017",
+  "notes/weak-contrast-00008/README.md": "7f05e75c69dcbafce408758a7b13b5a9c691cc181095a8beac3ca8179bc2e84c",
+  "notes/weak-contrast-00008/expected.txt": "96f71624ce73512bc873502e692c5f5ff85e5820adac29a6e3b95775d4189137",
+  "notes/weak-contrast-00008/mathematics/lean/Aporilume/Cubic.lean": "263e0beaec2283f074b65a994977d9f59abfaae6e5608ff6670b6caf06f458d1",
+  "notes/weak-contrast-00008/mathematics/lean/Aporilume/Interior.lean": "276c6235ba88f518cb2f6d86f401f4d7b92bf9d565908245cf3cfaebd42a7572",
+  "notes/weak-contrast-00008/mathematics/lean/Aporilume/Ray.lean": "dcdce7913628a7abdcf8ccc2cd00802baa0101489e4f1c853865fbe560b01f98",
+  "notes/weak-contrast-00008/mathematics/lean/lake-manifest.json": "3fcd901d4105f9b9bf06e328623a232f142768404bc1530dc884b93dda1ce30e",
+  "notes/weak-contrast-00008/mathematics/lean/lakefile.toml": "2333b978905a05749f7a1fd6bcc04b7e159610e726fe1cf257ed382463aa1e11",
+  "notes/weak-contrast-00008/mathematics/lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+  "notes/weak-contrast-00008/note.md": "e356b25ef3cb2a7e42203da08f3076ce562eaa419078dfd9df10ab41f0e07ca6",
+  "notes/weak-contrast-00008/simulations/cubic.py": "0744d3d9da2aeeb916ec67f072d32ceabf626b952351edc8999204f1e1abaae9",
+  "notes/weak-contrast-00008/simulations/ray.py": "b760b583e385e3248b4d0631f9280e647b11956ece53a2cb830e9ac05fb9a48a",
+  "notes/weak-contrast-00008/simulations/schur.py": "398422527a0d87b74ef14f4608cb7a71e717d70768b51d3907d2dd9c916c2646",
+  "notes/weak-contrast-00008/tests/test_cubic.py": "edc8c4df67f027487051165fd708dfeec1c3b0f5b23a593a0deb94dddb0b37b0",
+  "notes/weak-contrast-00008/tests/test_ray.py": "6ee8401d038b54251c1ed14cd310fa54dbd890ebc267248517d6275ba2ff397d",
+  "notes/window-00004/CITATION.cff": "8cc0aa31cd92595dfb8963b9b3ed2b0405cc74fe40b3b43c2b3c5d85b25a65e5",
+  "notes/window-00004/README.md": "f4e452999a1f2ccdc50089d8392964f0aa734012c93a59ea84da7c59951aeff8",
+  "notes/window-00004/SHA256SUMS": "4d1bc590a3c13e19481b08548de421d596bc9e856a464150905f6737201d4126",
+  "notes/window-00004/note.md": "19fee7594036f8eee75be88a18bde857606dacb4fcb43405291aa4cfc61f7bac",
+  "notes/window-00004/results.txt": "fd528e77ef0497c90809a870707bdb9dfb993d8889ccf2ee1aaa9432ac1035e5",
+  "notes/window-00004/test_window_coverage.py": "47e9dce11c0647c7d7c5852437bb5ca403b43088e3e9e4fb695e1fd525a7674d"
+};
+verifyTree(frozenFiles,tracked,fs,execFileSync);
 const out={...Object.fromEntries(Object.entries(files).map(([p,c])=>[p,Buffer.from(c,'utf8')])),...Object.fromEntries(Object.entries(copies).map(([p,s])=>[p,fs.readFileSync(s)]))};
 const stale=paths.filter(p=>(p.startsWith('docs/api/v1/')||p.startsWith('docs/markdown/'))&&!Object.hasOwn(out,p));
 const diff=Object.keys(out).filter(p=>!fs.existsSync(p)||!fs.readFileSync(p).equals(out[p]));
 if(stale.length)throw Error('Unexpected generated files; review rather than silently delete: '+stale.join(', '));
 if(mode==='--check'&&diff.length)throw Error('Stale discovery layer: '+diff.join(', ')+'; run --write before publication');
-if(process.argv.includes('--verify-release-pdfs'))console.log('Verified public release PDF digests: '+await verifyReleasePdfs(pdfRecords));
+if(process.argv.includes('--verify-release-pdfs'))console.log('Verified public PDF and ZIP digests: '+await verifyAssets(status));
 if(mode==='--write')for(const p of diff){fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,out[p]);}
 const candidates=[...new Set([...tracked,...Object.keys(out)])].filter(p=>p!=='SHA256SUMS').sort();
 const manifest=candidates.map(p=>{if(!fs.existsSync(p)||fs.lstatSync(p).isSymbolicLink()||!fs.statSync(p).isFile())throw Error('Missing or unsafe tracked file: '+p);return hash(fs.readFileSync(p))+'  '+p+'\n';}).join('');

@@ -1,0 +1,193 @@
+// Archive status is editorial metadata, not a review, grant, or access control.
+import {createHash} from 'node:crypto';
+
+const GH = 'https://github.com/tiqet/aporilume-research/releases/';
+const HOME = 'https://aporilume.com/';
+const key = r => `${r.id}/${r.version}`;
+const tag = r => ({'00001/v0.1.0':'v0.1.0','00002/v0.1.0':'note-002-v0.1.0'})[key(r)] ?? `note-${r.id}-${r.version}`;
+const zipName = r => `aporilume-${r.id}-${r.version}.zip`;
+const pdfName = r => r.reader.slice(0,-5)+'.pdf';
+const asset = (r,name) => `${GH}download/${tag(r)}/${name}`;
+const requireThat = (ok,reason) => {if (!ok) throw Error(reason);};
+const strings = ['id','version','status','alias','reader','html','source','pdf','zip'];
+const sizes = ['pdfBytes','zipBytes'];
+const fields = [...strings,...sizes];
+
+export function registry(bytes,pin) {
+  requireThat(createHash('sha256').update(bytes).digest('hex')===pin,'Registry digest mismatch');
+  const text=bytes.toString(), rows=JSON.parse(text);
+  requireThat(Array.isArray(rows) && rows.length && JSON.stringify(rows,null,2)+'\n'===text,'Noncanonical registry');
+  const map=new Map(), current=new Map(), aliases=new Map(), owners=new Map();
+  const readers=new Set(), zips=new Set();
+  for (const r of rows) {
+    if (['restricted','withdrawn'].includes(r.status)) throw Error('Stop: manual access decision required for '+key(r));
+    requireThat(Object.keys(r).length===fields.length && strings.every(k=>typeof r[k]==='string') &&
+      sizes.every(k=>Number.isSafeInteger(r[k]) && r[k]>0),'Invalid registry fields');
+    requireThat(/^\d{5,}$/.test(r.id) && /^v\d+\.\d+\.\d+$/.test(r.version) &&
+      ['current','historical','superseded'].includes(r.status),'Invalid status row');
+    requireThat(['html','source','pdf','zip'].every(k=>/^[a-f0-9]{64}$/.test(r[k])),'Invalid artifact digest');
+    requireThat(!map.has(key(r)) && !readers.has(r.reader) && !zips.has(r.zip),'Duplicate edition or asset');
+    const legacy = {'00001':'001','00002':'002'}[r.id] ?? r.id;
+    const suffix = r.version==='v0.1.0' ? legacy : r.id;
+    requireThat(/^[a-z0-9-]+\.html$/.test(r.alias) && r.alias.endsWith(`-${legacy}.html`) &&
+      /^[a-z0-9-]+-v\d+\.\d+\.\d+\.html$/.test(r.reader) && r.reader.endsWith(`-${suffix}-${r.version}.html`),'Bad edition path');
+    requireThat((aliases.get(r.id)??r.alias)===r.alias && (owners.get(r.alias)??r.id)===r.id,'Alias collision');
+    aliases.set(r.id,r.alias); owners.set(r.alias,r.id);
+    readers.add(r.reader); zips.add(r.zip); map.set(key(r),r);
+    current.set(r.id,(current.get(r.id)??0)+Number(r.status==='current'));
+  }
+  for (const [id,count] of current) requireThat(count===1,'Expected one current edition for '+id);
+  return map;
+}
+
+export function preserve(before,after) {
+  for (const [k,r] of before) {
+    requireThat(after.has(k) && fields.every(f=>f==='status' || after.get(k)[f]===r[f]),'Changed immutable record '+k);
+  }
+  for (const [k,r] of after) {
+    if (!before.has(k)) requireThat(r.status==='current','New edition must be current at introduction');
+  }
+}
+
+// Match the complete index to the bytes being checked, including paths outside docs/.
+export function verifyTree(frozen,tracked,fs,execFileSync) {
+  const dirs=new Set(Object.keys(frozen).filter(p=>p.startsWith('notes/')).map(p=>p.split('/')[1]));
+  const entries=execFileSync('git',['ls-files','--stage','-z'],{encoding:'utf8'}).split('\0').filter(Boolean);
+  requireThat(entries.length===tracked.length,'Inconsistent index');
+  for (const p of Object.keys(frozen)) requireThat(tracked.includes(p),'Missing historical file '+p);
+  for (const [i,p] of tracked.entries()) {
+    const entry=/^(100644|100755) ([0-9a-f]{40}|[0-9a-f]{64}) 0\t(.+)$/.exec(entries[i]);
+    requireThat(entry && entry[3]===p && fs.lstatSync(p).isFile(),'Unsafe index entry '+p);
+    const data=fs.readFileSync(p);
+    if (Object.hasOwn(frozen,p)) {
+      requireThat(entry[1]==='100644' && createHash('sha256').update(data).digest('hex')===frozen[p],
+        'Changed historical file '+p);
+    } else {
+      const binary=/\.(pdf|zip)$/i.test(p) || data.subarray(0,5).toString('latin1').startsWith('%PDF-') ||
+        ['504b0304','504b0506','504b0708'].includes(data.subarray(0,4).toString('hex'));
+      requireThat(!binary,'New tracked binary '+p);
+      requireThat(!p.startsWith('notes/') || !dirs.has(p.split('/')[1]),'Historical directory extended '+p);
+    }
+    const oid=createHash(entry[2].length===40?'sha1':'sha256').update(`blob ${data.length}\0`).update(data).digest('hex');
+    requireThat(oid===entry[2],'Stage intended bytes first: '+p);
+  }
+}
+
+export function historyLink(id) {
+  return `<a href="editions.html#note-${id}">Edition status</a>`;
+}
+
+export const notice='Reader labels are snapshots. Check edition status for the current version.';
+const anchors = s => [...s.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+
+export function newReader(id) {
+  return `<p class="edition-snapshot">${notice} ${historyLink(id)}</p>`;
+}
+
+function actions(s,targets) {
+  const links=[...s.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>(Read online|Download PDF|Download ZIP)<\/a>/g)];
+  return links.length===3 && ['Read online','Download PDF','Download ZIP'].every((name,i)=>
+    links.some(([,url,label])=>label===name && url===targets[i]));
+}
+
+// Called after extracting every immutable edition and before grouping or generating any bytes.
+export function applyStatus(map,inputs,paths,digests,editions,pdfs,previous) {
+  preserve(previous,map);
+  const seen=new Set(), groups=new Map(), sources=new Set();
+  const readerNames=new Set([...map.values()].map(r=>r.reader));
+  for (const [i,e] of editions.entries()) {
+    const r=map.get(key(e)), p=pdfs[i];
+    requireThat(r && !seen.has(key(e)),'Missing or duplicate registry entry '+key(e));
+    seen.add(key(e));
+    const src=e.source_url?.match(/\/blob\/[a-f0-9]{40}\/(notes\/[^/]+)\/note\.md$/)?.[1];
+    requireThat(src && !sources.has(src),'Missing or shared edition directory');
+    sources.add(src);
+    requireThat(e.html_url===HOME+r.reader && digests['docs/'+r.reader]===r.html &&
+      e.markdown_sha256===r.source && p.sha256===r.pdf && p.tag===tag(r) &&
+      e.zip_url===asset(r,zipName(r)),'Stale edition or asset '+key(e));
+    requireThat(!/location\.replace\(|http-equiv=["']?refresh/i.test(inputs['docs/'+r.reader]),'Version redirect');
+    requireThat(!['withdrawn','restricted'].includes(e.edition_status),'Unsafe snapshot state');
+    if (!previous.has(key(e))) {
+      requireThat(p.releaseOnly===true,'New PDF must be release-only '+key(e));
+      requireThat(e.edition_status==='current' && inputs['docs/'+r.reader].includes(newReader(e.id)), 'Missing publication snapshot notice');
+    }
+    e.edition_status=r.status; p.state=r.status;
+    if (!groups.has(r.id)) groups.set(r.id,[]);
+    groups.get(r.id).push(r);
+  }
+  requireThat(seen.size===map.size,'Stale registry rows');
+  for (const file of paths) {
+    if (/^docs\/[^/]+-v\d+\.\d+\.\d+\.html$/.test(file))
+      requireThat(readerNames.has(file.slice(5)),'Unregistered versioned reader');
+  }
+  for (const [id,versions] of groups) {
+    const r=versions.find(v=>v.status==='current');
+    const alias=inputs['docs/'+r.alias], reader=inputs['docs/'+r.reader];
+    const pdf=editions.find(e=>key(e)===key(r)).pdf_url.replace(HOME,'');
+    const targets=[r.reader,pdf,asset(r,zipName(r))];
+    requireThat(alias?.includes(`rel="canonical" href="${HOME+r.reader}"`) &&
+      alias.includes(`location.replace('${r.reader}'+location.hash)`) && alias.match(/Latest edition · (v[\d.]+)/)?.[1]===r.version &&
+      alias.includes(historyLink(id)) && alias.includes('noindex') && actions(alias,targets) &&
+      alias.includes(`<a href="${r.reader}#scientific-feedback">Scientific feedback</a>`) &&
+      alias.match(/>Scientific feedback<\/a>/g)?.length===1, 'Stale alias '+id);
+    const ids=new Set(anchors(reader));
+    requireThat(ids.has('scientific-feedback'),'Missing feedback target '+id);
+    requireThat(ids.size===anchors(reader).length && new Set(anchors(alias)).size===anchors(alias).length,'Duplicate fragment '+id);
+    for (const v of versions) {
+      for (const anchor of anchors(inputs['docs/'+v.reader])) {
+        requireThat(ids.has(anchor) && alias.includes(`id="${anchor}" href="${r.reader}#${anchor}"`),'Lost fragment '+id+'#'+anchor);
+      }
+    }
+    const catalogs=[];
+    for (const [file,s] of Object.entries(inputs)) {
+      if (!/^docs\/(?:index|discipline-[a-z-]+)\.html$/.test(file)) continue;
+      for (const [row] of s.matchAll(new RegExp(`<tr [^>]*data-id="${id}"[^>]*>[\\s\\S]*?</tr>`,'g'))) {
+        const count=versions.length;
+        requireThat(row.includes(`id="note-${id}"`) && row.includes(historyLink(id)) && s.includes(notice) &&
+          row.includes(`<td>${r.version}<small>${count} edition${count===1?'':'s'}</small>`) &&
+          row.includes(`<th scope="row"><a href="${r.reader}">`) &&
+          row.match(/<th scope="row">/g)?.length===1 && actions(row,targets), 'Stale visible catalog '+id);
+        if (['00001','00002'].includes(id)) requireThat(row.includes(`id="note-${id.slice(2)}"`),'Lost legacy anchor');
+        catalogs.push(file);
+      }
+    }
+    requireThat(catalogs.length===2 && new Set(catalogs).size===2 && catalogs.includes('docs/index.html'),'Missing or duplicate catalog row '+id);
+  }
+}
+
+export function statusPage(editions,esc) {
+  const sections=[];
+  for (const id of [...new Set(editions.map(e=>e.id))].sort()) {
+    const rows=editions.filter(e=>e.id===id).sort((a,b)=>a.edition_status===b.edition_status?0:a.edition_status==='current'?-1:b.edition_status==='current'?1:0);
+    sections.push(`<section id="note-${id}"><h2>Research Note ${id}</h2><ul>`+
+      rows.map(e=>`<li><strong>${e.edition_status}</strong> · <a href="${esc(e.html_url)}">${esc(e.title)} · ${e.version}</a> · ${e.date_published}</li>`).join('')+'</ul></section>');
+  }
+  return `<p>${notice} Current identifies the selected edition only, not review, rights clearance or endorsement.</p>`+sections.join('\n');
+}
+
+export async function verifyAssets(map,request=fetch) {
+  const expected=new Map(), found=new Set();
+  for (const r of map.values()) {
+    expected.set(asset(r,pdfName(r)),[tag(r),pdfName(r),r.pdf,r.pdfBytes]);
+    expected.set(asset(r,zipName(r)),[tag(r),zipName(r),r.zip,r.zipBytes]);
+  }
+  for(let page=1; ;page++) {
+    const response=await request('https://api.github.com/repos/tiqet/aporilume-research/releases?per_page=100&page='+page,
+      {headers:{Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(30000)});
+    requireThat(response.ok,'Cannot verify release inventory: HTTP '+response.status);
+    const releases=await response.json();
+    requireThat(Array.isArray(releases),'Invalid release inventory');
+    for(const release of releases) for(const a of release.assets??[]) {
+      const url=a.browser_download_url, record=expected.get(url);
+      if(!record) continue;
+      const [tagName,name,digest,size]=record;
+      requireThat(!found.has(url) && release.draft===false && release.prerelease===false && release.tag_name===tagName &&
+        a.name===name && a.state==='uploaded' && a.size===size && a.digest==='sha256:'+digest,
+        'Duplicate or invalid release asset '+url);
+      found.add(url);
+    }
+    if(releases.length<100) break;
+  }
+  requireThat(found.size===expected.size,'Missing public release assets');
+  return found.size;
+}

@@ -9,7 +9,12 @@ APORILUME. Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Ed
 
 APORILUME. Binary Two-Deletion Codes via Closure of Local Edit Rules. Research Note 002, v0.1.0. https://aporilume.com/
 
-The MIT license below covers eligible original Python, HTML markup and CSS.
+The MIT License below covers eligible original Python, JavaScript (including
+inline scripts), HTML markup, CSS and all other original software in this
+repository to the extent APORILUME holds the applicable rights. The prose
+and research content within those files remain under the terms above.
+
+See [Third-party notices](THIRD_PARTY_NOTICES.md) for separate terms and credits.
 Neither grant covers third-party works or provides rights APORILUME does not hold.
 Please cite the result when using its ideas; this request does not restrict ideas,
 facts or other material outside copyright.
