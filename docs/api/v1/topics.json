@@ -16,12 +16,6 @@
       "topic": "Numerical linear algebra",
       "notes": [
         {
-          "id": "00001",
-          "title": "Deterministic Algebraic Multigrid for Graphs with Sublinear Planar Edge Defects",
-          "metadata_url": "https://aporilume.com/api/v1/notes/00001.json",
-          "html_url": "https://aporilume.com/amg-001-v0.1.0.html"
-        },
-        {
           "id": "00007",
           "title": "When is the Nyström volume mean sharp? Equality and spectral gap certificates",
           "metadata_url": "https://aporilume.com/api/v1/notes/00007.json",
