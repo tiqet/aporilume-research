@@ -1,0 +1,5 @@
+family,seed,instances,min_width,max_width,hard,failures
+generic,41,4000,4,40,4,0
+compressed,42,4000,4,37,14,0
+heavy,43,4000,6,50,65,0
+hard,44,3000,6,58,1975,0

@@ -1,0 +1,9 @@
+start,family,seed,instances,initial_conflicts,absorptions,terminal_transfers,failures
+minimal,generic,51,3000,213,598,0,0
+minimal,compressed,52,3000,52,77,0,0
+minimal,hard,53,2000,11,14,0,0
+minimal,pair,54,4000,320,492,0,0
+minimal,targeted,61,6000,13,14,0,0
+full,generic,71,3000,375,1036,0,0
+full,pair,72,4000,462,716,3,0
+full,targeted,73,6000,88,79,60,0

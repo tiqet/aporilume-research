@@ -1,0 +1,28 @@
+{
+  "generated_entrypoint": "Aporilume.lean",
+  "sha256": {
+    "Aporilume.lean": "ac0078f8f82e803e388f8704e7ea78a84a815f0a2d47d230ac85ecfbe72d9cd4",
+    "Aporilume/CrossingArithmetic.lean": "c6a3d8cb929f7921660f5fb2f392d05645ef4489551ec7483b13301782611e23",
+    "Aporilume/CrossingBlocks.lean": "1a03aab20268bc1c927f622e21f25cf3489f903ffa110a1d5d18c10e6791719d",
+    "Aporilume/CrossingBridge.lean": "325033058f5f2b614f4f214a5eeb293397193daf672fde9eb9280f1bc3f9cbdf",
+    "Aporilume/CrossingCharges.lean": "7872acaa1f5e26143e343ed0e2c5f03a4c012285c93267b03f384b7f71b1e9d7",
+    "Aporilume/CrossingCuts.lean": "31987ce01b50ae5834d00cbb0c781bc53576a3c8753272c60e4ca2fdbaa81f56",
+    "Aporilume/CrossingDP.lean": "517d436513b0a309ea4b9d6e392d60fc86a78e430c7d4295a0b3ef81547cdf05",
+    "Aporilume/CrossingGaps.lean": "855180413fde398afef305db7fd66fd1fcb7b12d247a45e50a032138b9ee1919",
+    "Aporilume/CrossingGeometry.lean": "6a2c3de8f0d2d04e5b93985b760024f2e6b6e0d607f99403db45498e877ec87b",
+    "Aporilume/CrossingHall.lean": "2d75f8a57b9dd732e2bd8b13f33dc0d63d987efc2d3b905050441b1d377a6325",
+    "Aporilume/CrossingHard.lean": "d5e8e51dc77b28e6e5bde980d0a8f2f735a81954ceeda2834296e232baf694a1",
+    "Aporilume/CrossingInitial.lean": "9500bdd05cb78698c8b841ba13ab48a6587496a38b323ab5386d937d69976ad3",
+    "Aporilume/CrossingLedger.lean": "8cb18f2d51a55de85ccf20e3721282b9675097cb083e9e1b5edbbe7ae5677bb2",
+    "Aporilume/CrossingMargins.lean": "87b2656d7b15123aebf4d12ffed78f75dae4c280163b0e35f045ba4955f84f3b",
+    "Aporilume/CrossingNormal.lean": "ea83716a25fd89390e5ce573ee15fe80d1e4eea5cf6e1709a3083732d870ed93",
+    "Aporilume/CrossingRepair.lean": "c64d48595675d1433c25c282716f5250dd72ed080b3db70ab369cf9478e2632c",
+    "Aporilume/CrossingRoute.lean": "71b748c5dcd9ef364c1a9d2c8a1c54598e5e2ffa4c0042908ac06f1aaea62ace",
+    "Aporilume/CrossingSlab.lean": "7924555c0bf339016c1dfe9b94b7b6e7888e39dd05ffe06d1892fe9708eb9a9c",
+    "Aporilume/CrossingThreshold.lean": "3b6ae6327e83eb12b1fab77f8991fe2c873715047fbc2e9235cee9c35b142d5e",
+    "Aporilume/CrossingWord.lean": "913def3f0748a03d10d5730b69099d64b0971fe4a521637696bb78e7e2329e15",
+    "lake-manifest.json": "3fcd901d4105f9b9bf06e328623a232f142768404bc1530dc884b93dda1ce30e",
+    "lakefile.toml": "2333b978905a05749f7a1fd6bcc04b7e159610e726fe1cf257ed382463aa1e11",
+    "lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e"
+  }
+}

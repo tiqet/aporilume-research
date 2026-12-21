@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Unreviewed research note. APORILUME is the issuing project. Cite the exact version."
+title: "Forced Crossings in Binary Matrices with Ordered Margins: A Sharp Normal Form and Complexity Bounds"
+authors:
+  - name: APORILUME
+    website: "https://aporilume.com/"
+version: "v0.1.0"
+date-released: "2026-12-21"
+url: "https://aporilume.com/crossings-00011-v0.1.0.html"
+preferred-citation:
+  type: report
+  authors:
+    - name: APORILUME
+  title: "Forced Crossings in Binary Matrices with Ordered Margins: A Sharp Normal Form and Complexity Bounds"
+  version: "v0.1.0"
+  number: "00011"
+  year: 2026
+  notes: "Unreviewed research note"
+  url: "https://github.com/tiqet/aporilume-research/releases/tag/note-00011-v0.1.0"
