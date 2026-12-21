@@ -16,7 +16,8 @@ const fields = [...strings,...sizes];
 // Note-level curation only. New IDs require an explicit editorial decision.
 const visibility = Object.freeze({
   '00002':'historical', '00003':'historical', '00004':'historical', '00005':'active',
-  '00006':'historical', '00007':'historical', '00008':'historical', '00009':'historical'
+  '00006':'historical', '00007':'historical', '00008':'historical', '00009':'historical',
+  '00011':'active'
 });
 
 // An explicit exception for this single-edition archive, not a generic access switch.

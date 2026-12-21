@@ -194,7 +194,7 @@ const input=Object.fromEntries(paths.filter(p=>p.startsWith('docs/')&&p.split('/
 const digests=Object.fromEntries(paths.filter(p=>(p.startsWith('notes/')&&p.split('/').length===3&&p.endsWith('/note.md'))||(p.startsWith('docs/')&&p.split('/').length===2&&p.endsWith('.pdf'))).map(p=>[p,hash(fs.readFileSync(p))]));
 const file='editions.json';
 if(!tracked.includes(file)||!tracked.includes('tools/status.mjs')||!fs.lstatSync(file).isFile())throw Error('Missing tracked registry or module');
-const status=registry(fs.readFileSync(file),'39a6793606aaa73521c107bf27cf4eaec5070808abe1f52354705ed11362b3b4');
+const status=registry(fs.readFileSync(file),'2d52cbfa179d5de28ace571e46eefd415159acca0d3eb77a1fb788aacbfdaad3');
 const prior='editions.previous.json';
 if(!tracked.includes(prior)||!fs.lstatSync(prior).isFile())throw Error('Missing tracked registry baseline');
 const previous=registry(fs.readFileSync(prior),'314c6aee52de8f3d792fc65d0d363ef05c88ebeafa0c714924d8b382d4a175e1');

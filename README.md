@@ -2,6 +2,14 @@
 
 Research notes use permanent five-digit identifiers. Identifiers are never reused; corrected, superseded or withdrawn notes retain their identity and history.
 
+## Research Note 00011 · v0.1.0 · December 2026
+
+[Forced Crossings in Binary Matrices with Ordered Margins: A Sharp Normal Form and Complexity Bounds](notes/crossings-00011/note.md)
+
+[Read online](https://aporilume.com/crossings-00011-v0.1.0.html) · [Download PDF](https://github.com/tiqet/aporilume-research/releases/download/note-00011-v0.1.0/crossings-00011-v0.1.0.pdf) · [Download ZIP](https://github.com/tiqet/aporilume-research/releases/download/note-00011-v0.1.0/aporilume-00011-v0.1.0.zip)
+
+**Unreviewed research note.** Standard flow tests completion of a prescribed barrier. Unlike reconstruction of a connected set, the question concerns one crossing in every realization. A one-cell barrier in some realization suffices through three zeros per column, giving a polynomial test. This normal form fails at four; complexity at four remains unresolved. [Lean scope](notes/crossings-00011/LEAN.md) · [Computational evidence](notes/crossings-00011/computation/REPLAY.md) · [Terms](notes/crossings-00011/LICENSE.md) · [Notices](notes/crossings-00011/THIRD_PARTY_NOTICES.md)
+
 ## Research Note 00005 · v0.1.0 · December 2026
 
 **Provisional candidate · Unreviewed and under review.**

@@ -1,12 +1,12 @@
 {
   "schema_version": "1.2.0",
-  "updated": "2026-12-20",
-  "note_count": 1,
-  "edition_count": 10,
+  "updated": "2026-12-21",
+  "note_count": 2,
+  "edition_count": 11,
   "historical_note_count": 7,
-  "active_edition_count": 1,
-  "permanent_id_count": 9,
-  "archived_edition_count": 11,
+  "active_edition_count": 2,
+  "permanent_id_count": 10,
+  "archived_edition_count": 12,
   "withdrawn_edition_count": 1,
   "notes": [
     {
@@ -22,6 +22,21 @@
       "edition_count": 1,
       "html_url": "https://aporilume.com/semilinear-00005-v0.1.0.html",
       "metadata_url": "https://aporilume.com/api/v1/notes/00005.json",
+      "visibility": "active"
+    },
+    {
+      "id": "00011",
+      "title": "Forced Crossings in Binary Matrices with Ordered Margins: A Sharp Normal Form and Complexity Bounds",
+      "topic": "Discrete mathematics and complexity",
+      "type": "Research note",
+      "current_version": "v0.1.0",
+      "date_published": "2026-12-21",
+      "review_status": "Unreviewed research note",
+      "author": null,
+      "publisher": "APORILUME",
+      "edition_count": 1,
+      "html_url": "https://aporilume.com/crossings-00011-v0.1.0.html",
+      "metadata_url": "https://aporilume.com/api/v1/notes/00011.json",
       "visibility": "active"
     }
   ]

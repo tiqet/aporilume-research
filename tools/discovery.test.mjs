@@ -233,19 +233,20 @@ test('historical selection remains current without active rows; broken routes an
   assert.throws(()=>run(page+'<tr data-id="00002"><td>old</td></tr>'),/historical.*catalog/i);
 });
 
-test('curated discovery keeps all editions but promotes only the provisional candidate',()=>{
+test('curated discovery keeps all editions but promotes only active candidates',()=>{
   const read=p=>readFileSync(new URL('../docs/'+p,import.meta.url),'utf8');
   const index=JSON.parse(read('api/v1/notes.json'));
-  assert.deepEqual(index.notes.map(n=>n.id),['00005']);
+  const promoted=['00005','00011'];
+  assert.deepEqual(index.notes.map(n=>n.id),promoted);
   assert.deepEqual([index.note_count,index.historical_note_count,index.withdrawn_edition_count,
-    index.permanent_id_count,index.archived_edition_count,index.edition_count],[1,7,1,9,11,10]);
+    index.permanent_id_count,index.archived_edition_count,index.edition_count],[2,7,1,10,12,11]);
   const active=read('feed.xml')+read('sitemap.xml')+read('api/v1/topics.json')+read('api/v1/notes.json');
-  for(const id of ['00002','00003','00004','00005','00006','00007','00008','00009']){
+  for(const id of ['00002','00003','00004','00005','00006','00007','00008','00009','00011']){
     const r=JSON.parse(read(`api/v1/notes/${id}.json`));
-    assert.equal(r.visibility,id==='00005'?'active':'historical');
+    assert.equal(r.visibility,promoted.includes(id)?'active':'historical');
     assert.equal(r.editions.filter(e=>e.edition_status==='current').length,1);
     for(const e of r.editions){
-      assert.equal(active.includes(e.html_url),id==='00005');
+      assert.equal(active.includes(e.html_url),promoted.includes(id));
       assert.ok(read('editions.html').includes(`href="${e.html_url}"`));
       assert.equal(hash(read(`markdown/${id}/${e.version}.md`)),e.markdown_sha256);
     }

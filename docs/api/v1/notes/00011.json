@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.2.0",
+  "id": "00011",
+  "title": "Forced Crossings in Binary Matrices with Ordered Margins: A Sharp Normal Form and Complexity Bounds",
+  "topic": "Discrete mathematics and complexity",
+  "type": "Research note",
+  "current_version": "v0.1.0",
+  "date_published": "2026-12-21",
+  "review_status": "Unreviewed research note",
+  "author": null,
+  "publisher": "APORILUME",
+  "edition_count": 1,
+  "html_url": "https://aporilume.com/crossings-00011-v0.1.0.html",
+  "metadata_url": "https://aporilume.com/api/v1/notes/00011.json",
+  "visibility": "active",
+  "candidate_contribution_and_limits": "Do the ordered margins force a top-to-bottom path of ones in every realization?\n\nCandidate contribution and limits. Unlike reconstruction of a connected set, only one crossing is required. Standard flow checks a prescribed barrier. We prove that up to three zeros per column, a barrier can be chosen one cell per column in some realization, giving a polynomial test. This fails at four without settling complexity there. Priority undetermined.",
+  "editions": [
+    {
+      "id": "00011",
+      "version": "v0.1.0",
+      "title": "Forced Crossings in Binary Matrices with Ordered Margins: A Sharp Normal Form and Complexity Bounds",
+      "topic": "Discrete mathematics and complexity",
+      "type": "Research note",
+      "date_published": "2026-12-21",
+      "edition_status": "current",
+      "review_status": "Unreviewed research note",
+      "verification_status": null,
+      "novelty_status": null,
+      "author": null,
+      "publisher": "APORILUME",
+      "language": "en",
+      "description": "Ordered row and column sums can force a crossing without fixing a path. We give a polynomial test through three zeros per column. At four the normal form fails, but complexity remains unresolved.",
+      "abstract": "Given the exact ordered row and column sums of a binary rectangle, we ask whether every compatible realization contains a four-neighbor path of ones from top to bottom. The answer is negative exactly when some compatible realization has an eight-neighbor zero crossing from left to right. We establish NP-completeness of the existential zero-crossing problem and coNP-completeness of the universal one-crossing problem, even for reductions producing consistent margins. If every column contains at most three zeros, a zero crossing can be replaced, in some realization of the same margins, by one selected zero per column with consecutive row indices differing by at most one. This normal form fails at four; the complexity for that bound remains unresolved here. A deficit-charged label-deletion lemma and a repair of the unique violated pair inequality give a decision algorithm using O ( h + w 4 ) arithmetic operations for height h and width w. At most two zeros per column admit a linear-time characterization that is invariant under column permutations; three suffice to destroy that invariance. A packing reduction also gives parameterized hardness in height and maximum column zero count and, under the Exponential Time Hypothesis, excludes time f ( p ) N o ( p ) for either parameter p, where N = h + w . These results concern exact margins, not probabilistic recovery or physical measurements. The normalization theorem and selected structural results are formally verified in Lean 4/mathlib; the algorithmic and complexity results are established by conventional proofs.",
+      "status_statements": [
+        "Unreviewed research note · Priority undetermined"
+      ],
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "doi": null,
+      "html_url": "https://aporilume.com/crossings-00011-v0.1.0.html",
+      "pdf_url": "https://github.com/tiqet/aporilume-research/releases/download/note-00011-v0.1.0/crossings-00011-v0.1.0.pdf",
+      "pdf_sha256": "09855c31696b18017fe26a7f0278cfdfb1731ac9e74fe383d10b8db7e19f18cd",
+      "markdown_url": "https://aporilume.com/markdown/00011/v0.1.0.md",
+      "markdown_sha256": "a8941ae4de1bc96080250cddf0476d767fc357201f40822eb0234c5cfefedb30",
+      "source_url": "https://github.com/tiqet/aporilume-research/blob/95e0bee7f5382041b910e2fbb899aafa4003cbac/notes/crossings-00011/note.md",
+      "release_url": "https://github.com/tiqet/aporilume-research/releases/tag/note-00011-v0.1.0",
+      "zip_url": "https://github.com/tiqet/aporilume-research/releases/download/note-00011-v0.1.0/aporilume-00011-v0.1.0.zip",
+      "diagnostics_url": "https://github.com/tiqet/aporilume-research/tree/95e0bee7f5382041b910e2fbb899aafa4003cbac/notes/crossings-00011"
+    }
+  ]
+}

@@ -2,6 +2,17 @@
   "schema_version": "1.0.0",
   "topics": [
     {
+      "topic": "Discrete mathematics and complexity",
+      "notes": [
+        {
+          "id": "00011",
+          "title": "Forced Crossings in Binary Matrices with Ordered Margins: A Sharp Normal Form and Complexity Bounds",
+          "metadata_url": "https://aporilume.com/api/v1/notes/00011.json",
+          "html_url": "https://aporilume.com/crossings-00011-v0.1.0.html"
+        }
+      ]
+    },
+    {
       "topic": "Statistical estimation",
       "notes": [
         {
