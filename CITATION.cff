@@ -116,3 +116,12 @@ references:
     year: 2026
     notes: "Unreviewed research note"
     url: "https://github.com/tiqet/aporilume-research/releases/tag/note-00013-v0.1.0"
+  - type: report
+    authors:
+      - name: APORILUME
+    title: "How fast must winning scores fall in sequential PAV?"
+    version: "v0.1.1"
+    number: "00013"
+    year: 2026
+    notes: "Unreviewed research note"
+    url: "https://github.com/tiqet/aporilume-research/releases/tag/note-00013-v0.1.1"

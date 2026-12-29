@@ -194,10 +194,10 @@ const input=Object.fromEntries(paths.filter(p=>p.startsWith('docs/')&&p.split('/
 const digests=Object.fromEntries(paths.filter(p=>(p.startsWith('notes/')&&p.split('/').length===3&&p.endsWith('/note.md'))||(p.startsWith('docs/')&&p.split('/').length===2&&p.endsWith('.pdf'))).map(p=>[p,hash(fs.readFileSync(p))]));
 const file='editions.json';
 if(!tracked.includes(file)||!tracked.includes('tools/status.mjs')||!fs.lstatSync(file).isFile())throw Error('Missing tracked registry or module');
-const status=registry(fs.readFileSync(file),'288c30cf3d6e1b40e99f34ee9bfe06c8e49ac499e8c08015dd7e50a39e0164e3');
+const status=registry(fs.readFileSync(file),'5fe176fc545523569cd2b124aacfe1f319917927b680583d27a30b0141beaa8f');
 const prior='editions.previous.json';
 if(!tracked.includes(prior)||!fs.lstatSync(prior).isFile())throw Error('Missing tracked registry baseline');
-const previous=registry(fs.readFileSync(prior),'2d52cbfa179d5de28ace571e46eefd415159acca0d3eb77a1fb788aacbfdaad3');
+const previous=registry(fs.readFileSync(prior),'288c30cf3d6e1b40e99f34ee9bfe06c8e49ac499e8c08015dd7e50a39e0164e3');
 for(const p of paths.filter(p=>/^docs\/[^/]+\.html$/.test(p)||p.startsWith('notes/')||p.endsWith('.pdf'))){
   if(!tracked.includes(p))throw Error('Untracked edition input: '+p);
   if(p.endsWith('.html'))digests[p]=hash(fs.readFileSync(p));
@@ -399,6 +399,30 @@ const frozenFiles={
   "notes/semilinear-00005/note.md": "278059b8090cb6f7831cfdae1518ab0394643bb0972c2fc36ecb2a9b7f04617a",
   "notes/semilinear-00005/results.txt": "b0bffeb498e7bae77727ad4b6e225c88695e7ed3d9de7396f8f5cfb309f46614",
   "notes/semilinear-00005/test_semilinear_gap.py": "28044e9863fd96fcb7e886c6c2af093b29f21a7255bb6437be8600a887ebe1ff",
+  "notes/seqpav-00013/CITATION.cff": "875093a6454d01f504c06c7f49fd9f2c39aae7d90872fcfd0b321372e78573d5",
+  "notes/seqpav-00013/FONT_INPUTS.txt": "c16929f776645a819518d1184a6f007a1fd79c867df5f5f50ba4e5265fed7e55",
+  "notes/seqpav-00013/LICENSE.md": "d627bf0bcf861bfc32e5bd37f12a96cbad1d632a89d8c28a529fcbab179b8f33",
+  "notes/seqpav-00013/README.md": "7a2063258520208e937f37a99085c3ed895324ef118a2722adebd26850050dc9",
+  "notes/seqpav-00013/THIRD_PARTY_NOTICES.md": "30fae845ab65ac6df6b6509c4918e0c2012e4e829e5797e5da30da4ce8746831",
+  "notes/seqpav-00013/audit50.py": "9ca6a66e99c4c4e733a9529395e72d59ca69abbeae530bde2b7e491e50be0d2d",
+  "notes/seqpav-00013/lean/Aporilume.lean": "bc76f5374152d868e06703fe043e5a95adeb5522ae764cd6af8b05281bfab4c6",
+  "notes/seqpav-00013/lean/Aporilume/SeqPAV.lean": "61d0e0f42880443fac2691f29ed5552dc8343fd885e7e2614570f5f8a05f1966",
+  "notes/seqpav-00013/lean/Aporilume/SeqPAV/Bound.lean": "5befc3dae3ce8b0499a5169d927768ffc2a64ae1a842a9d38ca3646535dfe633",
+  "notes/seqpav-00013/lean/Aporilume/SeqPAV/Core.lean": "c01db7f6b15770b2c7bb9d7f6741748702dab59ee53aaab9f23c653560bed9d2",
+  "notes/seqpav-00013/lean/Bridge.lean": "eaf52a69aaba68028cb34de08207a5d8f458a804c1235e41be26c114723576a0",
+  "notes/seqpav-00013/lean/Consumer.lean": "99067536462ebc5ac1eef576d1ae9b87e4e815e47b63b702f0ec1a108753a7d0",
+  "notes/seqpav-00013/lean/Examples.lean": "14ff8473db3c72eea85c3870a68a1b06260c62d04777f24457c99f8a9ebf87f6",
+  "notes/seqpav-00013/lean/Expected.lean": "9cb24a00d85b394025a0b82d7fbb5e83000cc94af5a6203a50bca0ac690787c2",
+  "notes/seqpav-00013/lean/comparison.txt": "25ff42d11401f67561c45cc3fd431967d50987261443ca0567cf342de6dca012",
+  "notes/seqpav-00013/lean/consumer.txt": "ff719d4316fd5ec3908a7f5dd6ab366d084fe9b0a540a60cba4eed4888d951f2",
+  "notes/seqpav-00013/lean/lake-manifest.json": "3fcd901d4105f9b9bf06e328623a232f142768404bc1530dc884b93dda1ce30e",
+  "notes/seqpav-00013/lean/lakefile.toml": "2333b978905a05749f7a1fd6bcc04b7e159610e726fe1cf257ed382463aa1e11",
+  "notes/seqpav-00013/lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+  "notes/seqpav-00013/note.md": "1c904b98d4112011ad54331307ebe59cce18927488d7b9127077b542dbe29eea",
+  "notes/seqpav-00013/notices/fonts-freefont-ttf.txt": "18834b9bd37876d71e37a5aa9b2e2a003bd66c52e1e3cfbbf7456a6d9b2b7a44",
+  "notes/seqpav-00013/notices/fonts-lato.txt": "1e6ccc54aa0b0aa4188cda121174f17cf1c28bac9734749bbe1128bb6dd89a97",
+  "notes/seqpav-00013/notices/fonts-liberation.txt": "f32df582a2aab128c07b2f7e36e7b928dc5f6bd82657b905c04f91459f9e5cf9",
+  "notes/seqpav-00013/results.txt": "a16be09b8193c8cb33ce839984b9ea834213fb1d9adb5bb3bf15d8f1b90502cf",
   "notes/weak-contrast-00008/CITATION.cff": "63a55826aa798c514b6600335311d3102b242fabb4706693123d87aa748fc0bb",
   "notes/weak-contrast-00008/LICENSE.md": "8a7210541034f91635177e21cd2870729c88f33e2716bc5eed43ab72f3132017",
   "notes/weak-contrast-00008/README.md": "7f05e75c69dcbafce408758a7b13b5a9c691cc181095a8beac3ca8179bc2e84c",
