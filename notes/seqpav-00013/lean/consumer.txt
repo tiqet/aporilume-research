@@ -1,0 +1,116 @@
+Aporilume.SeqPAV.Election.{u_3, u_4} (I : Type u_3) (C : Type u_4) : Type (max u_3 u_4)
+Aporilume.SeqPAV.mass.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] (E : Election I C) : ℝ
+Aporilume.SeqPAV.hits.{u_1, u_2} {I : Type u_1} {C : Type u_2} [DecidableEq C] (E : Election I C) (c : ℕ → C) (i : I)
+  (j b : ℕ) : ℕ
+Aporilume.SeqPAV.denom.{u_1, u_2} {I : Type u_1} {C : Type u_2} [DecidableEq C] (E : Election I C) (c : ℕ → C) (i : I)
+  (t : ℕ) : ℕ
+Aporilume.SeqPAV.score.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C] (E : Election I C)
+  (c : ℕ → C) (t : ℕ) (x : C) : ℝ
+Aporilume.SeqPAV.gain.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C] (E : Election I C)
+  (c : ℕ → C) (t : ℕ) : ℝ
+Aporilume.SeqPAV.Available.{u_2} {C : Type u_2} (c : ℕ → C) (t : ℕ) (x : C) : Prop
+Aporilume.SeqPAV.Legal.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C] (E : Election I C)
+  (c : ℕ → C) (h : ℕ) : Prop
+Aporilume.SeqPAV.denom_pos.{u_1, u_2} {I : Type u_1} {C : Type u_2} [DecidableEq C] (E : Election I C) (c : ℕ → C)
+  (i : I) (t : ℕ) : 0 < ↑(denom E c i t)
+Aporilume.SeqPAV.denom_add.{u_1, u_2} {I : Type u_1} {C : Type u_2} [DecidableEq C] (E : Election I C) (c : ℕ → C)
+  (i : I) (j b : ℕ) : denom E c i (j + b) = denom E c i j + hits E c i j b
+Aporilume.SeqPAV.score_antitone.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C] (E : Election I C)
+  (c : ℕ → C) (x : C) : Antitone fun t => score E c t x
+Aporilume.SeqPAV.gain_nonneg.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C] (E : Election I C)
+  (c : ℕ → C) (t : ℕ) : 0 ≤ gain E c t
+Aporilume.SeqPAV.gain_le_mass.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C] (E : Election I C)
+  (c : ℕ → C) (t : ℕ) : gain E c t ≤ mass E
+Aporilume.SeqPAV.Legal.prefix.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C] {E : Election I C}
+  {c : ℕ → C} {h : ℕ} (run : Legal E c h) {k : ℕ} (hk : 0 < k) (le : k ≤ h) : Legal E c k
+Aporilume.SeqPAV.Legal.entry.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C] {E : Election I C}
+  {c : ℕ → C} {h : ℕ} (run : Legal E c h) {j t : ℕ} (jt : j ≤ t) (th : t < h) : score E c j (c t) ≤ gain E c j
+Aporilume.SeqPAV.Legal.decreasing.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C]
+  {E : Election I C} {c : ℕ → C} {h : ℕ} (run : Legal E c h) {j t : ℕ} (jt : j ≤ t) (th : t < h) :
+  gain E c t ≤ gain E c j
+Aporilume.SeqPAV.harmonic (a r : ℕ) : ℝ
+Aporilume.SeqPAV.entry_identity.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C] (E : Election I C)
+  (c : ℕ → C) (j b : ℕ) :
+  ∑ d ∈ range b, score E c j (c (j + d)) = ∑ i, E.weight i * ↑(hits E c i j b) / ↑(denom E c i j)
+Aporilume.SeqPAV.gain_identity.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C] (E : Election I C)
+  (c : ℕ → C) (j b : ℕ) : ∑ d ∈ range b, gain E c (j + d) = ∑ i, E.weight i * harmonic (denom E c i j) (hits E c i j b)
+Aporilume.SeqPAV.Legal.entry_sum.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C] {E : Election I C}
+  {c : ℕ → C} {h : ℕ} (run : Legal E c h) {j b : ℕ} (end_le : j + b ≤ h) :
+  ∑ i, E.weight i * ↑(hits E c i j b) / ↑(denom E c i j) ≤ ↑b * gain E c j
+Aporilume.SeqPAV.harmonic_bound (a r : ℕ) (ha : 0 < a) : harmonic a r ≤ 13 / 12 + ↑r / (4 * ↑a)
+Aporilume.SeqPAV.Legal.suffix.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C] {E : Election I C}
+  {c : ℕ → C} {h : ℕ} (run : Legal E c h) {j b : ℕ} (end_eq : j + b = h) :
+  ↑b * gain E c (h - 1) ≤ 13 / 12 * mass E + ↑b * gain E c j / 4
+Aporilume.SeqPAV.uniform.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C] {E : Election I C}
+  {c : ℕ → C} {h : ℕ} (run : Legal E c h) : ↑h * gain E c (h - 1) ≤ 13 / 3 * mass E
+Aporilume.SeqPAV.earlier {h : ℕ} (A : Finset (Fin h)) (t : Fin h) : ℕ
+Aporilume.SeqPAV.lpScore {h : ℕ} (x : Finset (Fin h) → ℝ) (t y : Fin h) : ℝ
+Aporilume.SeqPAV.Feasible {h : ℕ} (x : Finset (Fin h) → ℝ) : Prop
+Aporilume.SeqPAV.labels {h : ℕ} (hh : 0 < h) (t : ℕ) : Fin h
+Aporilume.SeqPAV.label_eq {h : ℕ} (hh : 0 < h) (t : Fin h) : labels hh ↑t = t
+Aporilume.SeqPAV.Feasible.election {h : ℕ} {x : Finset (Fin h) → ℝ} (f : Feasible x) : Election (Finset (Fin h)) (Fin h)
+Aporilume.SeqPAV.Feasible.mass_eq {h : ℕ} {x : Finset (Fin h) → ℝ} (f : Feasible x) : mass f.election = ∑ A, x A
+Aporilume.SeqPAV.Feasible.hits_eq {h : ℕ} {x : Finset (Fin h) → ℝ} (f : Feasible x) (hh : 0 < h) (t : Fin h)
+  (A : Finset (Fin h)) : hits f.election (labels hh) A 0 ↑t = earlier A t
+Aporilume.SeqPAV.Feasible.score_eq {h : ℕ} {x : Finset (Fin h) → ℝ} (f : Feasible x) (hh : 0 < h) (t y : Fin h) :
+  score f.election (labels hh) (↑t) y = lpScore x t y
+Aporilume.SeqPAV.Feasible.gain_ge {h : ℕ} {x : Finset (Fin h) → ℝ} (f : Feasible x) (hh : 0 < h) (t : ℕ) (ht : t < h) :
+  1 ≤ gain f.election (labels hh) t
+Aporilume.SeqPAV.labels_available {h : ℕ} (hh : 0 < h) (t y : Fin h) : Available (labels hh) (↑t) y ↔ t ≤ y
+Aporilume.SeqPAV.Feasible.legal {h : ℕ} {x : Finset (Fin h) → ℝ} (f : Feasible x) (hh : 0 < h) :
+  Legal f.election (labels hh) h
+Aporilume.SeqPAV.threshold_bound {h : ℕ} {x : Finset (Fin h) → ℝ} (hh : 0 < h) (f : Feasible x) : 3 * ↑h ≤ 13 * ∑ A, x A
+Aporilume.SeqPAV.masses (h : ℕ) : Set ℝ
+Aporilume.SeqPAV.alpha (h : ℕ) : ℝ
+Aporilume.SeqPAV.unanimous (h : ℕ) (A : Finset (Fin h)) : ℝ
+Aporilume.SeqPAV.unanimous_score {h : ℕ} (t y : Fin h) : lpScore (unanimous h) t y = ↑h / (1 + ↑↑t)
+Aporilume.SeqPAV.unanimous_feasible {h : ℕ} (hh : 0 < h) : Feasible (unanimous h)
+Aporilume.SeqPAV.masses_nonempty {h : ℕ} (hh : 0 < h) : (masses h).Nonempty
+Aporilume.SeqPAV.masses_bddBelow (h : ℕ) : BddBelow (masses h)
+Aporilume.SeqPAV.alpha_ratio {h : ℕ} (hh : 0 < h) : 3 / 13 ≤ alpha h / ↑h
+Aporilume.SeqPAV.not_tendsto_zero : ¬Tendsto (fun h => alpha h / ↑h) atTop (𝓝 0)
+'Aporilume.SeqPAV.Election' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.denom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Available' does not depend on any axioms
+'Aporilume.SeqPAV.Legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.denom_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.denom_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.score_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.gain_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.gain_le_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Legal.prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Legal.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Legal.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.entry_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.gain_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Legal.entry_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.harmonic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Legal.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.lpScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.labels' does not depend on any axioms
+'Aporilume.SeqPAV.label_eq' depends on axioms: [propext]
+'Aporilume.SeqPAV.Feasible.election' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Feasible.mass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Feasible.hits_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Feasible.score_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Feasible.gain_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.labels_available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Feasible.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.threshold_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.unanimous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.unanimous_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.unanimous_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.masses_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.masses_bddBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.alpha_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.not_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
