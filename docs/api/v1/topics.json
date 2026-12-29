@@ -2,6 +2,17 @@
   "schema_version": "1.0.0",
   "topics": [
     {
+      "topic": "Computational social choice",
+      "notes": [
+        {
+          "id": "00013",
+          "title": "How fast must winning scores fall in sequential PAV?",
+          "metadata_url": "https://aporilume.com/api/v1/notes/00013.json",
+          "html_url": "https://aporilume.com/seqpav-00013-v0.1.0.html"
+        }
+      ]
+    },
+    {
       "topic": "Discrete mathematics and complexity",
       "notes": [
         {

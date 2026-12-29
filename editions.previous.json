@@ -2,7 +2,7 @@
   {
     "id": "00001",
     "version": "v0.1.0",
-    "status": "current",
+    "status": "withdrawn",
     "alias": "amg-001.html",
     "reader": "amg-001-v0.1.0.html",
     "pdfBytes": 189135,
@@ -119,7 +119,7 @@
   {
     "id": "00009",
     "version": "v0.1.0",
-    "status": "current",
+    "status": "superseded",
     "alias": "equalizers-00009.html",
     "reader": "equalizers-00009-v0.1.0.html",
     "pdfBytes": 478728,
@@ -128,5 +128,31 @@
     "source": "70bd911d0530c286d634f4a52aed0cc77e11b8ed13e8429a5d80a91bac8d61c6",
     "pdf": "bb3821830583fa5e5b9237fdbc9fcee8bd8bbcf3b3ddab58dc4512f48393c028",
     "zip": "7b720b439cad3338dcb1af53473ab323f404783b6617ad920dc8f8fbd740e1ce"
+  },
+  {
+    "id": "00009",
+    "version": "v0.2.0",
+    "status": "current",
+    "alias": "equalizers-00009.html",
+    "reader": "equalizers-00009-v0.2.0.html",
+    "pdfBytes": 1066728,
+    "zipBytes": 441285,
+    "html": "83d67c73651ca88f3eaf7b4fd40631ab67272c7659e5c3ccce2741310d4a436c",
+    "source": "ea1df0b42aecd202ecc5b0fb68638f32c9d48ad934493f8413991b4aae6b362c",
+    "pdf": "f532194ca2beff687d01b41a46e4b82f021c66352e68036f4fa79770683ca347",
+    "zip": "3b01aacdfad921fad0e6f515979a6214e3339e8fbd724921484ed35801cf6714"
+  },
+  {
+    "id": "00011",
+    "version": "v0.1.0",
+    "status": "current",
+    "alias": "crossings-00011.html",
+    "reader": "crossings-00011-v0.1.0.html",
+    "pdfBytes": 966225,
+    "zipBytes": 468550,
+    "html": "8a9c076bff30468e15592139b21d140e718190bfa150d85ccb8818edbd3d12d5",
+    "source": "a8941ae4de1bc96080250cddf0476d767fc357201f40822eb0234c5cfefedb30",
+    "pdf": "09855c31696b18017fe26a7f0278cfdfb1731ac9e74fe383d10b8db7e19f18cd",
+    "zip": "9a5f244925bdc712055665919121c0c8437724481ad7d4e97185ce2b9f1e327b"
   }
 ]
