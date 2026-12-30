@@ -1,0 +1,7 @@
+Aporilume.SeqPAV.uniform_two.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C] {E : Election I C}
+  {c : ℕ → C} {h : ℕ} (run : Legal E c h) : ↑h * gain E c (h - 1) ≤ 2 * mass E
+Aporilume.SeqPAV.threshold_two {h : ℕ} {x : Finset (Fin h) → ℝ} (hh : 0 < h) (f : Feasible x) : ↑h ≤ 2 * ∑ A, x A
+Aporilume.SeqPAV.alpha_half {h : ℕ} (hh : 0 < h) : 1 / 2 ≤ alpha h / ↑h
+'Aporilume.SeqPAV.uniform_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.threshold_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.alpha_half' depends on axioms: [propext, Classical.choice, Quot.sound]
