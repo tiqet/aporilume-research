@@ -2,13 +2,13 @@
 
 Research notes use permanent five-digit identifiers. Identifiers are never reused; corrected, superseded or withdrawn notes retain their identity and history.
 
-## Research Note 00013 · v0.1.1 · December 2026
+## Research Note 00013 · v0.2.0 · December 2026
 
-[How fast must winning scores fall in sequential PAV?](notes/seqpav-00013-v0.1.1/note.md)
+[How fast must winning scores fall in sequential PAV?](notes/seqpav-00013-v0.2.0/note.md)
 
-[Read online](https://aporilume.com/seqpav-00013-v0.1.1.html) · [Download PDF](https://github.com/tiqet/aporilume-research/releases/download/note-00013-v0.1.1/seqpav-00013-v0.1.1.pdf) · [Download ZIP](https://github.com/tiqet/aporilume-research/releases/download/note-00013-v0.1.1/aporilume-00013-v0.1.1.zip) · [Reproduce](notes/seqpav-00013-v0.1.1/README.md)
+[Read online](https://aporilume.com/seqpav-00013-v0.2.0.html) · [Download PDF](https://github.com/tiqet/aporilume-research/releases/download/note-00013-v0.2.0/seqpav-00013-v0.2.0.pdf) · [Download ZIP](https://github.com/tiqet/aporilume-research/releases/download/note-00013-v0.2.0/aporilume-00013-v0.2.0.zip) · [Reproduce](notes/seqpav-00013-v0.2.0/README.md)
 
-**Unreviewed research note.** Skowron’s suffix comparison and finite bounds leave the all-size question open. A ballot estimate gives h times the last winning score at most 13/3 of total voter weight for every prefix length h and tie order, excluding the zero limit proposed in Janson’s Problem 7.16. The constant may be loose. An earlier, stronger coverage assertion remains unverified. Lean checks the static estimate and direct limit consequence, not the paper proof, applications or finite certificates. Priority unverified. No practical improvement demonstrated.
+**Unreviewed research note.** Combining Skowron’s suffix comparisons lowers the all-size factor from 13/3 to 2 for arbitrary weights and ties. An exact 150-candidate example forces at least 1612858955/1176125832. The optimum is unknown. The finite comparison through 277 is conditional beyond 70. Lean checks the non-strict weighted bound and threshold consequences, not the example or strict improvement. Priority unverified. No practical improvement demonstrated.
 
 ## Research Note 00011 · v0.1.0 · December 2026
 

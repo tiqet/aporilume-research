@@ -1,12 +1,12 @@
 {
   "schema_version": "1.2.0",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "note_count": 3,
-  "edition_count": 13,
+  "edition_count": 14,
   "historical_note_count": 7,
-  "active_edition_count": 4,
+  "active_edition_count": 5,
   "permanent_id_count": 11,
-  "archived_edition_count": 14,
+  "archived_edition_count": 15,
   "withdrawn_edition_count": 1,
   "notes": [
     {
@@ -44,13 +44,13 @@
       "title": "How fast must winning scores fall in sequential PAV?",
       "topic": "Computational social choice",
       "type": "Research note",
-      "current_version": "v0.1.1",
-      "date_published": "2026-12-29",
+      "current_version": "v0.2.0",
+      "date_published": "2026-12-30",
       "review_status": "Unreviewed research note",
       "author": null,
       "publisher": "APORILUME",
-      "edition_count": 2,
-      "html_url": "https://aporilume.com/seqpav-00013-v0.1.1.html",
+      "edition_count": 3,
+      "html_url": "https://aporilume.com/seqpav-00013-v0.2.0.html",
       "metadata_url": "https://aporilume.com/api/v1/notes/00013.json",
       "visibility": "active"
     }

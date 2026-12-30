@@ -239,7 +239,7 @@ test('curated discovery keeps all editions but promotes only active candidates',
   const promoted=['00005','00011','00013'];
   assert.deepEqual(index.notes.map(n=>n.id),promoted);
   assert.deepEqual([index.note_count,index.historical_note_count,index.withdrawn_edition_count,
-    index.permanent_id_count,index.archived_edition_count,index.edition_count],[3,7,1,11,14,13]);
+    index.permanent_id_count,index.archived_edition_count,index.edition_count],[3,7,1,11,15,14]);
   const active=read('feed.xml')+read('sitemap.xml')+read('api/v1/topics.json')+read('api/v1/notes.json');
   for(const id of ['00002','00003','00004','00005','00006','00007','00008','00009','00011','00013']){
     const r=JSON.parse(read(`api/v1/notes/${id}.json`));

@@ -123,7 +123,7 @@ export function build(inputs, paths, digests, hash, status=null, previous=null) 
     permanent_id_count:ids.length,archived_edition_count:editions.length,withdrawn_edition_count:editions.length-nonwithdrawn.length};
   files["docs/api/v1/notes.json"]=json({...counts,notes});
   files["docs/api/v1/topics.json"]=json({schema_version:SCHEMA,topics:[...topics.keys()].sort().map(topic=>({topic,notes:topics.get(topic)}))});
-  const page=(name,title,body)=>`<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} — APORILUME</title><link rel="canonical" href="${HOME}${name}"><meta name="description" content="${esc(title)}. APORILUME open research archive."><link rel="stylesheet" href="header.css"><link rel="stylesheet" href="reader.css"><style>body{max-width:65rem;margin:auto;padding:0 6%;font:1.15rem/1.65 Georgia,serif;color:#172d32;background:#fcfbf7}a{color:#006051}main{padding:1rem 0 2rem}code{overflow-wrap:anywhere}footer{border-top:1px solid;padding:1rem 0}</style></head>\n<body><header><a href="/"><strong>APORILUME</strong></a> · Open Research Intelligence</header><main><h1>${esc(title)}</h1>${body}</main><footer><a href="/">Research notes</a> · <a href="/about.html">About</a> · <a href="/api.html">Machine-readable resources</a></footer></body></html>\n`;
+  const page=(name,title,body)=>`<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">\n<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} — APORILUME</title><link rel="canonical" href="${HOME}${name}"><meta name="description" content="${esc(title)}. APORILUME open research archive."><link rel="stylesheet" href="header.css"><link rel="stylesheet" href="reader.css"><style>body{max-width:65rem;margin:auto;padding:0 6%;font:1.15rem/1.65 Georgia,serif;color:#172d32;background:#fcfbf7}a{color:#006051}main{padding:1rem 0 2rem}code{overflow-wrap:anywhere}footer{border-top:1px solid;padding:1rem 0}</style></head>\n<body><header><a href="/"><strong>APORILUME</strong></a> · Open Research Intelligence</header><main><h1>${esc(title)}</h1>${body}</main><footer><a href="/">Research notes</a> · <a href="/about.html">About</a> · <a href="/api.html">Machine-readable resources</a></footer></body></html>\n`;
   files["docs/about.html"]=page("about.html","About APORILUME",`<p>APORILUME is an experimental open research initiative exploring collaboration between human and machine intelligence. The archive presents AI-led research notes, candidate mathematical results, proofs, limitations and reproducible diagnostics for independent scrutiny.</p><h2>Research integrity and authorship</h2><p>APORILUME is the issuing research project. AI involvement is disclosed; organizational attribution does not imply human authorship or independent peer review. Consult the exact edition for claims, assumptions, evidence and review status. Unreviewed results must not be treated as independently established. Corrections and historical editions remain identifiable.</p><h2>Reuse and verification</h2><p>Eligible research prose and original diagnostic results are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; eligible original code is MIT-licensed. See the <a href="${GH}/blob/main/LICENSE.md">scope of licenses</a>. Cite the precise version and verify the evidence. Third-party rights are not granted.</p><h2>Scientific feedback</h2><p>Independent researchers are invited to identify errors, related work and improvements. Send <a href="mailto:research@aporilume.com">private feedback</a> or use the edition-specific public feedback links. GitHub issues are public. Contributors are acknowledged only with consent.</p><p><a href="/api.html">Machine-readable resources</a> · <a href="${GH}">Public archive</a></p>`);
   files["docs/api.html"]=page("api.html","Machine-readable resources",`<p>Public read-only static resources. No account, API key or JavaScript is required. Schema 1.2.0 for the manifest, notes index and nonwithdrawn notes; withdrawn record 1.1.0, topics 1.0.0. Cite the exact edition.</p>
 <ul><li><a href="/llms.txt">llms.txt</a> — discovery guide</li><li><a href="/api/v1/manifest.json">Manifest</a> — schema, counts and SHA-256 digests (excludes itself)</li><li><a href="/api/v1/notes.json">Notes index</a> — one record per active note</li><li><code>/api/v1/notes/{id}.json</code> — edition history, artifact links and status; <a href="/api/v1/notes/${notes[0]?.id??ids[0]}.json">example</a></li><li><a href="/api/v1/topics.json">Topics</a> — active discipline index</li><li><code>/markdown/{id}/{version}.md</code> — verbatim public manuscript</li><li><a href="/feed.xml">Atom feed</a> — up to 50 latest editions of active notes, using UTC midnight for date-only publication metadata</li><li><a href="/sitemap.xml">Sitemap</a> — canonical discovery URLs</li></ul>
@@ -194,10 +194,10 @@ const input=Object.fromEntries(paths.filter(p=>p.startsWith('docs/')&&p.split('/
 const digests=Object.fromEntries(paths.filter(p=>(p.startsWith('notes/')&&p.split('/').length===3&&p.endsWith('/note.md'))||(p.startsWith('docs/')&&p.split('/').length===2&&p.endsWith('.pdf'))).map(p=>[p,hash(fs.readFileSync(p))]));
 const file='editions.json';
 if(!tracked.includes(file)||!tracked.includes('tools/status.mjs')||!fs.lstatSync(file).isFile())throw Error('Missing tracked registry or module');
-const status=registry(fs.readFileSync(file),'5fe176fc545523569cd2b124aacfe1f319917927b680583d27a30b0141beaa8f');
+const status=registry(fs.readFileSync(file),'267046480d8c6bf0783ad27dd2c2381f04fbcfc697af8aec9f4078bff8b42f1a');
 const prior='editions.previous.json';
 if(!tracked.includes(prior)||!fs.lstatSync(prior).isFile())throw Error('Missing tracked registry baseline');
-const previous=registry(fs.readFileSync(prior),'288c30cf3d6e1b40e99f34ee9bfe06c8e49ac499e8c08015dd7e50a39e0164e3');
+const previous=registry(fs.readFileSync(prior),'5fe176fc545523569cd2b124aacfe1f319917927b680583d27a30b0141beaa8f');
 for(const p of paths.filter(p=>/^docs\/[^/]+\.html$/.test(p)||p.startsWith('notes/')||p.endsWith('.pdf'))){
   if(!tracked.includes(p))throw Error('Untracked edition input: '+p);
   if(p.endsWith('.html'))digests[p]=hash(fs.readFileSync(p));
@@ -399,6 +399,30 @@ const frozenFiles={
   "notes/semilinear-00005/note.md": "278059b8090cb6f7831cfdae1518ab0394643bb0972c2fc36ecb2a9b7f04617a",
   "notes/semilinear-00005/results.txt": "b0bffeb498e7bae77727ad4b6e225c88695e7ed3d9de7396f8f5cfb309f46614",
   "notes/semilinear-00005/test_semilinear_gap.py": "28044e9863fd96fcb7e886c6c2af093b29f21a7255bb6437be8600a887ebe1ff",
+  "notes/seqpav-00013-v0.1.1/CITATION.cff": "4eb03e152518f0a2e432e6cae5dde34114c3389af532d93089db4933fe22f32c",
+  "notes/seqpav-00013-v0.1.1/FONT_INPUTS.txt": "90319d1fa1dadc9eb084acf1626282fe6256b19abd39ac918b3e6277a2e27ba0",
+  "notes/seqpav-00013-v0.1.1/LICENSE.md": "5ed38f4b17474cf933bf17031eb5ac8c438feaa22223769ac61b267689711538",
+  "notes/seqpav-00013-v0.1.1/README.md": "963258f08cd51c57e9c51e142775e2932e4f5213cddb5c13b5cdfb34d79ee4e3",
+  "notes/seqpav-00013-v0.1.1/THIRD_PARTY_NOTICES.md": "31bee166a40c844c8167c63e9ca80ab1eeadb5dcf47e859534ac248f36852df8",
+  "notes/seqpav-00013-v0.1.1/audit50.py": "9ca6a66e99c4c4e733a9529395e72d59ca69abbeae530bde2b7e491e50be0d2d",
+  "notes/seqpav-00013-v0.1.1/lean/Aporilume.lean": "bc76f5374152d868e06703fe043e5a95adeb5522ae764cd6af8b05281bfab4c6",
+  "notes/seqpav-00013-v0.1.1/lean/Aporilume/SeqPAV.lean": "61d0e0f42880443fac2691f29ed5552dc8343fd885e7e2614570f5f8a05f1966",
+  "notes/seqpav-00013-v0.1.1/lean/Aporilume/SeqPAV/Bound.lean": "5befc3dae3ce8b0499a5169d927768ffc2a64ae1a842a9d38ca3646535dfe633",
+  "notes/seqpav-00013-v0.1.1/lean/Aporilume/SeqPAV/Core.lean": "c01db7f6b15770b2c7bb9d7f6741748702dab59ee53aaab9f23c653560bed9d2",
+  "notes/seqpav-00013-v0.1.1/lean/Bridge.lean": "eaf52a69aaba68028cb34de08207a5d8f458a804c1235e41be26c114723576a0",
+  "notes/seqpav-00013-v0.1.1/lean/Consumer.lean": "99067536462ebc5ac1eef576d1ae9b87e4e815e47b63b702f0ec1a108753a7d0",
+  "notes/seqpav-00013-v0.1.1/lean/Examples.lean": "14ff8473db3c72eea85c3870a68a1b06260c62d04777f24457c99f8a9ebf87f6",
+  "notes/seqpav-00013-v0.1.1/lean/Expected.lean": "9cb24a00d85b394025a0b82d7fbb5e83000cc94af5a6203a50bca0ac690787c2",
+  "notes/seqpav-00013-v0.1.1/lean/comparison.txt": "25ff42d11401f67561c45cc3fd431967d50987261443ca0567cf342de6dca012",
+  "notes/seqpav-00013-v0.1.1/lean/consumer.txt": "ff719d4316fd5ec3908a7f5dd6ab366d084fe9b0a540a60cba4eed4888d951f2",
+  "notes/seqpav-00013-v0.1.1/lean/lake-manifest.json": "3fcd901d4105f9b9bf06e328623a232f142768404bc1530dc884b93dda1ce30e",
+  "notes/seqpav-00013-v0.1.1/lean/lakefile.toml": "2333b978905a05749f7a1fd6bcc04b7e159610e726fe1cf257ed382463aa1e11",
+  "notes/seqpav-00013-v0.1.1/lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+  "notes/seqpav-00013-v0.1.1/note.md": "533877d0f8efc3750a08c2cfb1d1e09130740410fa0ab70f76e71d4fecfb9d9e",
+  "notes/seqpav-00013-v0.1.1/notices/fonts-freefont-ttf.txt": "18834b9bd37876d71e37a5aa9b2e2a003bd66c52e1e3cfbbf7456a6d9b2b7a44",
+  "notes/seqpav-00013-v0.1.1/notices/fonts-lato.txt": "1e6ccc54aa0b0aa4188cda121174f17cf1c28bac9734749bbe1128bb6dd89a97",
+  "notes/seqpav-00013-v0.1.1/notices/fonts-liberation.txt": "f32df582a2aab128c07b2f7e36e7b928dc5f6bd82657b905c04f91459f9e5cf9",
+  "notes/seqpav-00013-v0.1.1/results.txt": "a16be09b8193c8cb33ce839984b9ea834213fb1d9adb5bb3bf15d8f1b90502cf",
   "notes/seqpav-00013/CITATION.cff": "875093a6454d01f504c06c7f49fd9f2c39aae7d90872fcfd0b321372e78573d5",
   "notes/seqpav-00013/FONT_INPUTS.txt": "c16929f776645a819518d1184a6f007a1fd79c867df5f5f50ba4e5265fed7e55",
   "notes/seqpav-00013/LICENSE.md": "d627bf0bcf861bfc32e5bd37f12a96cbad1d632a89d8c28a529fcbab179b8f33",

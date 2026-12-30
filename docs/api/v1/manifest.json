@@ -1,12 +1,12 @@
 {
   "schema_version": "1.2.0",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "note_count": 3,
-  "edition_count": 13,
+  "edition_count": 14,
   "historical_note_count": 7,
-  "active_edition_count": 4,
+  "active_edition_count": 5,
   "permanent_id_count": 11,
-  "archived_edition_count": 14,
+  "archived_edition_count": 15,
   "withdrawn_edition_count": 1,
   "topic_count": 3,
   "base_url": "https://aporilume.com/",
@@ -14,15 +14,15 @@
   "files": [
     {
       "url": "https://aporilume.com/about.html",
-      "sha256": "563c88730fce7ad06cc55d6b2e6ab549f3e65e1b999e8a4318d591c365e09821"
+      "sha256": "2ccd708f47d915e5fde6a58716ebe9e3545f42ed2f4c4cdeb36ef83edb3c8684"
     },
     {
       "url": "https://aporilume.com/api.html",
-      "sha256": "875635b6b5cf1975d76ad4f190373abcb00015e3515d251c7080b336e8e81c67"
+      "sha256": "d35262e2923b741319922b10cb57e23e188490584b2e0cc91003cda817bfaeee"
     },
     {
       "url": "https://aporilume.com/api/v1/notes.json",
-      "sha256": "f57c7c84dcc958434364d68bbff0d1fad170aa2d5cde990c633544c8b1e7364f"
+      "sha256": "be84e214b355f925f34fd6ef07e9ddf51885f212aba719a5dfa8f695a19ee5ec"
     },
     {
       "url": "https://aporilume.com/api/v1/notes/00001.json",
@@ -66,23 +66,23 @@
     },
     {
       "url": "https://aporilume.com/api/v1/notes/00013.json",
-      "sha256": "6adbf84b8b2f68d2c39ea0e80b7e18a722feaa8c2dcae17b294a3c33db098ae4"
+      "sha256": "a420dd74b911090b2ce4f146b2f567aedd6f5a4eedf78c752eb683c4ed47a684"
     },
     {
       "url": "https://aporilume.com/api/v1/topics.json",
-      "sha256": "5c07b804fc1f06f4f601ac3118730f99dc849c592895d5f522c34eb505351e11"
+      "sha256": "773ba33f06dc6ee4fdfa661caad0b943c37e08c74cec0acbbd4e4bcc8104dda9"
     },
     {
       "url": "https://aporilume.com/editions.html",
-      "sha256": "960d187c73ae5371e2c11793c0e0229f5fcfc34c31fe25006042582dd8f26f74"
+      "sha256": "38dffd24c0911ddbbc0761208520a1cd4c446c4fd55f645370d205f045bd9975"
     },
     {
       "url": "https://aporilume.com/feed.xml",
-      "sha256": "75343d14a83e9f05670daaae72846bbe9b72ec612d77b062dee5dc73bf53d5ff"
+      "sha256": "43a13185c296b7cf00bd77b771adf6606234abb234c8d6ecd2cd36c5d6dd6972"
     },
     {
       "url": "https://aporilume.com/index.html",
-      "sha256": "747ab0c6c0347547d712eef471e084d1c48b8aaea6ef96fe523dc201f05967bd"
+      "sha256": "cc8ebd69875752faa5f005971efb460647d56b01c34acc6c51882f65e0e4783c"
     },
     {
       "url": "https://aporilume.com/llms.txt",
@@ -145,8 +145,12 @@
       "sha256": "533877d0f8efc3750a08c2cfb1d1e09130740410fa0ab70f76e71d4fecfb9d9e"
     },
     {
+      "url": "https://aporilume.com/markdown/00013/v0.2.0.md",
+      "sha256": "e83ab8a1055e2305d402f7c0fa90ae96eb48972164a8592693a95dc40f806c94"
+    },
+    {
       "url": "https://aporilume.com/sitemap.xml",
-      "sha256": "2d679dfdff7acd8ab5b3367648460b4e1ce13b3ef9ff7d8d61d540cb280452f5"
+      "sha256": "c8ae030bd15562f75747c709989417dd6ad347052807cc88afb37017bc801d69"
     }
   ]
 }

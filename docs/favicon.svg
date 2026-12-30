@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="name">
+  <title id="name">APORILUME</title>
+  <rect width="64" height="64" rx="12" fill="#073F42"/>
+  <path fill="#FFF9E9" d="M8 52 27 12H37L56 52H47L32 20 17 52Z"/>
+  <circle cx="32" cy="44" r="6" fill="#FFBE52"/>
+</svg>

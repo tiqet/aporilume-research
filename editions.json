@@ -171,7 +171,7 @@
   {
     "id": "00013",
     "version": "v0.1.1",
-    "status": "current",
+    "status": "historical",
     "alias": "seqpav-00013.html",
     "reader": "seqpav-00013-v0.1.1.html",
     "pdfBytes": 548386,
@@ -180,5 +180,18 @@
     "source": "533877d0f8efc3750a08c2cfb1d1e09130740410fa0ab70f76e71d4fecfb9d9e",
     "pdf": "6dccdcbf0441aaa1a6a28083a3d203efae10263f174637f8ad837781883b9f9b",
     "zip": "279443fb608a72e970576efd3d0a2c0656a07160cff69120c5ad32f0fbf9481c"
+  },
+  {
+    "id": "00013",
+    "version": "v0.2.0",
+    "status": "current",
+    "alias": "seqpav-00013.html",
+    "reader": "seqpav-00013-v0.2.0.html",
+    "pdfBytes": 816718,
+    "zipBytes": 352301,
+    "html": "22864af77c1f51fb278ac7e59d8b05a30b2add11604f5c59710ce3d752e62479",
+    "source": "e83ab8a1055e2305d402f7c0fa90ae96eb48972164a8592693a95dc40f806c94",
+    "pdf": "20cbd0282b1fa660928947e4654e4d8a53f18356bdee1e8bc108ab23f7afea36",
+    "zip": "8fceaca5dfbd5b3fa42ba344c6ce3d7bb7245fd0b6e08e5b3bbcceba78edaa8e"
   }
 ]
