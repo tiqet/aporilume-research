@@ -1,0 +1,187 @@
+Aporilume.SeqPAV.Cap.Variable.epsilon (r m B : ℕ) : ℝ
+'Aporilume.SeqPAV.Cap.Variable.epsilon' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.delta (r m B : ℕ) : ℝ
+'Aporilume.SeqPAV.Cap.Variable.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.larger {r m : ℕ} (hs : ↑r < H (m - 1)) : r < m
+'Aporilume.SeqPAV.Cap.Variable.larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.chooseBase {r m : ℕ} (hs : ↑r < H (m - 1)) :
+  ∃ B, 3 < B ∧ H (m - 1) / (H (m - 1) - ↑r) < ↑B - 2
+'Aporilume.SeqPAV.Cap.Variable.chooseBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.bounds {r m B : ℕ} (hr : 1 ≤ r) (hm : 2 ≤ m) (hs : ↑r < H (m - 1)) (hb : 3 < B)
+  (ht : H (m - 1) / (H (m - 1) - ↑r) < ↑B - 2) :
+  0 < Variable.epsilon r m B ∧ 0 < Variable.delta r m B ∧ Variable.delta r m B < 1
+'Aporilume.SeqPAV.Cap.Variable.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition (p : Mat) (h m B : ℕ) : Type
+'Aporilume.SeqPAV.Cap.Variable.Partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.D {h m B : ℕ} {p : Mat} (b : Variable.Partition p h m B) (i : ℕ) : ℝ
+'Aporilume.SeqPAV.Cap.Variable.Partition.D' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.InBand {h m B : ℕ} {p : Mat} (b : Variable.Partition p h m B) (i s : ℕ) : Prop
+'Aporilume.SeqPAV.Cap.Variable.Partition.InBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.theta {h m B : ℕ} {p : Mat} (b : Variable.Partition p h m B) (i : ℕ) : ℝ
+'Aporilume.SeqPAV.Cap.Variable.Partition.theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.loss {h m B : ℕ} {p : Mat} (b : Variable.Partition p h m B) (t : ℕ) : ℝ
+'Aporilume.SeqPAV.Cap.Variable.Partition.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.prefixCut {h : ℕ} {p : Mat} {δ u : ℝ} (small : ∀ s < h, p s s ≤ δ) (hd : 0 < δ)
+  (hu : 0 ≤ u) (ht : u ≤ K p h) :
+  ∃ n ≤ h, K p n ≤ u ∧ (∀ j ≤ h, K p j ≤ u → j ≤ n) ∧ u - δ ≤ K p n ∧ (u = K p h → n = h)
+'Aporilume.SeqPAV.Cap.Variable.prefixCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.makePartition {h m B : ℕ} {p : Mat} (hb : 3 < B) (hm : 2 ≤ m) (hh : 0 < h)
+  (pos : ∀ s < h, 0 < p s s) (top : ∀ s < h, p s s ≤ p 0 0) (small : p 0 0 ≤ K p h / ↑B ^ m) :
+  Nonempty (Variable.Partition p h m B)
+'Aporilume.SeqPAV.Cap.Variable.makePartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.cut_le {h m B : ℕ} {p : Mat} (b : Variable.Partition p h m B) {i j : ℕ}
+  (hij : i ≤ j) (hj : j ≤ m) : b.cut i ≤ b.cut j
+'Aporilume.SeqPAV.Cap.Variable.Partition.cut_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.band_exists {h m B : ℕ} {p : Mat} (b : Variable.Partition p h m B) {t : ℕ}
+  (ht : t < h) : ∃ i < m, b.InBand i t
+'Aporilume.SeqPAV.Cap.Variable.Partition.band_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.Dpos {h m B : ℕ} {p : Mat} (b : Variable.Partition p h m B) {i : ℕ}
+  (hi : i < m) : 0 < b.D i
+'Aporilume.SeqPAV.Cap.Variable.Partition.Dpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.delta_pos {h m B : ℕ} {p : Mat} (b : Variable.Partition p h m B) {i : ℕ}
+  (hi : i + 1 < m) : 0 ≤ 1 / b.D i - 1 / b.D (i + 1)
+'Aporilume.SeqPAV.Cap.Variable.Partition.delta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.theta_pos {h m B : ℕ} {p : Mat} (b : Variable.Partition p h m B) {i : ℕ}
+  (hi : i < m - 1) : 0 ≤ b.theta i
+'Aporilume.SeqPAV.Cap.Variable.Partition.theta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.spent {h m B : ℕ} {p : Mat} (b : Variable.Partition p h m B) (j : ℕ) : ℝ
+'Aporilume.SeqPAV.Cap.Variable.Partition.spent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.telescope {h m B : ℕ} {p : Mat} (b : Variable.Partition p h m B) {i j : ℕ}
+  (le : i ≤ j) (hj : j < m) : b.spent j - b.spent i ≤ b.D 0 / (1 + ↑i) * (1 / b.D i - 1 / b.D j)
+'Aporilume.SeqPAV.Cap.Variable.Partition.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.budget_lt {h m B : ℕ} {p : Mat} (b : Variable.Partition p h m B) (hm : 2 ≤ m) :
+  b.spent (m - 1) < 1
+'Aporilume.SeqPAV.Cap.Variable.Partition.budget_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.budget {h m B : ℕ} {p : Mat} (b : Variable.Partition p h m B) (hm : 2 ≤ m) :
+  b.spent (m - 1) ≤ 1
+'Aporilume.SeqPAV.Cap.Variable.Partition.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.loss_eq {h m B : ℕ} {p : Mat} (b : Variable.Partition p h m B) {i t : ℕ}
+  (hi : i < m) (bt : b.InBand i t) : b.loss t = b.spent (m - 1) - b.spent i
+'Aporilume.SeqPAV.Cap.Variable.Partition.loss_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.loss_le {h m B : ℕ} {p : Mat} (b : Variable.Partition p h m B) (hm : 2 ≤ m)
+  (t : ℕ) : b.loss t ≤ 1
+'Aporilume.SeqPAV.Cap.Variable.Partition.loss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.per_cut {h m B : ℕ} {p : Mat} (b : Variable.Partition p h m B) {i : ℕ}
+  (hi : i < m - 1) : b.D 0 / (1 + ↑i) * ((↑B - 3) / (↑B - 2)) ≤ b.theta i * b.D i
+'Aporilume.SeqPAV.Cap.Variable.Partition.per_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.saving {h r m B : ℕ} {V : ℝ} {p : Mat} (b : Variable.Partition p h m B)
+  (a : Pop h r V p) (hr : 1 ≤ r) :
+  (1 + Variable.epsilon r m B) * b.D 0 ≤ ∑ i ∈ range (m - 1), b.theta i * (K p (b.cut (i + 1)) / ↑r)
+'Aporilume.SeqPAV.Cap.Variable.Partition.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.productPop {h m B : ℕ} {p : Mat} (b : Variable.Partition p h m B) (hm : 2 ≤ m)
+  (pos : ∀ s < h, 0 < p s s) :
+  ∃ g,
+    Pop h m (b.D 0) g ∧
+      ∀ i < m,
+        ∀ j < m,
+          ∀ (s t : ℕ),
+            b.InBand i s →
+              b.InBand j t →
+                s ≤ t → g s s = b.D 0 * p s s / ((1 + ↑i) * b.D i) ∧ g s t ≤ b.D 0 * p t t / ((1 + ↑i) * b.D j)
+'Aporilume.SeqPAV.Cap.Variable.productPop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.removal {h r m B : ℕ} {V : ℝ} {p : Mat} (b : Variable.Partition p h m B)
+  (a : Pop h r V p) (rule : Split) (hr : 1 ≤ r) (hm : 2 ≤ m) :
+  ∃ W q,
+    Pop h r W q ∧
+      W ≤ V - (1 + Variable.epsilon r m B) * b.D 0 ∧
+        (∀ (s t : ℕ), s ≤ t → q s t ≤ (1 - b.loss t) * p s t) ∧ ∀ (s : ℕ), q s s = (1 - b.loss s) * p s s
+'Aporilume.SeqPAV.Cap.Variable.Partition.removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.repaired {h r m B : ℕ} {V : ℝ} {p : Mat} (b : Variable.Partition p h m B)
+  {q g : Mat} (hm : 2 ≤ m) (a : Pop h r V p) (o : Ordered h p)
+  (off : ∀ (s t : ℕ), s ≤ t → q s t ≤ (1 - b.loss t) * p s t) (diag : ∀ (s : ℕ), q s s = (1 - b.loss s) * p s s)
+  (prod :
+    ∀ i < m,
+      ∀ j < m,
+        ∀ (s t : ℕ),
+          b.InBand i s →
+            b.InBand j t →
+              s ≤ t → g s s = b.D 0 * p s s / ((1 + ↑i) * b.D i) ∧ g s t ≤ b.D 0 * p t t / ((1 + ↑i) * b.D j)) :
+  Ordered h (q + g)
+'Aporilume.SeqPAV.Cap.Variable.Partition.repaired' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.last {h m B : ℕ} {p : Mat} (b : Variable.Partition p h m B) (hm : 2 ≤ m)
+  (hh : 0 < h) : b.loss (h - 1) = 0
+'Aporilume.SeqPAV.Cap.Variable.Partition.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.replicateBands {h r m B : ℕ} {V : ℝ} {p : Mat} (hb : 3 < B) (a : Pop h r V p)
+  (o : Ordered h p) (hh : 0 < h) (last : p (h - 1) (h - 1) = 1) (hm : 2 ≤ m) :
+  ∃ n W u,
+    n = h * B ^ m ∧
+      Pop n r W u ∧
+        Ordered n u ∧
+          0 < n ∧ u (n - 1) (n - 1) = 1 ∧ (∀ s < n, 0 < u s s) ∧ Nonempty (Variable.Partition u n m B) ∧ ↑n * V = ↑h * W
+'Aporilume.SeqPAV.Cap.Variable.replicateBands' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.improve {h r m B : ℕ} {V : ℝ} {p : Mat} (a : Pop h r V p) (o : Ordered h p) (hh : 0 < h)
+  (last : p (h - 1) (h - 1) = 1) (pos : ∀ s < h, 0 < p s s) (b : Variable.Partition p h m B) (hr : 1 ≤ r) (hm : 2 ≤ m)
+  (hs : ↑r < H (m - 1)) (hb : 3 < B) (ht : H (m - 1) / (H (m - 1) - ↑r) < ↑B - 2) :
+  ∃ x, Att m x ∧ ↑h / ((1 - Variable.delta r m B) * V) ≤ x
+'Aporilume.SeqPAV.Cap.Variable.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.conversion.{u_1, u_2} {h r m B : ℕ} {I : Type u_1} {C : Type u_2} [Fintype I]
+  [DecidableEq C] {E : Election I C} {c : ℕ → C} (hr : 1 ≤ r) (hm : 2 ≤ m) (hs : ↑r < H (m - 1)) (hb : 3 < B)
+  (ht : H (m - 1) / (H (m - 1) - ↑r) < ↑B - 2) (a : Legal E c h) (b : capped r E c h) (pos : 0 < ratio E c h) :
+  ∃ x, Att m x ∧ ratio E c h / (1 - Variable.delta r m B) ≤ x
+'Aporilume.SeqPAV.Cap.Variable.conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.uniform {r m B : ℕ} (hr : 1 ≤ r) (hm : 2 ≤ m) (hs : ↑r < H (m - 1)) (hb : 3 < B)
+  (ht : H (m - 1) / (H (m - 1) - ↑r) < ↑B - 2) :
+  Cr r < Cr r / (1 - Variable.delta r m B) ∧ Cr r / (1 - Variable.delta r m B) ≤ Cr m
+'Aporilume.SeqPAV.Cap.Variable.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.strict {r m : ℕ} (hr : 1 ≤ r) (hm : 2 ≤ m) (hs : ↑r < H (m - 1)) : Cr r < Cr m
+'Aporilume.SeqPAV.Cap.Variable.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.harmonicFour : H 4 = 25 / 12
+'Aporilume.SeqPAV.Cap.Variable.harmonicFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.boundary :
+  H (2 - 1) = 1 ∧ H 4 / (H 4 - 2) = 27 - 2 ∧ Variable.epsilon 2 5 27 = 0 ∧ Variable.delta 2 5 27 = 0
+'Aporilume.SeqPAV.Cap.Variable.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.at28 :
+  3 < 28 ∧
+    2 < H (5 - 1) ∧
+      H (5 - 1) / (H (5 - 1) - 2) < 28 - 2 ∧ Variable.epsilon 2 5 28 = 1 / 624 ∧ Variable.delta 2 5 28 = 9 / 3579756544
+'Aporilume.SeqPAV.Cap.Variable.at28' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.twoFive :
+  H 4 = 25 / 12 ∧
+    Variable.epsilon 2 5 28 = 1 / 624 ∧
+      Variable.delta 2 5 28 = 9 / 3579756544 ∧
+        Cr 2 < Cr 2 / (1 - 9 / 3579756544) ∧ Cr 2 / (1 - 9 / 3579756544) ≤ Cr 5 ∧ Cr 2 < Cr 5
+'Aporilume.SeqPAV.Cap.Variable.twoFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.conversion28.{u_1, u_2} {h : ℕ} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C]
+  {E : Election I C} {c : ℕ → C} (a : Legal E c h) (b : capped 2 E c h) (pos : 0 < ratio E c h) :
+  ∃ x, Att 5 x ∧ ratio E c h / (1 - 9 / 3579756544) ≤ x
+'Aporilume.SeqPAV.Cap.Variable.conversion28' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.four {r m : ℕ} (hr : 1 ≤ r) (hm : 2 ≤ m) (hs : 4 * ↑r ≤ H (m - 1)) :
+  ↑r < H (m - 1) ∧
+    H (m - 1) / (H (m - 1) - ↑r) < 4 - 2 ∧
+      1 ≤ Variable.epsilon r m 4 ∧
+        0 < 1 - Variable.delta r m 4 ∧ 1 - Variable.delta r m 4 ≤ factor m ∧ Cr r / factor m ≤ Cr m
+'Aporilume.SeqPAV.Cap.Variable.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.conversionFour.{u_1, u_2} {h r m : ℕ} {I : Type u_1} {C : Type u_2} [Fintype I]
+  [DecidableEq C] {E : Election I C} {c : ℕ → C} (hr : 1 ≤ r) (hm : 2 ≤ m) (hs : 4 * ↑r ≤ H (m - 1)) (a : Legal E c h)
+  (b : capped r E c h) (pos : 0 < ratio E c h) : ∃ x, Att m x ∧ ratio E c h / factor m ≤ x
+'Aporilume.SeqPAV.Cap.Variable.conversionFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.recoverS {r m : ℕ} (hr : 1 ≤ r) (hm : 2 ≤ m) (hs : 4 * ↑r ≤ H (m - 1)) :
+  Cr m ≤ Cap.star ∧ Cr r / factor m ≤ Cr m ∧ Cr r < Cr r / factor m ∧ 3 / (4 ^ m - 3) ≤ Cap.star - Cr r
+'Aporilume.SeqPAV.Cap.Variable.recoverS' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.base {p : Mat} {h m B : ℕ} (self : Variable.Partition p h m B) : 3 < B
+'Aporilume.SeqPAV.Cap.Variable.Partition.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.cut {p : Mat} {h m B : ℕ} (self : Variable.Partition p h m B) : ℕ → ℕ
+'Aporilume.SeqPAV.Cap.Variable.Partition.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.start {p : Mat} {h m B : ℕ} (self : Variable.Partition p h m B) : self.cut 0 = 0
+'Aporilume.SeqPAV.Cap.Variable.Partition.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.finish {p : Mat} {h m B : ℕ} (self : Variable.Partition p h m B) :
+  self.cut m = h
+'Aporilume.SeqPAV.Cap.Variable.Partition.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.maximal {p : Mat} {h m B : ℕ} (self : Variable.Partition p h m B) (i : ℕ) :
+  0 < i →
+    i ≤ m →
+      let target := ↑B ^ i * (K p h / ↑B ^ m);
+      K p (self.cut i) ≤ target ∧ target - K p (self.cut i) ≤ p 0 0 ∧ ∀ j ≤ h, K p j ≤ target → j ≤ self.cut i
+'Aporilume.SeqPAV.Cap.Variable.Partition.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.inc {p : Mat} {h m B : ℕ} (self : Variable.Partition p h m B) (i : ℕ) :
+  i < m → self.cut i < self.cut (i + 1)
+'Aporilume.SeqPAV.Cap.Variable.Partition.inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.pos {p : Mat} {h m B : ℕ} (self : Variable.Partition p h m B) (i : ℕ) :
+  i < m → 0 < K p (self.cut (i + 1)) - K p (self.cut i)
+'Aporilume.SeqPAV.Cap.Variable.Partition.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.growth {p : Mat} {h m B : ℕ} (self : Variable.Partition p h m B) (i : ℕ) :
+  i + 1 < m → (↑B - 2) * (K p (self.cut (i + 1)) - K p (self.cut i)) ≤ K p (self.cut (i + 2)) - K p (self.cut (i + 1))
+'Aporilume.SeqPAV.Cap.Variable.Partition.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Variable.Partition.large {p : Mat} {h m B : ℕ} (self : Variable.Partition p h m B) :
+  (↑B - 1) / ↑B ^ m * K p h ≤ K p (self.cut 1) - K p (self.cut 0)
+'Aporilume.SeqPAV.Cap.Variable.Partition.large' depends on axioms: [propext, Classical.choice, Quot.sound]

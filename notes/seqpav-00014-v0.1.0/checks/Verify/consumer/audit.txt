@@ -1,0 +1,162 @@
+Aporilume.SeqPAV.Election.{u_3, u_4} (I : Type u_3) (C : Type u_4) : Type (max u_3 u_4)
+Aporilume.SeqPAV.Legal.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C] (E : Election I C)
+  (c : ℕ → C) (h : ℕ) : Prop
+Aporilume.SeqPAV.hits.{u_1, u_2} {I : Type u_1} {C : Type u_2} [DecidableEq C] (E : Election I C) (c : ℕ → C) (i : I)
+  (j b : ℕ) : ℕ
+Aporilume.SeqPAV.uniform.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C] {E : Election I C}
+  {c : ℕ → C} {h : ℕ} (run : Legal E c h) : ↑h * gain E c (h - 1) ≤ 13 / 3 * mass E
+Aporilume.SeqPAV.Cap.ratio.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C] (E : Election I C)
+  (c : ℕ → C) (n : ℕ) : ℝ
+Aporilume.SeqPAV.Cap.capped.{u_1, u_2} {I : Type u_1} {C : Type u_2} [DecidableEq C] (r : ℕ) (E : Election I C)
+  (c : ℕ → C) (n : ℕ) : Prop
+Aporilume.SeqPAV.Cap.Att (r : ℕ) (q : ℝ) : Prop
+Aporilume.SeqPAV.Cap.Cr (r : ℕ) : ℝ
+Aporilume.SeqPAV.Cap.star : ℝ
+Aporilume.SeqPAV.Cap.factor (m : ℕ) : ℝ
+Aporilume.SeqPAV.Cap.count (T : Finset ℕ) (n : ℕ) : ℕ
+Aporilume.SeqPAV.Cap.unitScore (T : Finset ℕ) (s t : ℕ) : ℝ
+Aporilume.SeqPAV.Cap.H (n : ℕ) : ℝ
+Aporilume.SeqPAV.Cap.K (p : Mat) (n : ℕ) : ℝ
+Aporilume.SeqPAV.Cap.Pop (h r : ℕ) : ℝ → Mat → Prop
+Aporilume.SeqPAV.Cap.Bands (p : Mat) (h m : ℕ) : Type
+Aporilume.SeqPAV.Cap.Bands.theta {h m : ℕ} {p : Mat} (b : Bands p h m) (i : ℕ) : ℝ
+Aporilume.SeqPAV.Cap.Bands.loss {h m : ℕ} {p : Mat} (b : Bands p h m) (t : ℕ) : ℝ
+Aporilume.SeqPAV.Cap.harmonic_le (n : ℕ) : H n ≤ ↑n
+Aporilume.SeqPAV.Cap.K_atom (T : Finset ℕ) (w : ℝ) (n : ℕ) : K (fun s t => w * unitScore T s t) n = w * H (count T n)
+Aporilume.SeqPAV.Cap.Pop.mass_K {h r : ℕ} {V : ℝ} {p : Mat} (a : Pop h r V p) : V ≤ K p h
+Aporilume.SeqPAV.Cap.Pop.cut {h r : ℕ} {V : ℝ} {p : Mat} (a : Pop h r V p) (markerRule : Split) (hr : 1 ≤ r) (n : ℕ) :
+  ∃ W q, Pop h r W q ∧ W ≤ V - K p n / ↑r ∧ ∀ (s t : ℕ), s ≤ t → q s t = if t < n then 0 else p (max s n) t
+Aporilume.SeqPAV.Cap.Bands.telescope {h m : ℕ} {p : Mat} (b : Bands p h m) {i j : ℕ} (le : i ≤ j) (hj : j < m) :
+  b.spent j - b.spent i ≤ b.D 0 / (1 + ↑i) * (1 / b.D i - 1 / b.D j)
+Aporilume.SeqPAV.Cap.Bands.saving {h r m : ℕ} {V : ℝ} {p : Mat} (b : Bands p h m) (a : Pop h r V p) (hr : 1 ≤ r)
+  (hm : 2 ≤ m) (hs : 4 * ↑r ≤ H (m - 1)) : 2 * b.D 0 ≤ ∑ i ∈ range (m - 1), b.theta i * (K p (b.cut (i + 1)) / ↑r)
+Aporilume.SeqPAV.Cap.Bands.removal {h r m : ℕ} {V : ℝ} {p : Mat} (b : Bands p h m) (a : Pop h r V p) (rule : Split)
+  (hr : 1 ≤ r) (hm : 2 ≤ m) (hs : 4 * ↑r ≤ H (m - 1)) :
+  ∃ W q,
+    Pop h r W q ∧
+      W ≤ V - 2 * b.D 0 ∧
+        (∀ (s t : ℕ), s ≤ t → q s t ≤ (1 - b.loss t) * p s t) ∧ ∀ (s : ℕ), q s s = (1 - b.loss s) * p s s
+Aporilume.SeqPAV.Cap.Bands.repaired {h r m : ℕ} {V : ℝ} {p : Mat} (b : Bands p h m) {q g : Mat} (hm : 2 ≤ m)
+  (a : Pop h r V p) (o : Ordered h p) (off : ∀ (s t : ℕ), s ≤ t → q s t ≤ (1 - b.loss t) * p s t)
+  (diag : ∀ (s : ℕ), q s s = (1 - b.loss s) * p s s)
+  (prod :
+    ∀ i < m,
+      ∀ j < m,
+        ∀ (s t : ℕ),
+          b.InBand i s →
+            b.InBand j t →
+              s ≤ t → g s s = b.D 0 * p s s / ((1 + ↑i) * b.D i) ∧ g s t ≤ b.D 0 * p t t / ((1 + ↑i) * b.D j)) :
+  Ordered h (q + g)
+Aporilume.SeqPAV.Cap.factor_bounds {m : ℕ} (hm : 2 ≤ m) : 0 < factor m ∧ factor m < 1
+Aporilume.SeqPAV.Cap.cap_lt {r m : ℕ} (hr : 1 ≤ r) (hs : 4 * ↑r ≤ H (m - 1)) : r < m
+Aporilume.SeqPAV.Cap.eligible (r : ℕ) (_hr : 1 ≤ r) : ∃ m ≥ 2, 4 * ↑r * H r ≤ H (m - 1)
+Aporilume.SeqPAV.Cap.att_bound {r : ℕ} {x : ℝ} (a : Att r x) : x ≤ 13 / 3
+Aporilume.SeqPAV.Cap.one_att {r : ℕ} (hr : 1 ≤ r) : Att r 1
+Aporilume.SeqPAV.Cap.cap_mono {r m : ℕ} (hr : 1 ≤ r) (le : r ≤ m) : Cr r ≤ Cr m
+Aporilume.SeqPAV.Cap.cap_le_star {r : ℕ} (hr : 1 ≤ r) : Cr r ≤ Cap.star
+Aporilume.SeqPAV.Cap.cap_limit : Tendsto Cr atTop (𝓝 Cap.star)
+Aporilume.SeqPAV.Cap.from_conversion {r m : ℕ} (hr : 1 ≤ r) (hm : 2 ≤ m)
+  (conv : ∀ (q : ℝ), Att r q → 0 < q → ∃ q', Att m q' ∧ q / factor m ≤ q') :
+  Cr m ≤ Cap.star ∧ Cr r / factor m ≤ Cr m ∧ Cr r < Cr r / factor m ∧ 3 / (4 ^ m - 3) ≤ Cap.star - Cr r
+Aporilume.SeqPAV.Cap.project.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C] {E : Election I C}
+  {c : ℕ → C} {h r : ℕ} (a : Legal E c h) (b : capped r E c h) (pos : 0 < ratio E c h) :
+  ∃ V p, Pop h r V p ∧ Ordered h p ∧ 0 < V ∧ p (h - 1) (h - 1) = 1 ∧ ratio E c h ≤ ↑h / V
+Aporilume.SeqPAV.Cap.transport.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C] {E : Election I C}
+  {c : ℕ → C} {h r : ℕ} (a : Legal E c h) (b : capped r E c h) : Att r (ratio E c h)
+Aporilume.SeqPAV.Cap.liftPop {h r : ℕ} {V : ℝ} {p : Mat} (hp : Pop h r V p) (o : Ordered h p) (hh : 0 < h)
+  (hv : 0 < V) : Att r (↑h * p (h - 1) (h - 1) / V)
+Aporilume.SeqPAV.Cap.copies {h r : ℕ} {V : ℝ} {p : Mat} (hp : Pop h r V p) (o : Ordered h p) (hh : 0 < h) (N : ℕ)
+  (hn : 0 < N) : ∃ q, Pop (h * N) r (V * ↑N) q ∧ Ordered (h * N) q ∧ ∀ s < h * N, q s s = p (s / N) (s / N)
+Aporilume.SeqPAV.Cap.makeBands {h m : ℕ} {p : Mat} (hm : 2 ≤ m) (hh : 0 < h) (pos : ∀ s < h, 0 < p s s)
+  (small : ∀ s < h, p s s ≤ K p h / 4 ^ m) : Nonempty (Bands p h m)
+Aporilume.SeqPAV.Cap.marker {h r : ℕ} (T : Finset ℕ) (sub : T ⊆ range h) (ne : T.Nonempty) (cap : #T ≤ r) (n : ℕ) :
+  ∃ q, Pop h r (1 - ↑(count T n) / ↑(#T)) q ∧ ∀ (s t : ℕ), s ≤ t → q s t = if t < n then 0 else unitScore T (max s n) t
+Aporilume.SeqPAV.Cap.productPop {h m : ℕ} {p : Mat} (b : Bands p h m) (hm : 2 ≤ m) (pos : ∀ s < h, 0 < p s s) :
+  ∃ g,
+    Pop h m (b.D 0) g ∧
+      ∀ i < m,
+        ∀ j < m,
+          ∀ (s t : ℕ),
+            b.InBand i s →
+              b.InBand j t →
+                s ≤ t → g s s = b.D 0 * p s s / ((1 + ↑i) * b.D i) ∧ g s t ≤ b.D 0 * p t t / ((1 + ↑i) * b.D j)
+Aporilume.SeqPAV.Cap.spread {h r m : ℕ} {V : ℝ} {p : Mat} (a : Pop h r V p) (o : Ordered h p) (hh : 0 < h)
+  (last : p (h - 1) (h - 1) = 1) (hm : 2 ≤ m) :
+  ∃ n W u,
+    Pop n r W u ∧
+      Ordered n u ∧ 0 < n ∧ u (n - 1) (n - 1) = 1 ∧ (∀ s < n, 0 < u s s) ∧ Nonempty (Bands u n m) ∧ ↑n * V = ↑h * W
+Aporilume.SeqPAV.Cap.improve {h r m : ℕ} {V : ℝ} {p : Mat} (a : Pop h r V p) (o : Ordered h p) (hh : 0 < h)
+  (last : p (h - 1) (h - 1) = 1) (pos : ∀ s < h, 0 < p s s) (b : Bands p h m) (hr : 1 ≤ r) (hm : 2 ≤ m)
+  (hs : 4 * ↑r ≤ H (m - 1)) : ∃ x, Att m x ∧ ↑h / (factor m * V) ≤ x
+Aporilume.SeqPAV.Cap.conversionS.{u_1, u_2} {h r m : ℕ} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C]
+  {E : Election I C} {c : ℕ → C} (hr : 1 ≤ r) (hm : 2 ≤ m) (hs : 4 * ↑r ≤ H (m - 1)) (a : Legal E c h)
+  (b : capped r E c h) (pos : 0 < ratio E c h) : ∃ x, Att m x ∧ ratio E c h / factor m ≤ x
+Aporilume.SeqPAV.Cap.conversionR.{u_1, u_2} {h r m : ℕ} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C]
+  {E : Election I C} {c : ℕ → C} (hr : 1 ≤ r) (hm : 2 ≤ m) (hs : 4 * ↑r * H r ≤ H (m - 1)) (a : Legal E c h)
+  (b : capped r E c h) (pos : 0 < ratio E c h) : ∃ x, Att m x ∧ ratio E c h / factor m ≤ x
+Aporilume.SeqPAV.Cap.theoremS {r m : ℕ} (hr : 1 ≤ r) (hm : 2 ≤ m) (hs : 4 * ↑r ≤ H (m - 1)) :
+  Cr m ≤ Cap.star ∧ Cr r / factor m ≤ Cr m ∧ Cr r < Cr r / factor m ∧ 3 / (4 ^ m - 3) ≤ Cap.star - Cr r
+Aporilume.SeqPAV.Cap.theoremR {r m : ℕ} (hr : 1 ≤ r) (hm : 2 ≤ m) (hs : 4 * ↑r * H r ≤ H (m - 1)) :
+  Cr m ≤ Cap.star ∧ Cr r / factor m ≤ Cr m ∧ Cr r < Cr r / factor m ∧ 3 / (4 ^ m - 3) ≤ Cap.star - Cr r
+Aporilume.SeqPAV.Cap.separation (r : ℕ) (hr : 1 ≤ r) : Cr r < Cap.star
+Aporilume.SeqPAV.Cap.length_cap.{u_1, u_2} {I : Type u_1} {C : Type u_2} [DecidableEq C] (E : Election I C) (c : ℕ → C)
+  (n : ℕ) : capped n E c n
+Aporilume.SeqPAV.Cap.nonattainment.{u_1, u_2} {h : ℕ} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C]
+  {E : Election I C} {c : ℕ → C} (a : Legal E c h) : ratio E c h < Cap.star
+Aporilume.SeqPAV.Cap.eventual.{u_3, u_4} {J : ℕ → Type u_3} {D : ℕ → Type u_4} [(n : ℕ) → Fintype (J n)]
+  [(n : ℕ) → DecidableEq (D n)] (e : (n : ℕ) → Election (J n) (D n)) (path : (n : ℕ) → ℕ → D n) (len : ℕ → ℕ)
+  (leg : ∀ (n : ℕ), Legal (e n) (path n) (len n))
+  (lim : Tendsto (fun n => ratio (e n) (path n) (len n)) atTop (𝓝 Cap.star)) (r : ℕ) (hr : 1 ≤ r) :
+  ∀ᶠ (n : ℕ) in atTop, ∃ i, 0 < (e n).weight i ∧ r < hits (e n) (path n) i 0 (len n)
+'Aporilume.SeqPAV.Election' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.Att' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.Cr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.count' depends on axioms: [propext, Quot.sound]
+'Aporilume.SeqPAV.Cap.unitScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.Pop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.Bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.Bands.theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.Bands.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.harmonic_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.K_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.Pop.mass_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.Pop.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.Bands.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.Bands.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.Bands.removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.Bands.repaired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.factor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.cap_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.att_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.one_att' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.cap_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.cap_le_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.cap_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.from_conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.liftPop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.makeBands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.marker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.productPop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.conversionS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.conversionR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.theoremS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.theoremR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.length_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.nonattainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aporilume.SeqPAV.Cap.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]

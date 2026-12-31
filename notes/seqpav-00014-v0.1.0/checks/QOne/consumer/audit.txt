@@ -1,0 +1,265 @@
+Aporilume.SeqPAV.Cap.Q1.width (p : Mat) (k t : ℕ) (cut : ℕ → ℕ) (i : ℕ) : ℝ
+'Aporilume.SeqPAV.Cap.Q1.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts (p : Mat) (h k t : ℕ) : Type
+'Aporilume.SeqPAV.Cap.Q1.Cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.D {h k t : ℕ} {p : Mat} (b : Cuts p h k t) (i : ℕ) : ℝ
+'Aporilume.SeqPAV.Cap.Q1.Cuts.D' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.InBand {h k t : ℕ} {p : Mat} (b : Cuts p h k t) (i s : ℕ) : Prop
+'Aporilume.SeqPAV.Cap.Q1.Cuts.InBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.n {h k t : ℕ} {p : Mat} (b : Cuts p h k t) : ℕ
+'Aporilume.SeqPAV.Cap.Q1.Cuts.n' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.tail {h k t : ℕ} {p : Mat} (b : Cuts p h k t) : Finset ℕ
+'Aporilume.SeqPAV.Cap.Q1.Cuts.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.choices {h k t : ℕ} {p : Mat} (b : Cuts p h k t) : Finset (Finset ℕ)
+'Aporilume.SeqPAV.Cap.Q1.Cuts.choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.cut_le {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {i j : ℕ} (a : i ≤ j) (c : j ≤ k + 1) :
+  b.cut i ≤ b.cut j
+'Aporilume.SeqPAV.Cap.Q1.Cuts.cut_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.end_lt {h k t : ℕ} {p : Mat} (b : Cuts p h k t) : b.cut k < h
+'Aporilume.SeqPAV.Cap.Q1.Cuts.end_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.tail_mem {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {u : ℕ} :
+  u ∈ b.tail ↔ b.cut k ≤ u ∧ u < h
+'Aporilume.SeqPAV.Cap.Q1.Cuts.tail_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.tail_size {h k t : ℕ} {p : Mat} (b : Cuts p h k t) : #b.tail = b.n
+'Aporilume.SeqPAV.Cap.Q1.Cuts.tail_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.choices_pos {h k t : ℕ} {p : Mat} (b : Cuts p h k t) : 0 < ↑(#b.choices)
+'Aporilume.SeqPAV.Cap.Q1.Cuts.choices_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.Dpos {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {i : ℕ} (hi : i < k + 1) : 0 < b.D i
+'Aporilume.SeqPAV.Cap.Q1.Cuts.Dpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.Dhead {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {i : ℕ} (hi : i < k) :
+  b.D i = K p (b.cut (i + 1)) - K p (b.cut i)
+'Aporilume.SeqPAV.Cap.Q1.Cuts.Dhead' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.Dtail {h k t : ℕ} {p : Mat} (b : Cuts p h k t) : b.D k = (K p h - K p (b.cut k)) / ↑t
+'Aporilume.SeqPAV.Cap.Q1.Cuts.Dtail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.before {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {i j s u : ℕ} (hij : i < j) (hj : j < k)
+  (hs : b.InBand i s) (ht : b.InBand j u) : s < u
+'Aporilume.SeqPAV.Cap.Q1.Cuts.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.bandSet {h k t : ℕ} {p : Mat} (b : Cuts p h k t) (i : Fin k) : Finset ℕ
+'Aporilume.SeqPAV.Cap.Q1.Cuts.bandSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.bandMem {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {i : Fin k} {u : ℕ} :
+  u ∈ b.bandSet i ↔ b.InBand (↑i) u
+'Aporilume.SeqPAV.Cap.Q1.Cuts.bandMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.prob {h k t : ℕ} {p : Mat} (b : Cuts p h k t) (i : Fin k) (u : ℕ) : ℝ
+'Aporilume.SeqPAV.Cap.Q1.Cuts.prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.normalized {h k t : ℕ} {p : Mat} (b : Cuts p h k t) (i : Fin k) :
+  ∑ u ∈ b.bandSet i, b.prob i u = 1
+'Aporilume.SeqPAV.Cap.Q1.Cuts.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.tuples {h k t : ℕ} {p : Mat} (b : Cuts p h k t) : Finset (Fin k → ℕ)
+'Aporilume.SeqPAV.Cap.Q1.Cuts.tuples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.ballot {k : ℕ} (x : Fin k → ℕ) : Finset ℕ
+'Aporilume.SeqPAV.Cap.Q1.Cuts.ballot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.wt {h k t : ℕ} {p : Mat} (b : Cuts p h k t) (x : Fin k → ℕ) : ℝ
+'Aporilume.SeqPAV.Cap.Q1.Cuts.wt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.coord {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {x : Fin k → ℕ} (hx : x ∈ b.tuples)
+  (i : Fin k) : b.InBand (↑i) (x i)
+'Aporilume.SeqPAV.Cap.Q1.Cuts.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.inHead {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {i s : ℕ} (hi : i < k)
+  (hs : b.InBand i s) : s < b.cut k
+'Aporilume.SeqPAV.Cap.Q1.Cuts.inHead' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.wtNonneg {h k t : ℕ} {p : Mat} (b : Cuts p h k t) (pos : ∀ s < h, 0 < p s s)
+  {x : Fin k → ℕ} (hx : x ∈ b.tuples) : 0 ≤ b.wt x
+'Aporilume.SeqPAV.Cap.Q1.Cuts.wtNonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.supported {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {x : Fin k → ℕ} (hx : x ∈ b.tuples)
+  (i : Fin k) {s : ℕ} (hs : b.InBand (↑i) s) : s ∈ Cuts.ballot x ↔ x i = s
+'Aporilume.SeqPAV.Cap.Q1.Cuts.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.total {h k t : ℕ} {p : Mat} (b : Cuts p h k t) : ∑ x ∈ b.tuples, b.wt x = b.D 0
+'Aporilume.SeqPAV.Cap.Q1.Cuts.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.marginal {h k t : ℕ} {p : Mat} (b : Cuts p h k t) (j : Fin k) {u : ℕ}
+  (ht : b.InBand (↑j) u) : (∑ x ∈ b.tuples, if u ∈ Cuts.ballot x then b.wt x else 0) = b.D 0 * b.prob j u
+'Aporilume.SeqPAV.Cap.Q1.Cuts.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.ballotCard {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {x : Fin k → ℕ} (hx : x ∈ b.tuples) :
+  Function.Injective x
+'Aporilume.SeqPAV.Cap.Q1.Cuts.ballotCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.priorCount {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {x : Fin k → ℕ} (hx : x ∈ b.tuples)
+  (i : Fin k) {s : ℕ} (hs : b.InBand (↑i) s) :
+  ↑i ≤ count (Cuts.ballot x) s ∧ (s ∈ Cuts.ballot x → count (Cuts.ballot x) s = ↑i)
+'Aporilume.SeqPAV.Cap.Q1.Cuts.priorCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.exchange {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {u v s : ℕ} (hu : u ∈ b.tail)
+  (hv : v ∈ b.tail) (su : s ≤ u) (sv : s ≤ v) (f : ℕ → ℝ) :
+  (∑ A ∈ b.choices, if u ∈ A then f (count A s) else 0) = ∑ A ∈ b.choices, if v ∈ A then f (count A s) else 0
+'Aporilume.SeqPAV.Cap.Q1.Cuts.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.frequency {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {u : ℕ} (hu : u ∈ b.tail) :
+  (∑ A ∈ b.choices, if u ∈ A then 1 else 0) = ↑(#b.choices) * (↑t / ↑b.n)
+'Aporilume.SeqPAV.Cap.Q1.Cuts.frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.atoms {h k t : ℕ} {p : Mat} (b : Cuts p h k t) : Finset ((Fin k → ℕ) × Finset ℕ)
+'Aporilume.SeqPAV.Cap.Q1.Cuts.atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.names {k : ℕ} (z : (Fin k → ℕ) × Finset ℕ) : Finset ℕ
+'Aporilume.SeqPAV.Cap.Q1.Cuts.names' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.weight {h k t : ℕ} {p : Mat} (b : Cuts p h k t) (z : (Fin k → ℕ) × Finset ℕ) : ℝ
+'Aporilume.SeqPAV.Cap.Q1.Cuts.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.g {h k t : ℕ} {p : Mat} (b : Cuts p h k t) : Mat
+'Aporilume.SeqPAV.Cap.Q1.Cuts.g' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.early {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {x : Fin k → ℕ} (hx : x ∈ b.tuples) {u : ℕ}
+  (hu : u ∈ Cuts.ballot x) : u < b.cut k
+'Aporilume.SeqPAV.Cap.Q1.Cuts.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.late {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {A : Finset ℕ} (ha : A ∈ b.choices) {u : ℕ}
+  (hu : u ∈ A) : b.cut k ≤ u ∧ u < h
+'Aporilume.SeqPAV.Cap.Q1.Cuts.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.apart {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {x : Fin k → ℕ} {A : Finset ℕ}
+  (hx : x ∈ b.tuples) (ha : A ∈ b.choices) : Disjoint (Cuts.ballot x) A
+'Aporilume.SeqPAV.Cap.Q1.Cuts.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.headSize {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {x : Fin k → ℕ} (hx : x ∈ b.tuples) :
+  #(Cuts.ballot x) = k
+'Aporilume.SeqPAV.Cap.Q1.Cuts.headSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.support {h k t : ℕ} {p : Mat} (b : Cuts p h k t) (pos : ∀ s < h, 0 < p s s)
+  {z : (Fin k → ℕ) × Finset ℕ} (hz : z ∈ b.atoms) : 0 ≤ b.weight z ∧ Cuts.names z ⊆ range h ∧ #(Cuts.names z) = k + t
+'Aporilume.SeqPAV.Cap.Q1.Cuts.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.massProduct {h k t : ℕ} {p : Mat} (b : Cuts p h k t) : ∑ z ∈ b.atoms, b.weight z = b.D 0
+'Aporilume.SeqPAV.Cap.Q1.Cuts.massProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.productPop {h k t : ℕ} {p : Mat} (b : Cuts p h k t) (pos : ∀ s < h, 0 < p s s) :
+  Pop h (k + t) (b.D 0) b.g
+'Aporilume.SeqPAV.Cap.Q1.Cuts.productPop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.headColumn {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {u : ℕ} (hu : u < b.cut k) (s : ℕ)
+  (hs : s ≤ b.cut k) : b.g s u = ∑ x ∈ b.tuples, b.wt x * unitScore (Cuts.ballot x) s u
+'Aporilume.SeqPAV.Cap.Q1.Cuts.headColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.tailColumn {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {u : ℕ} (hu : u ∈ b.tail) (s : ℕ) :
+  b.g s u =
+    ∑ x ∈ b.tuples,
+      b.wt x / ↑(#b.choices) * ∑ A ∈ b.choices, if u ∈ A then 1 / (1 + ↑(count (Cuts.ballot x) s + count A s)) else 0
+'Aporilume.SeqPAV.Cap.Q1.Cuts.tailColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.symmetric {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {s u : ℕ} (hs : s ∈ b.tail) (su : s ≤ u)
+  (uh : u < h) : b.g s s = b.g s u
+'Aporilume.SeqPAV.Cap.Q1.Cuts.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.tailMass {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {u : ℕ} (hu : u ∈ b.tail) :
+  (∑ z ∈ b.atoms, if u ∈ Cuts.names z then b.weight z else 0) = b.D 0 * (↑t / ↑b.n)
+'Aporilume.SeqPAV.Cap.Q1.Cuts.tailMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.lastScore {h k t : ℕ} {p : Mat} (b : Cuts p h k t) :
+  b.g (h - 1) (h - 1) = b.D 0 * ↑t / (↑(k + t) * ↑b.n)
+'Aporilume.SeqPAV.Cap.Q1.Cuts.lastScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.tailAverage {h k t r : ℕ} {p : Mat} {V : ℝ} (b : Cuts p h k t) (a : Pop h r V p)
+  (o : Ordered h p) {s : ℕ} (hs : s < b.cut k) : ↑t / ↑b.n ≤ p s s / b.D k
+'Aporilume.SeqPAV.Cap.Q1.Cuts.tailAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.suffixBound {h k t r : ℕ} {p : Mat} {V : ℝ} (b : Cuts p h k t) (a : Pop h r V p)
+  (o : Ordered h p) (pos : ∀ s < h, 0 < p s s) {i s u : ℕ} (hi : i < k) (hs : b.InBand i s) (hu : u ∈ b.tail) :
+  b.g s u ≤ b.D 0 * p s s / ((1 + ↑i) * b.D k)
+'Aporilume.SeqPAV.Cap.Q1.Cuts.suffixBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.tail_iff {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {u : ℕ} : b.InBand k u ↔ u ∈ b.tail
+'Aporilume.SeqPAV.Cap.Q1.Cuts.tail_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.HeadLaw {h k t : ℕ} {p : Mat} (b : Cuts p h k t) : Prop
+'Aporilume.SeqPAV.Cap.Q1.Cuts.HeadLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.positive {h r : ℕ} {p : Mat} {V : ℝ} (a : Pop h r V p) (o : Ordered h p)
+  (last : p (h - 1) (h - 1) = 1) (s : ℕ) (hs : s < h) : 0 < p s s
+'Aporilume.SeqPAV.Cap.Q1.Cuts.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.repair {h k t r : ℕ} {p : Mat} {V : ℝ} (b : Cuts p h k t) (a : Pop h r V p)
+  (o : Ordered h p) (last : p (h - 1) (h - 1) = 1) :
+  Pop h (k + t) (b.D 0) b.g ∧
+    b.HeadLaw ∧
+      (∀ (s u : ℕ), b.InBand k s → s ≤ u → u < h → b.g s s = b.g s u) ∧
+        b.g (h - 1) (h - 1) = b.D 0 * ↑t / (↑(k + t) * ↑b.n)
+'Aporilume.SeqPAV.Cap.Q1.Cuts.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.theta {h k t : ℕ} {p : Mat} (b : Cuts p h k t) (i : ℕ) : ℝ
+'Aporilume.SeqPAV.Cap.Q1.Cuts.theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.loss {h k t : ℕ} {p : Mat} (b : Cuts p h k t) (u : ℕ) : ℝ
+'Aporilume.SeqPAV.Cap.Q1.Cuts.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.L {h k t : ℕ} {p : Mat} (b : Cuts p h k t) : ℝ
+'Aporilume.SeqPAV.Cap.Q1.Cuts.L' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.band_exists {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {t✝ : ℕ} (ht : t✝ < h) :
+  ∃ i < k + 1, b.InBand i t✝
+'Aporilume.SeqPAV.Cap.Q1.Cuts.band_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.delta_pos {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {i : ℕ} (hi : i + 1 < k + 1) :
+  0 ≤ 1 / b.D i - 1 / b.D (i + 1)
+'Aporilume.SeqPAV.Cap.Q1.Cuts.delta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.theta_pos {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {i : ℕ} (hi : i < k) : 0 ≤ b.theta i
+'Aporilume.SeqPAV.Cap.Q1.Cuts.theta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.spent {h k t : ℕ} {p : Mat} (b : Cuts p h k t) (j : ℕ) : ℝ
+'Aporilume.SeqPAV.Cap.Q1.Cuts.spent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.telescope {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {i j : ℕ} (le : i ≤ j)
+  (hj : j < k + 1) : b.spent j - b.spent i ≤ b.D 0 / (1 + ↑i) * (1 / b.D i - 1 / b.D j)
+'Aporilume.SeqPAV.Cap.Q1.Cuts.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.budget_lt {h k t : ℕ} {p : Mat} (b : Cuts p h k t) : b.spent k < 1
+'Aporilume.SeqPAV.Cap.Q1.Cuts.budget_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.budget {h k t : ℕ} {p : Mat} (b : Cuts p h k t) : b.spent k ≤ 1
+'Aporilume.SeqPAV.Cap.Q1.Cuts.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.loss_eq {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {i t✝ : ℕ} (hi : i < k + 1)
+  (bt : b.InBand i t✝) : b.loss t✝ = b.spent k - b.spent i
+'Aporilume.SeqPAV.Cap.Q1.Cuts.loss_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.loss_le {h k t : ℕ} {p : Mat} (b : Cuts p h k t) (t✝ : ℕ) : b.loss t✝ ≤ 1
+'Aporilume.SeqPAV.Cap.Q1.Cuts.loss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.saving {h k t r : ℕ} {p : Mat} (b : Cuts p h k t) :
+  ∑ i ∈ range k, b.theta i * (K p (b.cut (i + 1)) / ↑r) = b.D 0 * b.L / ↑r
+'Aporilume.SeqPAV.Cap.Q1.Cuts.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.removal {h k t r : ℕ} {p : Mat} {V : ℝ} (b : Cuts p h k t) (a : Pop h r V p) (hr : 1 ≤ r) :
+  ∃ W q,
+    Pop h r W q ∧
+      W ≤ V - b.D 0 * b.L / ↑r ∧
+        (∀ (s t_1 : ℕ), s ≤ t_1 → q s t_1 ≤ (1 - b.loss t_1) * p s t_1) ∧ ∀ (s : ℕ), q s s = (1 - b.loss s) * p s s
+'Aporilume.SeqPAV.Cap.Q1.Cuts.removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.loss_tail {h k t : ℕ} {p : Mat} (b : Cuts p h k t) {s : ℕ} (hs : b.InBand k s) :
+  b.loss s = 0
+'Aporilume.SeqPAV.Cap.Q1.Cuts.loss_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.repaired {h k t r : ℕ} {p : Mat} {V : ℝ} (b : Cuts p h k t) {q : Mat} (a : Pop h r V p)
+  (o : Ordered h p) (law : b.HeadLaw) (off : ∀ (s u : ℕ), s ≤ u → q s u ≤ (1 - b.loss u) * p s u)
+  (diag : ∀ (s : ℕ), q s s = (1 - b.loss s) * p s s) : Ordered h (q + b.g)
+'Aporilume.SeqPAV.Cap.Q1.Cuts.repaired' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.combine {h k t r : ℕ} {p : Mat} {V : ℝ} (b : Cuts p h k t) (a : Pop h r V p)
+  (o : Ordered h p) (last : p (h - 1) (h - 1) = 1) (hr : 1 ≤ r) (cap : r < k + t) :
+  ∃ W q,
+    Pop h (k + t) W (q + b.g) ∧
+      Ordered h (q + b.g) ∧
+        0 < W ∧
+          b.D 0 ≤ W ∧ W ≤ V + (1 - b.L / ↑r) * b.D 0 ∧ (q + b.g) (h - 1) (h - 1) = 1 + b.D 0 * ↑t / (↑(k + t) * ↑b.n)
+'Aporilume.SeqPAV.Cap.Q1.Cuts.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.M {h k t : ℕ} {p : Mat} (b : Cuts p h k t) : ℝ
+'Aporilume.SeqPAV.Cap.Q1.Cuts.M' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.G {h k t : ℕ} {p : Mat} (b : Cuts p h k t) (r : ℕ) (U : ℝ) : ℝ
+'Aporilume.SeqPAV.Cap.Q1.Cuts.G' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.cap_bound {h r : ℕ} {p : Mat} {V : ℝ} (a : Pop h r V p) (o : Ordered h p)
+  (last : p (h - 1) (h - 1) = 1) (vp : 0 < V) (hh : 0 < h) : ↑h / V ≤ Cr r
+'Aporilume.SeqPAV.Cap.Q1.Cuts.cap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.denominator {h k t r : ℕ} {p : Mat} {V : ℝ} (b : Cuts p h k t) (a : Pop h r V p)
+  (hr : 1 ≤ r) : 0 < b.M + 1 - b.L / ↑r
+'Aporilume.SeqPAV.Cap.Q1.Cuts.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.factor_bound {h k t r : ℕ} {p : Mat} {V : ℝ} (b : Cuts p h k t) {U W : ℝ} (a : Pop h r V p)
+  (hr : 1 ≤ r) (pos : 0 < b.G r U) (cost : W ≤ V + (1 - b.L / ↑r) * b.D 0) :
+  (1 + b.G r U) * W ≤ V + b.D 0 * (↑t / (↑(k + t) * U))
+'Aporilume.SeqPAV.Cap.Q1.Cuts.factor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.guarantee {h k t r : ℕ} {p : Mat} {V : ℝ} (b : Cuts p h k t) {U : ℝ} (a : Pop h r V p)
+  (o : Ordered h p) (last : p (h - 1) (h - 1) = 1) (vp : 0 < V) (hr : 1 ≤ r) (cap : r < k + t) (ub : Cr r ≤ U) :
+  ∃ x, Att (k + t) x ∧ (1 + b.G r U) * (↑h / V) ≤ x
+'Aporilume.SeqPAV.Cap.Q1.Cuts.guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.replicate.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C]
+  {E : Election I C} {c : ℕ → C} {h r J : ℕ} (a : Legal E c h) (b : capped r E c h) (pos : 0 < ratio E c h)
+  (jp : 0 < J) :
+  ∃ V p,
+    Pop (h * J) r V p ∧
+      Ordered (h * J) p ∧
+        0 < V ∧
+          p (h * J - 1) (h * J - 1) = 1 ∧
+            (∀ i < h * J, p i i = gain E c (i / J) / gain E c (h - 1)) ∧
+              ratio E c h ≤ ↑(h * J) / V ∧ ↑(h * J) / V ≤ Cr r
+'Aporilume.SeqPAV.Cap.Q1.replicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.conversion.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq C]
+  {E : Election I C} {c : ℕ → C} {h r J k t : ℕ} {U : ℝ} (a : Legal E c h) (b : capped r E c h) (pos : 0 < ratio E c h)
+  (jp : 0 < J) (hr : 1 ≤ r) (cap : r < k + t) (ub : Cr r ≤ U) :
+  ∃ V p,
+    Pop (h * J) r V p ∧
+      Ordered (h * J) p ∧
+        0 < V ∧
+          p (h * J - 1) (h * J - 1) = 1 ∧
+            (∀ i < h * J, p i i = gain E c (i / J) / gain E c (h - 1)) ∧
+              ratio E c h ≤ ↑(h * J) / V ∧
+                ↑(h * J) / V ≤ Cr r ∧
+                  ∀ (d : Cuts p (h * J) k t),
+                    0 < d.M + 1 - d.L / ↑r ∧ ∃ x, Att (k + t) x ∧ (1 + d.G r U) * ratio E c h ≤ x
+'Aporilume.SeqPAV.Cap.Q1.conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.heads {p : Mat} {h k t : ℕ} (self : Cuts p h k t) : 0 < k
+'Aporilume.SeqPAV.Cap.Q1.Cuts.heads' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.hits {p : Mat} {h k t : ℕ} (self : Cuts p h k t) : 0 < t
+'Aporilume.SeqPAV.Cap.Q1.Cuts.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.cut {p : Mat} {h k t : ℕ} (self : Cuts p h k t) : ℕ → ℕ
+'Aporilume.SeqPAV.Cap.Q1.Cuts.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.start {p : Mat} {h k t : ℕ} (self : Cuts p h k t) : self.cut 0 = 0
+'Aporilume.SeqPAV.Cap.Q1.Cuts.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.finish {p : Mat} {h k t : ℕ} (self : Cuts p h k t) : self.cut (k + 1) = h
+'Aporilume.SeqPAV.Cap.Q1.Cuts.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.inc {p : Mat} {h k t : ℕ} (self : Cuts p h k t) (i : ℕ) :
+  i < k + 1 → self.cut i < self.cut (i + 1)
+'Aporilume.SeqPAV.Cap.Q1.Cuts.inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.room {p : Mat} {h k t : ℕ} (self : Cuts p h k t) : t ≤ h - self.cut k
+'Aporilume.SeqPAV.Cap.Q1.Cuts.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.pos {p : Mat} {h k t : ℕ} (self : Cuts p h k t) (i : ℕ) :
+  i < k + 1 → 0 < width p k t self.cut i
+'Aporilume.SeqPAV.Cap.Q1.Cuts.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aporilume.SeqPAV.Cap.Q1.Cuts.mono {p : Mat} {h k t : ℕ} (self : Cuts p h k t) (i : ℕ) :
+  i < k → width p k t self.cut i ≤ width p k t self.cut (i + 1)
+'Aporilume.SeqPAV.Cap.Q1.Cuts.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
