@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.2.0",
+  "id": "00014",
+  "title": "Why a fixed hit cap falls short in forward sequential PAV",
+  "topic": "Computational social choice",
+  "type": "Research note",
+  "current_version": "v0.1.0",
+  "date_published": "2026-12-31",
+  "review_status": "Unreviewed research note",
+  "author": null,
+  "publisher": "APORILUME",
+  "edition_count": 1,
+  "html_url": "https://aporilume.com/seqpav-00014-v0.1.0.html",
+  "metadata_url": "https://aporilume.com/api/v1/notes/00014.json",
+  "visibility": "active",
+  "candidate_contribution_and_limits": "Multiply the last winning score by the number of winners and divide by total voter weight. Can this ratio approach its unrestricted supremum if each positive-weight voter approves at most a fixed number of winners?\n\nCandidate contribution and limits. Neither Janson’s limit nor the fixed-length programs of Sánchez-Fernández et al. and Skowron settle this question. For any positive ratio under a hit cap r ≥ 1, the note constructs a finite election under a larger cap with a relative gain of at least exp(−2r)/(128r²), regardless of election length. No finite election attains the supremum. Lean checks qualitative separation and nonattainment. The rate and the stronger gap from r = 4 are paper results. The exact supremum and sharp gap remain unknown. Priority unverified. No practical improvement demonstrated.",
+  "editions": [
+    {
+      "id": "00014",
+      "version": "v0.1.0",
+      "title": "Why a fixed hit cap falls short in forward sequential PAV",
+      "topic": "Computational social choice",
+      "type": "Research note",
+      "date_published": "2026-12-31",
+      "edition_status": "current",
+      "review_status": "Unreviewed research note",
+      "verification_status": null,
+      "novelty_status": null,
+      "author": null,
+      "publisher": "APORILUME",
+      "language": "en",
+      "description": "A voter records a hit when an approved candidate wins. In forward sequential proportional approval voting, multiply the last winning score by the number of winners and divide by total voter weight. We prove that every fixed hit cap r ≥ 1 on positive-weight voters keeps this ratio uniformly below its unrestricted supremum, however many winners there are. In particular no finite election attains the supremum. We remove voter weight at several cuts, then add a single group that restores the winning order and raises the last score. This gives a finite improvement by a factor of at least 1 + exp(−2r)/(128r²) for positive inputs. A separate upper bound on the supremum improves the guaranteed gap from r=4 onward and strengthens the necessary growth rate of the maximum hit count. Neither bound determines the true gap.",
+      "abstract": "A voter records a hit when an approved candidate wins. In forward sequential proportional approval voting, multiply the last winning score by the number of winners and divide by total voter weight. We prove that every fixed hit cap r ≥ 1 on positive-weight voters keeps this ratio uniformly below its unrestricted supremum, however many winners there are. In particular no finite election attains the supremum. We remove voter weight at several cuts, then add a single group that restores the winning order and raises the last score. This gives a finite improvement by a factor of at least 1 + e − 2 r / ( 128 r 2 ) for positive inputs. A separate upper bound on the supremum improves the guaranteed gap from r = 4 onward and strengthens the necessary growth rate of the maximum hit count. Neither bound determines the true gap.",
+      "status_statements": [
+        "Unreviewed research note"
+      ],
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "doi": null,
+      "html_url": "https://aporilume.com/seqpav-00014-v0.1.0.html",
+      "pdf_url": "https://github.com/tiqet/aporilume-research/releases/download/note-00014-v0.1.0/seqpav-00014-v0.1.0.pdf",
+      "pdf_sha256": "5f845433e3014048a0f52aef8a6dfa6d4097250322ad2df1b57b79774a703f92",
+      "markdown_url": "https://aporilume.com/markdown/00014/v0.1.0.md",
+      "markdown_sha256": "c17941469aedcd7a67a3c905782be9e9dd9c0b67aba1dbcf3ba4ee8475aed3b1",
+      "source_url": "https://github.com/tiqet/aporilume-research/blob/6420c1f30973741eb5ffc4c9afbd1496b600c306/notes/seqpav-00014-v0.1.0/note.md",
+      "release_url": "https://github.com/tiqet/aporilume-research/releases/tag/note-00014-v0.1.0",
+      "zip_url": "https://github.com/tiqet/aporilume-research/releases/download/note-00014-v0.1.0/aporilume-00014-v0.1.0.zip",
+      "diagnostics_url": "https://github.com/tiqet/aporilume-research/tree/6420c1f30973741eb5ffc4c9afbd1496b600c306/notes/seqpav-00014-v0.1.0"
+    }
+  ]
+}

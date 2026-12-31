@@ -194,10 +194,10 @@ const input=Object.fromEntries(paths.filter(p=>p.startsWith('docs/')&&p.split('/
 const digests=Object.fromEntries(paths.filter(p=>(p.startsWith('notes/')&&p.split('/').length===3&&p.endsWith('/note.md'))||(p.startsWith('docs/')&&p.split('/').length===2&&p.endsWith('.pdf'))).map(p=>[p,hash(fs.readFileSync(p))]));
 const file='editions.json';
 if(!tracked.includes(file)||!tracked.includes('tools/status.mjs')||!fs.lstatSync(file).isFile())throw Error('Missing tracked registry or module');
-const status=registry(fs.readFileSync(file),'267046480d8c6bf0783ad27dd2c2381f04fbcfc697af8aec9f4078bff8b42f1a');
+const status=registry(fs.readFileSync(file),'4f2822e06f5f2f3eb720a7bbb215e4e18383e9ad9912e0e92e879f0d246889f2');
 const prior='editions.previous.json';
 if(!tracked.includes(prior)||!fs.lstatSync(prior).isFile())throw Error('Missing tracked registry baseline');
-const previous=registry(fs.readFileSync(prior),'5fe176fc545523569cd2b124aacfe1f319917927b680583d27a30b0141beaa8f');
+const previous=registry(fs.readFileSync(prior),'267046480d8c6bf0783ad27dd2c2381f04fbcfc697af8aec9f4078bff8b42f1a');
 for(const p of paths.filter(p=>/^docs\/[^/]+\.html$/.test(p)||p.startsWith('notes/')||p.endsWith('.pdf'))){
   if(!tracked.includes(p))throw Error('Untracked edition input: '+p);
   if(p.endsWith('.html'))digests[p]=hash(fs.readFileSync(p));
@@ -423,6 +423,40 @@ const frozenFiles={
   "notes/seqpav-00013-v0.1.1/notices/fonts-lato.txt": "1e6ccc54aa0b0aa4188cda121174f17cf1c28bac9734749bbe1128bb6dd89a97",
   "notes/seqpav-00013-v0.1.1/notices/fonts-liberation.txt": "f32df582a2aab128c07b2f7e36e7b928dc5f6bd82657b905c04f91459f9e5cf9",
   "notes/seqpav-00013-v0.1.1/results.txt": "a16be09b8193c8cb33ce839984b9ea834213fb1d9adb5bb3bf15d8f1b90502cf",
+  "notes/seqpav-00013-v0.2.0/CITATION.cff": "09650b9dd9bc976059f7d719c0f6611c50d7aabfff13f3829d21bdc6a5ceb595",
+  "notes/seqpav-00013-v0.2.0/Changes.md": "331ae6da7c5f93634a4935c4bb665ab4ff68fd4705895cad4404591db2d31aaa",
+  "notes/seqpav-00013-v0.2.0/FONT_INPUTS.txt": "65e3dc61251eed94d5733cd20f703891c0af170255231d73921df89def5a4f42",
+  "notes/seqpav-00013-v0.2.0/LICENSE.md": "1e0d6ea19f36d213ab5b5d3585965156b3b74c6378ffcee184376d3a072ba8b3",
+  "notes/seqpav-00013-v0.2.0/README.md": "aac0ea28a138a81f6711b14a9e93cb70460586e5c9dd58bc595825882e300d2a",
+  "notes/seqpav-00013-v0.2.0/THIRD_PARTY_NOTICES.md": "361a99b28a0896f2fec4e4f2019380dc0c777cccd5c785680de1fb4687a40c18",
+  "notes/seqpav-00013-v0.2.0/audit150.py": "02883187c70c59f6564cbdbcd0769ef42c5f5850a8cfc6089bc5b7083cb13815",
+  "notes/seqpav-00013-v0.2.0/audit50.py": "9ca6a66e99c4c4e733a9529395e72d59ca69abbeae530bde2b7e491e50be0d2d",
+  "notes/seqpav-00013-v0.2.0/lean/Aporilume.lean": "43b5f3b841b07f6c482fdf0223412b27ebf7ba596366ad9f21e970d2143a7f5e",
+  "notes/seqpav-00013-v0.2.0/lean/Aporilume/SeqPAV.lean": "61d0e0f42880443fac2691f29ed5552dc8343fd885e7e2614570f5f8a05f1966",
+  "notes/seqpav-00013-v0.2.0/lean/Aporilume/SeqPAV/Bound.lean": "5befc3dae3ce8b0499a5169d927768ffc2a64ae1a842a9d38ca3646535dfe633",
+  "notes/seqpav-00013-v0.2.0/lean/Aporilume/SeqPAV/Core.lean": "c01db7f6b15770b2c7bb9d7f6741748702dab59ee53aaab9f23c653560bed9d2",
+  "notes/seqpav-00013-v0.2.0/lean/Aporilume/SeqPAV/Two.lean": "fcbbfe9109f18aa582d3bf2cc212eb36cd79bb2e02a409521ff718d1a547e9df",
+  "notes/seqpav-00013-v0.2.0/lean/Bridge.lean": "eaf52a69aaba68028cb34de08207a5d8f458a804c1235e41be26c114723576a0",
+  "notes/seqpav-00013-v0.2.0/lean/Bridge2.lean": "7ddd551bae16c95c0186d5bb0cbcd11657409811d710ea0ac687e4345c987d37",
+  "notes/seqpav-00013-v0.2.0/lean/Consumer.lean": "99067536462ebc5ac1eef576d1ae9b87e4e815e47b63b702f0ec1a108753a7d0",
+  "notes/seqpav-00013-v0.2.0/lean/Consumer2.lean": "8cf7ba436781ea6353d62bdd11d94ee7ceadc97db07e36db32518322450c69fa",
+  "notes/seqpav-00013-v0.2.0/lean/Examples.lean": "14ff8473db3c72eea85c3870a68a1b06260c62d04777f24457c99f8a9ebf87f6",
+  "notes/seqpav-00013-v0.2.0/lean/Expected.lean": "9cb24a00d85b394025a0b82d7fbb5e83000cc94af5a6203a50bca0ac690787c2",
+  "notes/seqpav-00013-v0.2.0/lean/Expected2.lean": "f8373c7c3b1b73d4b1a0a54ab477a0ef80c06b6a16ef2596591d7447e90628cc",
+  "notes/seqpav-00013-v0.2.0/lean/comparison.txt": "25ff42d11401f67561c45cc3fd431967d50987261443ca0567cf342de6dca012",
+  "notes/seqpav-00013-v0.2.0/lean/comparison2.txt": "88679c9e68d8e6b1ac7ecc4b852ad869d3ea1aa30a08cca636f22395994b21be",
+  "notes/seqpav-00013-v0.2.0/lean/consumer.txt": "ff719d4316fd5ec3908a7f5dd6ab366d084fe9b0a540a60cba4eed4888d951f2",
+  "notes/seqpav-00013-v0.2.0/lean/consumer2.txt": "ea8dfa9b1feffdeb5d5da6c2e7c3a2646bde8a65860c4232d6590e17c534012c",
+  "notes/seqpav-00013-v0.2.0/lean/lake-manifest.json": "3fcd901d4105f9b9bf06e328623a232f142768404bc1530dc884b93dda1ce30e",
+  "notes/seqpav-00013-v0.2.0/lean/lakefile.toml": "2333b978905a05749f7a1fd6bcc04b7e159610e726fe1cf257ed382463aa1e11",
+  "notes/seqpav-00013-v0.2.0/lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+  "notes/seqpav-00013-v0.2.0/note.md": "e83ab8a1055e2305d402f7c0fa90ae96eb48972164a8592693a95dc40f806c94",
+  "notes/seqpav-00013-v0.2.0/notices/fonts-freefont-ttf.txt": "18834b9bd37876d71e37a5aa9b2e2a003bd66c52e1e3cfbbf7456a6d9b2b7a44",
+  "notes/seqpav-00013-v0.2.0/notices/fonts-lato.txt": "1e6ccc54aa0b0aa4188cda121174f17cf1c28bac9734749bbe1128bb6dd89a97",
+  "notes/seqpav-00013-v0.2.0/notices/fonts-liberation.txt": "f32df582a2aab128c07b2f7e36e7b928dc5f6bd82657b905c04f91459f9e5cf9",
+  "notes/seqpav-00013-v0.2.0/profile150.json": "0181de0d8815846116e8960e3f378a354d099e62720bb3c5c212a1a2b6ebb054",
+  "notes/seqpav-00013-v0.2.0/results.txt": "a16be09b8193c8cb33ce839984b9ea834213fb1d9adb5bb3bf15d8f1b90502cf",
+  "notes/seqpav-00013-v0.2.0/results150.txt": "0e742b9a3abcabde2d6ce1d910c473ec4783718749d6089d21482dc6b0527e89",
   "notes/seqpav-00013/CITATION.cff": "875093a6454d01f504c06c7f49fd9f2c39aae7d90872fcfd0b321372e78573d5",
   "notes/seqpav-00013/FONT_INPUTS.txt": "c16929f776645a819518d1184a6f007a1fd79c867df5f5f50ba4e5265fed7e55",
   "notes/seqpav-00013/LICENSE.md": "d627bf0bcf861bfc32e5bd37f12a96cbad1d632a89d8c28a529fcbab179b8f33",

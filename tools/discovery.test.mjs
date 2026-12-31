@@ -236,12 +236,12 @@ test('historical selection remains current without active rows; broken routes an
 test('curated discovery keeps all editions but promotes only active candidates',()=>{
   const read=p=>readFileSync(new URL('../docs/'+p,import.meta.url),'utf8');
   const index=JSON.parse(read('api/v1/notes.json'));
-  const promoted=['00005','00011','00013'];
+  const promoted=['00005','00011','00013','00014'];
   assert.deepEqual(index.notes.map(n=>n.id),promoted);
   assert.deepEqual([index.note_count,index.historical_note_count,index.withdrawn_edition_count,
-    index.permanent_id_count,index.archived_edition_count,index.edition_count],[3,7,1,11,15,14]);
+    index.permanent_id_count,index.archived_edition_count,index.edition_count],[4,7,1,12,16,15]);
   const active=read('feed.xml')+read('sitemap.xml')+read('api/v1/topics.json')+read('api/v1/notes.json');
-  for(const id of ['00002','00003','00004','00005','00006','00007','00008','00009','00011','00013']){
+  for(const id of ['00002','00003','00004','00005','00006','00007','00008','00009','00011','00013','00014']){
     const r=JSON.parse(read(`api/v1/notes/${id}.json`));
     assert.equal(r.visibility,promoted.includes(id)?'active':'historical');
     assert.equal(r.editions.filter(e=>e.edition_status==='current').length,1);

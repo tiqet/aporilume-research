@@ -193,5 +193,18 @@
     "source": "e83ab8a1055e2305d402f7c0fa90ae96eb48972164a8592693a95dc40f806c94",
     "pdf": "20cbd0282b1fa660928947e4654e4d8a53f18356bdee1e8bc108ab23f7afea36",
     "zip": "8fceaca5dfbd5b3fa42ba344c6ce3d7bb7245fd0b6e08e5b3bbcceba78edaa8e"
+  },
+  {
+    "id": "00014",
+    "version": "v0.1.0",
+    "status": "current",
+    "alias": "seqpav-00014.html",
+    "reader": "seqpav-00014-v0.1.0.html",
+    "pdfBytes": 1498632,
+    "zipBytes": 573737,
+    "html": "805c7298479aaf9a9f3dcadf697b7b74444ee8f575e196f8703ebfc76bfe73a3",
+    "source": "c17941469aedcd7a67a3c905782be9e9dd9c0b67aba1dbcf3ba4ee8475aed3b1",
+    "pdf": "5f845433e3014048a0f52aef8a6dfa6d4097250322ad2df1b57b79774a703f92",
+    "zip": "f96b15a02a0b812d6ef90ec75a1b14c204f65fe7ceece3acee359239a1ec128d"
   }
 ]

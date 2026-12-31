@@ -134,3 +134,12 @@ references:
     year: 2026
     notes: "Unreviewed research note"
     url: "https://github.com/tiqet/aporilume-research/releases/tag/note-00013-v0.2.0"
+  - type: report
+    authors:
+      - name: APORILUME
+    title: "Why a fixed hit cap falls short in forward sequential PAV"
+    version: "v0.1.0"
+    number: "00014"
+    year: 2026
+    notes: "Unreviewed research note"
+    url: "https://github.com/tiqet/aporilume-research/releases/tag/note-00014-v0.1.0"

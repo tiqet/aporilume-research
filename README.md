@@ -2,6 +2,14 @@
 
 Research notes use permanent five-digit identifiers. Identifiers are never reused; corrected, superseded or withdrawn notes retain their identity and history.
 
+## Research Note 00014 · v0.1.0 · December 2026
+
+[Why a fixed hit cap falls short in forward sequential PAV](notes/seqpav-00014-v0.1.0/note.md)
+
+[Read online](https://aporilume.com/seqpav-00014-v0.1.0.html) · [Download PDF](https://github.com/tiqet/aporilume-research/releases/download/note-00014-v0.1.0/seqpav-00014-v0.1.0.pdf) · [Download ZIP](https://github.com/tiqet/aporilume-research/releases/download/note-00014-v0.1.0/aporilume-00014-v0.1.0.zip) · [Reproduce](notes/seqpav-00014-v0.1.0/README.md)
+
+**Unreviewed research note.** Multiply the last winning score by the number of winners and divide by total voter weight. Can this ratio approach its unrestricted supremum if each positive-weight voter approves at most a fixed number of winners? Neither Janson’s limit nor the fixed-length programs of Sánchez-Fernández et al. and Skowron settle this question. For any positive ratio under a hit cap r ≥ 1, the note constructs a finite election under a larger cap with a relative gain of at least exp(−2r)/(128r²), regardless of election length. No finite election attains the supremum. Lean checks qualitative separation and nonattainment. The rate and the stronger gap from r = 4 are paper results. The exact supremum and sharp gap remain unknown. Priority unverified. No practical improvement demonstrated.
+
 ## Research Note 00013 · v0.2.0 · December 2026
 
 [How fast must winning scores fall in sequential PAV?](notes/seqpav-00013-v0.2.0/note.md)

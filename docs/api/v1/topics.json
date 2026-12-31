@@ -9,6 +9,12 @@
           "title": "How fast must winning scores fall in sequential PAV?",
           "metadata_url": "https://aporilume.com/api/v1/notes/00013.json",
           "html_url": "https://aporilume.com/seqpav-00013-v0.2.0.html"
+        },
+        {
+          "id": "00014",
+          "title": "Why a fixed hit cap falls short in forward sequential PAV",
+          "metadata_url": "https://aporilume.com/api/v1/notes/00014.json",
+          "html_url": "https://aporilume.com/seqpav-00014-v0.1.0.html"
         }
       ]
     },
